@@ -1,0 +1,19 @@
+---
+/**
+ * 창고관리 화면 와이어프레임 (탭 묶음).
+ * 데이터와 CSS는 작업 공간에서 생성한다: artifact/parts/export_wf_dashboard.py
+ */
+import { Tabs, TabItem } from '@astrojs/starlight/components';
+import tabs from '../data/wireframes.json';
+import '../styles/wireframes-public.css';
+---
+
+<Tabs>
+	{
+		tabs.map((t) => (
+			<TabItem label={t.label}>
+				<div class="wfx not-content" set:html={t.html} />
+			</TabItem>
+		))
+	}
+</Tabs>

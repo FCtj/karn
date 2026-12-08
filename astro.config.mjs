@@ -33,6 +33,7 @@ export default defineConfig({
 					items: [
 						{ label: '창고관리 기획', slug: 'dev/wms-plan' },
 						{ label: '창고 업무 흐름 (UX)', slug: 'dev/wms-ux' },
+						{ label: '화면 와이어프레임', slug: 'dev/wms-wireframes' },
 						{ label: '업무 규칙과 권한', slug: 'dev/wms-rules' },
 						{ label: '기능 근거·경쟁 비교', slug: 'dev/wms-evidence' },
 					],
