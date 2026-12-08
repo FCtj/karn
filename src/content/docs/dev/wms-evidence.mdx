@@ -6,6 +6,7 @@ description: 창고관리 기능 22개가 경쟁 서비스 어디에 있는지, 
 import { Tabs, TabItem, Card, CardGrid } from '@astrojs/starlight/components';
 import EvidenceMatrix from '../../../components/EvidenceMatrix.astro';
 import EvidenceDetails from '../../../components/EvidenceDetails.astro';
+import TabHash from '../../../components/TabHash.astro';
 
 창고관리 기능 22개가 경쟁 서비스 5곳 중 어디에 있는지, **실제로 열어 확인한 공개 페이지 링크**로 정리했습니다(2026-12-08 확인, 링크 167개).
 
@@ -35,3 +36,5 @@ import EvidenceDetails from '../../../components/EvidenceDetails.astro';
 
 </TabItem>
 </Tabs>
+
+<TabHash keys={['matrix', 'details', 'criteria']} />

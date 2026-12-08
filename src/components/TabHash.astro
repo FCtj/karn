@@ -1,0 +1,33 @@
+---
+/**
+ * 페이지의 첫 번째 탭 묶음을 주소(#키)와 연결한다.
+ * 탭을 누르면 주소가 #키로 바뀌고, #키가 붙은 주소로 들어오면 그 탭이 바로 열린다.
+ * keys는 탭 순서대로 영문 키를 넣는다. 예: ['people', 'journey', 'day']
+ */
+interface Props {
+	keys: string[];
+}
+const { keys } = Astro.props;
+---
+
+<div data-tab-hash={JSON.stringify(keys)} hidden></div>
+
+<script>
+	document.querySelectorAll<HTMLElement>('[data-tab-hash]').forEach((el) => {
+		const keys: string[] = JSON.parse(el.dataset.tabHash || '[]');
+		const tabsEl = document.querySelector('starlight-tabs');
+		if (!tabsEl) return;
+		const tabs = [...tabsEl.querySelectorAll<HTMLAnchorElement>('[role="tab"]')];
+		const fromHash = () => {
+			const i = keys.indexOf(decodeURIComponent(location.hash.slice(1)));
+			if (i >= 0 && tabs[i] && tabs[i].getAttribute('aria-selected') !== 'true') tabs[i].click();
+		};
+		tabs.forEach((t, i) =>
+			t.addEventListener('click', () => {
+				if (keys[i] && location.hash !== '#' + keys[i]) history.replaceState(null, '', '#' + keys[i]);
+			}),
+		);
+		addEventListener('hashchange', fromHash);
+		fromHash();
+	});
+</script>
