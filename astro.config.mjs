@@ -33,8 +33,9 @@ export default defineConfig({
 			sidebar: [
 				{ label: '한눈에 보기', link: '/' },
 				{
-					label: '기획',
+					label: '창고관리 서비스',
 					items: [
+						{ label: '서비스 개요 · 시연 앱', slug: 'dev/wms-service' },
 						{ label: '창고관리 기획', slug: 'dev/wms-plan' },
 						{ label: '창고 업무 흐름 (UX)', slug: 'dev/wms-ux' },
 						{ label: '화면 와이어프레임', slug: 'dev/wms-wireframes' },
