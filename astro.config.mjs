@@ -30,7 +30,12 @@ export default defineConfig({
 				{ label: '한눈에 보기', link: '/' },
 				{
 					label: '기획',
-					items: [{ label: '창고관리 기획', slug: 'dev/wms-plan' }],
+					items: [
+						{ label: '창고관리 기획', slug: 'dev/wms-plan' },
+						{ label: '창고 업무 흐름 (UX)', slug: 'dev/wms-ux' },
+						{ label: '업무 규칙과 권한', slug: 'dev/wms-rules' },
+						{ label: '기능 근거·경쟁 비교', slug: 'dev/wms-evidence' },
+					],
 				},
 				{
 					label: '프로젝트',

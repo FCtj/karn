@@ -2,6 +2,11 @@
 export const log: { date: string; title: string; body: string }[] = [
 	{
 		date: '2026-12-08',
+		title: '창고관리 기획 공개: UX 흐름, 업무 규칙, 기능 근거',
+		body: '한 컨테이너가 입고되어 택배로 나갈 때까지의 하루 흐름, 업무 규칙 기본안 16개와 권한, 경쟁 서비스 5곳의 기능 근거(링크 167개)를 정리했다.',
+	},
+	{
+		date: '2026-12-08',
 		title: '프로젝트 대시보드 공개 준비',
 		body: '정리 자료를 karn.needslab.co.kr/dashboard 에서 볼 수 있도록 웹사이트로 구성했다.',
 	},

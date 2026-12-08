@@ -1,0 +1,1136 @@
+[
+  {
+    "id": "F01",
+    "feature": "Multi-warehouse switcher / site selection at login",
+    "refs": [
+      {
+        "product": "EZwarehouse",
+        "status": "yes",
+        "url": "https://ezwarehouse.com.au/features",
+        "note": "(부분) \"See stock across every site on one screen, and record transfers between them\". 요금제별 관리 창고 수(1/3/5개, 추가 A$290/월). 로그인 시 사이트 선택 화면 설명은 없음"
+      },
+      {
+        "product": "EZwarehouse",
+        "status": "yes",
+        "url": "https://ezwarehouse.com.au/pricing",
+        "note": "(부분) \"See stock across every site on one screen, and record transfers between them\". 요금제별 관리 창고 수(1/3/5개, 추가 A$290/월). 로그인 시 사이트 선택 화면 설명은 없음"
+      },
+      {
+        "product": "CartonCloud",
+        "status": "yes",
+        "url": "https://www.cartoncloud.com/platform/multi-warehouse",
+        "note": "(부분) \"Easily manage multiple warehouses under one login\". 사이트별 또는 전체 네트워크 재고 보기, 창고 간 이동 지원. 창고 전환 UI 설명은 없음"
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://help-mintsoft.theaccessgroup.com/en/articles/18789695-access-mintsoft-app-setting-your-warehouse",
+        "note": "앱 메뉴 > General Settings > Warehouse에서 \"choose your working warehouse from the list\" (세션 단위로 기억). 추가 창고는 Account Manager와 협의 후 생성"
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://help-mintsoft.theaccessgroup.com/en/articles/18789665-set-up-additional-warehouses",
+        "note": "앱 메뉴 > General Settings > Warehouse에서 \"choose your working warehouse from the list\" (세션 단위로 기억). 추가 창고는 Account Manager와 협의 후 생성"
+      },
+      {
+        "product": "ShipBob",
+        "status": "yes",
+        "url": "https://www.shipbob.com/product/wms/",
+        "note": "(부분) \"can power operations at one or multiple warehouses with unlimited users\". 전환 UI 설명은 없음"
+      },
+      {
+        "product": "Extensiv",
+        "status": "yes",
+        "url": "https://help.extensiv.com/3plwhm-inventory-management/looking-up-inventory-with-smartscan",
+        "note": "SmartScan에서 모듈을 열기 전에 \"Ensure the appropriate 'Warehouse' is selected from the drop-down list\""
+      }
+    ]
+  },
+  {
+    "id": "F02",
+    "feature": "Admin dashboard with KPIs and work queues / exceptions",
+    "refs": [
+      {
+        "product": "EZwarehouse",
+        "status": "yes",
+        "url": "https://ezwarehouse.com.au/features",
+        "note": "(부분) 대시보드: \"Inbound, outbound, stock and revenue by client for this month, last month or any range\". 작업 큐나 예외 목록 언급은 없음"
+      },
+      {
+        "product": "CartonCloud",
+        "status": "yes",
+        "url": "https://www.cartoncloud.com/platform/wms-reporting-visibility",
+        "note": "(부분) \"Live dashboard with configurable reports\"와 pick/pack KPI(처리량, 생산성, 정확도). 예외 큐는 없고 \"highlight bottlenecks\" 정도만 언급"
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://www.mintsoft.com/3pl-third-party-logistics/features/",
+        "note": "\"customisable reporting dashboards\"로 KPI 추적, FAQ의 예외 워크플로 \"automatically notify teams or initiate corrective actions\", \"Business KPI Dashboard\""
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://help-mintsoft.theaccessgroup.com/en/articles/18789826-access-analytics-overview-of-dashboards",
+        "note": "\"customisable reporting dashboards\"로 KPI 추적, FAQ의 예외 워크플로 \"automatically notify teams or initiate corrective actions\", \"Business KPI Dashboard\""
+      },
+      {
+        "product": "ShipBob",
+        "status": "yes",
+        "url": "https://www.shipbob.com/product/wms/",
+        "note": "(부분) \"Access top-level order fulfillment metrics across all warehouses\". 작업 큐나 예외 언급은 없음"
+      },
+      {
+        "product": "Extensiv",
+        "status": "yes",
+        "url": "https://www.extensiv.com/extensiv-3pl-warehouse-manager/3pl-reports-dashboards",
+        "note": "(부분) Outbound Productivity Dashboard: 주문/라인/유닛 상태와 캐리어·고객별 현황. 예외나 작업 큐 언급은 없음"
+      }
+    ]
+  },
+  {
+    "id": "F03",
+    "feature": "Product master with multiple barcodes per SKU",
+    "refs": [
+      {
+        "product": "EZwarehouse",
+        "status": "not_found",
+        "url": "https://ezwarehouse.com.au/features",
+        "note": "features와 barcode-scanning 페이지에 SKU당 복수 바코드 언급이 없음"
+      },
+      {
+        "product": "EZwarehouse",
+        "status": "not_found",
+        "url": "https://ezwarehouse.com.au/features/barcode-scanning",
+        "note": "features와 barcode-scanning 페이지에 SKU당 복수 바코드 언급이 없음"
+      },
+      {
+        "product": "CartonCloud",
+        "status": "yes",
+        "url": "https://help.cartoncloud.com/knowledge/How-to-create-multiple-product-codes-per-product",
+        "note": "(부분) 우회 방식: Product UoM을 1:1 변환으로 하나 더 추가함. \"add another Product Unit Of Measure with the other Product Code(s)\""
+      },
+      {
+        "product": "Mintsoft",
+        "status": "not_found",
+        "url": "https://help-mintsoft.theaccessgroup.com/en/articles/18789651-use-duplicate-barcodes",
+        "note": "문서 내용은 반대 개념임(여러 상품이 바코드 하나를 공유, \"AllowDuplicateBarcodes\"). SKU 하나에 바코드 여러 개를 다는 문서는 찾지 못함"
+      },
+      {
+        "product": "ShipBob",
+        "status": "not_found",
+        "url": "https://www.shipbob.com/product/wms/",
+        "note": "언급 없음"
+      },
+      {
+        "product": "Extensiv",
+        "status": "not_found",
+        "url": "https://help.extensiv.com/item-creation/entering-basic-item-details",
+        "note": "아이템 기본정보 문서에 UPC/복수 바코드 필드 언급이 없음"
+      }
+    ]
+  },
+  {
+    "id": "F04",
+    "feature": "Lot / expiry / serial tracking flags per product",
+    "refs": [
+      {
+        "product": "EZwarehouse",
+        "status": "yes",
+        "url": "https://ezwarehouse.com.au/features/inventory-tracking",
+        "note": "(부분) \"serials, expiry-controlled lots, pallets and boxes\" 검색. API에 expiryDate, serialNumber 필드 있음. 상품별 on/off 플래그 설정 화면 설명은 없음"
+      },
+      {
+        "product": "EZwarehouse",
+        "status": "yes",
+        "url": "https://ezwarehouse.com.au/api-docs",
+        "note": "(부분) \"serials, expiry-controlled lots, pallets and boxes\" 검색. API에 expiryDate, serialNumber 필드 있음. 상품별 on/off 플래그 설정 화면 설명은 없음"
+      },
+      {
+        "product": "CartonCloud",
+        "status": "yes",
+        "url": "https://www.cartoncloud.com/platform/lot-serial-management",
+        "note": "입고 시 lot·expiry·serial 기록, \"Expiry, FEFO, and rotation logic applied automatically\", 고객·상품별 속성"
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://help-mintsoft.theaccessgroup.com/en/articles/18788571-set-up-batch-and-serial-numbers",
+        "note": "상품 Attributes 탭의 \"Product has Batch Information\"/Serial/Expiry 설정과 LogInbound/LogOutbound 플래그"
+      },
+      {
+        "product": "ShipBob",
+        "status": "not_found",
+        "url": "https://www.shipbob.com/product/wms/",
+        "note": "WMS 페이지에는 언급 없음"
+      },
+      {
+        "product": "ShipBob (fulfillment network/API, 참고)",
+        "status": "yes",
+        "url": "https://www.shipbob.com/inventory-management/lot-tracking/",
+        "note": "풀필먼트 네트워크 기준: \"assign a lot number to specific items stored in our fulfillment centers\", 유통기한 표시"
+      },
+      {
+        "product": "Extensiv",
+        "status": "yes",
+        "url": "https://help.extensiv.com/item-creation/entering-basic-item-details",
+        "note": "아이템별 Lot/Serial/Expiration track-by 설정(\"Required at Receipt\", \"Validate at Pick\", \"Hold Threshold Days\")"
+      }
+    ]
+  },
+  {
+    "id": "F05",
+    "feature": "CSV/Excel bulk import (products, orders, ASNs)",
+    "refs": [
+      {
+        "product": "EZwarehouse",
+        "status": "yes",
+        "url": "https://ezwarehouse.com.au/features/ai",
+        "note": "(부분) \"Import current stock and past inbound or outbound records from CSV or Excel, with AI-assisted column mapping\", \"bulk CSV uploads\". 신규 ASN/주문용 CSV 템플릿은 명시 없음(AI가 첨부 파일로 요청 초안 작성)"
+      },
+      {
+        "product": "EZwarehouse",
+        "status": "yes",
+        "url": "https://ezwarehouse.com.au/features",
+        "note": "(부분) \"Import current stock and past inbound or outbound records from CSV or Excel, with AI-assisted column mapping\", \"bulk CSV uploads\". 신규 ASN/주문용 CSV 템플릿은 명시 없음(AI가 첨부 파일로 요청 초안 작성)"
+      },
+      {
+        "product": "CartonCloud",
+        "status": "yes",
+        "url": "https://help.cartoncloud.com/knowledge/list-of-parsers",
+        "note": "\"Bulk Product Importer\"(xls/xlsx), \"CSV Purchase Order Parser\", \"CSV Sale Order Parser\""
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://help-mintsoft.theaccessgroup.com/en/articles/18789373-create-products-in-bulk",
+        "note": "상품 CSV 일괄 등록과 주문 스프레드시트 업로드 지원. ASN은 \"ASNs cannot be created in bulk\"라서 기존 ASN에 품목만 CSV로 추가"
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://help-mintsoft.theaccessgroup.com/en/articles/18788663-bulk-upload-orders-configuration-and-setup",
+        "note": "상품 CSV 일괄 등록과 주문 스프레드시트 업로드 지원. ASN은 \"ASNs cannot be created in bulk\"라서 기존 ASN에 품목만 CSV로 추가"
+      },
+      {
+        "product": "ShipBob",
+        "status": "not_found",
+        "url": "https://www.shipbob.com/product/wms/",
+        "note": "언급 없음"
+      },
+      {
+        "product": "Extensiv",
+        "status": "yes",
+        "url": "https://help.extensiv.com/receipt-creation/importing-receipts",
+        "note": "고객 스프레드시트로 Receipt(ASN) Import, 주문은 CSV/Text로 대량 import. 상품 import는 이번에 확인하지 않음"
+      },
+      {
+        "product": "Extensiv",
+        "status": "yes",
+        "url": "https://help.extensiv.com/en_US/importing-orders-via-spreadsheet-in-bulk",
+        "note": "고객 스프레드시트로 Receipt(ASN) Import, 주문은 CSV/Text로 대량 import. 상품 import는 이번에 확인하지 않음"
+      }
+    ]
+  },
+  {
+    "id": "F06",
+    "feature": "Location hierarchy (zone/aisle/bay/level/bin) and bulk location creation",
+    "refs": [
+      {
+        "product": "EZwarehouse",
+        "status": "not_found",
+        "url": "https://ezwarehouse.com.au/",
+        "note": "\"Every unit, pallet and serial has a location you can search\"까지만 나옴. 계층 구조와 일괄 생성 언급은 없음"
+      },
+      {
+        "product": "CartonCloud",
+        "status": "yes",
+        "url": "https://help.cartoncloud.com/knowledge/learn-about-warehouse-locations",
+        "note": "\"row, bay and level\" 명명(예: AA-01-03), \"Add Warehouse Locations in Bulk\"로 bay/level 범위를 지정해 생성"
+      },
+      {
+        "product": "CartonCloud",
+        "status": "yes",
+        "url": "https://help.cartoncloud.com/knowledge/Adding-Warehouse-Locations",
+        "note": "\"row, bay and level\" 명명(예: AA-01-03), \"Add Warehouse Locations in Bulk\"로 bay/level 범위를 지정해 생성"
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://help-mintsoft.theaccessgroup.com/en/articles/18788433-add-warehouse-locations",
+        "note": "Zone/Aisle/Bay/Shelf 계층, CSV 업로드 1회 최대 9,000개"
+      },
+      {
+        "product": "ShipBob",
+        "status": "not_found",
+        "url": "https://www.shipbob.com/product/wms/",
+        "note": "\"location-specific inventory visibility\"만 있음"
+      },
+      {
+        "product": "Extensiv",
+        "status": "yes",
+        "url": "https://help.extensiv.com/warehouse-setup/creating-locations",
+        "note": "(부분) Import Locations로 일괄 생성. 위치 ID는 LocationField1~4를 하이픈으로 연결(명칭이 고정된 계층은 아님)"
+      }
+    ]
+  },
+  {
+    "id": "F07",
+    "feature": "Location barcode label printing",
+    "refs": [
+      {
+        "product": "EZwarehouse",
+        "status": "not_found",
+        "url": "https://ezwarehouse.com.au/features/barcode-scanning",
+        "note": "시리얼 라벨 출력만 있고 위치 라벨은 언급 없음"
+      },
+      {
+        "product": "CartonCloud",
+        "status": "yes",
+        "url": "https://help.cartoncloud.com/x/wwaYHw",
+        "note": "Warehouse Locations에서 \"Print Locations Labels\"(A4), \"Warehouse location labels\"(PDF/Zebra)"
+      },
+      {
+        "product": "CartonCloud",
+        "status": "yes",
+        "url": "https://www.cartoncloud.com/print-labels",
+        "note": "Warehouse Locations에서 \"Print Locations Labels\"(A4), \"Warehouse location labels\"(PDF/Zebra)"
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://help-mintsoft.theaccessgroup.com/en/articles/18788605-print-location-barcode-labels",
+        "note": "Locations 목록에서 선택 후 Print, 감열/레이저 프린터용 일괄 출력"
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://www.mintsoft.com/warehouse-management/",
+        "note": "Locations 목록에서 선택 후 Print, 감열/레이저 프린터용 일괄 출력"
+      },
+      {
+        "product": "ShipBob",
+        "status": "not_found",
+        "url": "https://www.shipbob.com/product/wms/",
+        "note": "언급 없음"
+      },
+      {
+        "product": "Extensiv",
+        "status": "not_found",
+        "url": "https://help.extensiv.com/warehouse-setup/creating-locations",
+        "note": "위치가 \"already properly set up and barcoded in your facility\"라고 전제할 뿐, 라벨 생성 방법은 없음"
+      }
+    ]
+  },
+  {
+    "id": "F08",
+    "feature": "Location types such as receiving / quarantine / damaged / staging",
+    "refs": [
+      {
+        "product": "EZwarehouse",
+        "status": "not_found",
+        "url": "https://ezwarehouse.com.au/features",
+        "note": "언급 없음"
+      },
+      {
+        "product": "CartonCloud",
+        "status": "yes",
+        "url": "https://help.cartoncloud.com/knowledge/Adding-Warehouse-Locations",
+        "note": "(부분) 일괄 생성 시 \"Warehouse Location Type\" 선택(유형 목록은 미기재). 격리/파손은 위치 유형이 아니라 상품 상태(Quarantine, Damaged 등)로 처리"
+      },
+      {
+        "product": "CartonCloud",
+        "status": "yes",
+        "url": "https://help.cartoncloud.com/knowledge/problem-stock-report-customer",
+        "note": "(부분) 일괄 생성 시 \"Warehouse Location Type\" 선택(유형 목록은 미기재). 격리/파손은 위치 유형이 아니라 상품 상태(Quarantine, Damaged 등)로 처리"
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://help-mintsoft.theaccessgroup.com/en/articles/18788616-create-and-manage-location-types",
+        "note": "OffHand(격리), Goods In Only, Goods Out Only, Replen Only, Tote, Trolley"
+      },
+      {
+        "product": "ShipBob",
+        "status": "not_found",
+        "url": "https://www.shipbob.com/product/wms/",
+        "note": "언급 없음"
+      },
+      {
+        "product": "Extensiv",
+        "status": "yes",
+        "url": "https://help.extensiv.com/warehouse-setup/creating-locations",
+        "note": "Storage, Staging, Put-away vehicle, Quarantine, PickLine. Quarantine 위치는 할당에서 제외"
+      }
+    ]
+  },
+  {
+    "id": "F09",
+    "feature": "ASN creation by staff, client portal, CSV or API",
+    "refs": [
+      {
+        "product": "EZwarehouse",
+        "status": "yes",
+        "url": "https://ezwarehouse.com.au/features/3pl-warehouse-management",
+        "note": "고객 포털에서 입고 예약 후 직원이 승인/조정/거절, API `POST /api/inbound/create`, 미예정 입고는 scan-to-create"
+      },
+      {
+        "product": "EZwarehouse",
+        "status": "yes",
+        "url": "https://ezwarehouse.com.au/api-docs",
+        "note": "고객 포털에서 입고 예약 후 직원이 승인/조정/거절, API `POST /api/inbound/create`, 미예정 입고는 scan-to-create"
+      },
+      {
+        "product": "CartonCloud",
+        "status": "yes",
+        "url": "https://help.cartoncloud.com/knowledge/Purchase-Orders-Stock-In-as-a-Customer",
+        "note": "고객 포털에서 PO 생성, CSV PO Parser, API \"Create a new inbound order (purchase order)\""
+      },
+      {
+        "product": "CartonCloud",
+        "status": "yes",
+        "url": "https://help.cartoncloud.com/knowledge/list-of-parsers",
+        "note": "고객 포털에서 PO 생성, CSV PO Parser, API \"Create a new inbound order (purchase order)\""
+      },
+      {
+        "product": "CartonCloud",
+        "status": "yes",
+        "url": "https://api-docs.cartoncloud.com/v1/api-reference/inbound-orders-purchase-orders",
+        "note": "고객 포털에서 PO 생성, CSV PO Parser, API \"Create a new inbound order (purchase order)\""
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://help-mintsoft.theaccessgroup.com/en/articles/18788626-asn-create-and-confirm-an-asn",
+        "note": "직원은 Warehouse > Create ASN, API는 `/api/ASN`, 클라이언트 포털에서 \"raise ASNs\""
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://help-mintsoft.theaccessgroup.com/en/articles/18789496-api-create-an-asn",
+        "note": "직원은 Warehouse > Create ASN, API는 `/api/ASN`, 클라이언트 포털에서 \"raise ASNs\""
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://www.mintsoft.com/3pl-third-party-logistics/features/",
+        "note": "직원은 Warehouse > Create ASN, API는 `/api/ASN`, 클라이언트 포털에서 \"raise ASNs\""
+      },
+      {
+        "product": "ShipBob",
+        "status": "not_found",
+        "url": "https://www.shipbob.com/product/wms/",
+        "note": "WMS 페이지에는 언급 없음"
+      },
+      {
+        "product": "ShipBob (fulfillment network/API, 참고)",
+        "status": "yes",
+        "url": "https://developer.shipbob.com/2026-07/api/receiving/create-warehouse-receiving-order.md",
+        "note": "머천트 API `POST /receiving`(Warehouse Receiving Order)"
+      },
+      {
+        "product": "Extensiv",
+        "status": "yes",
+        "url": "https://help.extensiv.com/receipt-creation/importing-receipts",
+        "note": "Receipts > Import Receipts(ASN 파일), \"through an EDI or API connection\". 고객 포털에서 생성하는지는 확인 안 됨"
+      },
+      {
+        "product": "Extensiv",
+        "status": "yes",
+        "url": "https://extensiv.com/extensiv-3pl-warehouse-manager",
+        "note": "Receipts > Import Receipts(ASN 파일), \"through an EDI or API connection\". 고객 포털에서 생성하는지는 확인 안 됨"
+      }
+    ]
+  },
+  {
+    "id": "F10",
+    "feature": "Scan-based receiving with over / short / damaged discrepancy recording",
+    "refs": [
+      {
+        "product": "EZwarehouse",
+        "status": "yes",
+        "url": "https://ezwarehouse.com.au/features/barcode-scanning",
+        "note": "(부분) \"Compare expected and received quantities\", multi-inbound 스캔, API 샌드박스에서 short delivery 시뮬레이션. 파손 기록은 언급 없음"
+      },
+      {
+        "product": "EZwarehouse",
+        "status": "yes",
+        "url": "https://ezwarehouse.com.au/api-docs",
+        "note": "(부분) \"Compare expected and received quantities\", multi-inbound 스캔, API 샌드박스에서 short delivery 시뮬레이션. 파손 기록은 언급 없음"
+      },
+      {
+        "product": "CartonCloud",
+        "status": "yes",
+        "url": "https://help.cartoncloud.com/knowledge/Splitting-a-Purchase-Order-on-Mobile",
+        "note": "부족 입고는 split receiving으로 처리, 파손·격리는 \"Stock arrives damaged\" 상태 변경"
+      },
+      {
+        "product": "CartonCloud",
+        "status": "yes",
+        "url": "https://help.cartoncloud.com/knowledge/how-to-change-the-status-of-a-purchase-order-product-stock",
+        "note": "부족 입고는 split receiving으로 처리, 파손·격리는 \"Stock arrives damaged\" 상태 변경"
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://help-mintsoft.theaccessgroup.com/en/articles/18789371-access-mintsoft-app-asns",
+        "note": "앱 스캔 입고 시 초과 입고 경고와 Unexpected Product 기록, \"flagged as damaged or unexpected\""
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://www.mintsoft.com/features/warehouse-receiving/",
+        "note": "앱 스캔 입고 시 초과 입고 경고와 Unexpected Product 기록, \"flagged as damaged or unexpected\""
+      },
+      {
+        "product": "ShipBob",
+        "status": "not_found",
+        "url": "https://www.shipbob.com/product/wms/",
+        "note": "\"inventory discrepancies\" 감소를 목표로만 언급하고 기능 설명은 없음"
+      },
+      {
+        "product": "Extensiv",
+        "status": "yes",
+        "url": "https://help.extensiv.com/en_US/receiving-with-smartscan",
+        "note": "SmartScan으로 ASN 대비 스캔 입고, OS&D 리포트 \"discrepancies between the expected and actual quantities\""
+      },
+      {
+        "product": "Extensiv",
+        "status": "yes",
+        "url": "https://help.extensiv.com/en_US/transactions-reports",
+        "note": "SmartScan으로 ASN 대비 스캔 입고, OS&D 리포트 \"discrepancies between the expected and actual quantities\""
+      }
+    ]
+  },
+  {
+    "id": "F11",
+    "feature": "Scan-based putaway with suggested or directed location",
+    "refs": [
+      {
+        "product": "EZwarehouse",
+        "status": "yes",
+        "url": "https://apps.apple.com/au/app/id6830529646",
+        "note": "(부분) \"put stock away by scanning the destination location\". 추천/지시 위치는 언급 없음"
+      },
+      {
+        "product": "EZwarehouse",
+        "status": "yes",
+        "url": "https://ezwarehouse.com.au/features/barcode-scanning",
+        "note": "(부분) \"put stock away by scanning the destination location\". 추천/지시 위치는 언급 없음"
+      },
+      {
+        "product": "CartonCloud",
+        "status": "yes",
+        "url": "https://www.cartoncloud.com/platform/directed-putaway",
+        "note": "\"Every scan-in comes with a suggested storage location\", 위치를 스캔해 확정"
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://help-mintsoft.theaccessgroup.com/en/articles/18788437-directed-putaway",
+        "note": "Directed putaway 규칙(Empty Locations Only, Zone/Location Type 제한), override 시 코멘트 기록"
+      },
+      {
+        "product": "ShipBob",
+        "status": "not_found",
+        "url": "https://www.shipbob.com/product/wms/",
+        "note": "언급 없음"
+      },
+      {
+        "product": "Extensiv",
+        "status": "yes",
+        "url": "https://help.extensiv.com/en_US/receiving-with-smartscan",
+        "note": "suggested locations 목록, SmartScan directed put-away"
+      },
+      {
+        "product": "Extensiv",
+        "status": "yes",
+        "url": "https://help.extensiv.com/en_US/3pl-warehouse-manager/understanding-smartscan",
+        "note": "suggested locations 목록, SmartScan directed put-away"
+      }
+    ]
+  },
+  {
+    "id": "F12",
+    "feature": "Inventory by location / lot with movement history and CSV export",
+    "refs": [
+      {
+        "product": "EZwarehouse",
+        "status": "yes",
+        "url": "https://ezwarehouse.com.au/features/inventory-tracking",
+        "note": "위치·lot·시리얼별 재고, \"Track all inventory movements\", 현재 필터 그대로 Excel 다운로드"
+      },
+      {
+        "product": "CartonCloud",
+        "status": "yes",
+        "url": "https://www.cartoncloud.com/platform/inventory-control",
+        "note": "zone/aisle/rack/bin과 batch 단위 추적, \"Every adjustment, movement and transaction is logged\", \"Client-ready exports\""
+      },
+      {
+        "product": "CartonCloud",
+        "status": "yes",
+        "url": "https://www.cartoncloud.com/platform/wms-reporting-visibility",
+        "note": "zone/aisle/rack/bin과 batch 단위 추적, \"Every adjustment, movement and transaction is logged\", \"Client-ready exports\""
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://www.mintsoft.com/warehouse-management/",
+        "note": "모든 재고 거래가 감사 가능하고 \"easily exportable to excel\", Stock Movement 화면"
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://help-mintsoft.theaccessgroup.com/en/articles/18788587-view-product-usage-and-stock-movements",
+        "note": "모든 재고 거래가 감사 가능하고 \"easily exportable to excel\", Stock Movement 화면"
+      },
+      {
+        "product": "ShipBob",
+        "status": "yes",
+        "url": "https://www.shipbob.com/product/wms/",
+        "note": "(부분) \"location-specific inventory visibility\". 이동 이력과 내보내기는 언급 없음"
+      },
+      {
+        "product": "ShipBob (fulfillment network/API, 참고)",
+        "status": "yes",
+        "url": "https://developer.shipbob.com/2026-07/guides/inventory-history.md",
+        "note": "Inventory History API: 이벤트마다 location_id, lot_number 포함(최대 90일)"
+      },
+      {
+        "product": "Extensiv",
+        "status": "yes",
+        "url": "https://help.extensiv.com/en_US/items-reports",
+        "note": "(부분) Item Movement 리포트(from/to 위치, lot, serial, 사용자). 내보내기는 명시 없음"
+      }
+    ]
+  },
+  {
+    "id": "F13",
+    "feature": "Historical stock on a past date",
+    "refs": [
+      {
+        "product": "EZwarehouse",
+        "status": "yes",
+        "url": "https://ezwarehouse.com.au/features/inventory-tracking",
+        "note": "\"Pick a date in History to see stock as it stood then\""
+      },
+      {
+        "product": "CartonCloud",
+        "status": "yes",
+        "url": "https://cartoncloud.com/historic-stock",
+        "note": "\"run a stock report for any point in time in the past\""
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://help-mintsoft.theaccessgroup.com/en/articles/18788607-view-historic-stock-levels-for-products",
+        "note": "Historic Inventory Levels: \"view stock levels for the selected day\""
+      },
+      {
+        "product": "ShipBob",
+        "status": "not_found",
+        "url": "https://www.shipbob.com/product/wms/",
+        "note": "WMS 페이지에는 언급 없음. 머천트 API도 이동 이벤트만 제공(시점 재고는 없음)"
+      },
+      {
+        "product": "Extensiv",
+        "status": "yes",
+        "url": "https://help.extensiv.com/en_US/items-reports",
+        "note": "(부분) Inventory Analysis: \"How much inventory the warehouse had at the starting date of the report\"(SKU 단위, 위치·lot 분해 없음)"
+      }
+    ]
+  },
+  {
+    "id": "F14",
+    "feature": "Outbound orders via manual entry, CSV, Shopify, API",
+    "refs": [
+      {
+        "product": "EZwarehouse",
+        "status": "yes",
+        "url": "https://ezwarehouse.com.au/features/integrations",
+        "note": "Shopify 앱 설치 시 \"paid orders arrive at the warehouse as outbound requests\", API `POST /api/outbound/create`, \"bulk CSV uploads\""
+      },
+      {
+        "product": "EZwarehouse",
+        "status": "yes",
+        "url": "https://ezwarehouse.com.au/api-docs",
+        "note": "Shopify 앱 설치 시 \"paid orders arrive at the warehouse as outbound requests\", API `POST /api/outbound/create`, \"bulk CSV uploads\""
+      },
+      {
+        "product": "CartonCloud",
+        "status": "yes",
+        "url": "https://help.cartoncloud.com/knowledge/list-of-parsers",
+        "note": "CSV Sale Order Parser, API \"Create a new outbound order (sale order)\", Shopify 연동(추적번호 회신)"
+      },
+      {
+        "product": "CartonCloud",
+        "status": "yes",
+        "url": "https://api-docs.cartoncloud.com/v1/api-reference/outbound-orders-sale-orders",
+        "note": "CSV Sale Order Parser, API \"Create a new outbound order (sale order)\", Shopify 연동(추적번호 회신)"
+      },
+      {
+        "product": "CartonCloud",
+        "status": "yes",
+        "url": "https://www.cartoncloud.com/integrations-ecommerce-platforms",
+        "note": "CSV Sale Order Parser, API \"Create a new outbound order (sale order)\", Shopify 연동(추적번호 회신)"
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://help-mintsoft.theaccessgroup.com/en/articles/18788663-bulk-upload-orders-configuration-and-setup",
+        "note": "스프레드시트 업로드, Shopify의 \"paid and unfulfilled\" 주문 가져오기, `PUT /api/Order`"
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://help-mintsoft.theaccessgroup.com/en/articles/18788466-shopify-integration",
+        "note": "스프레드시트 업로드, Shopify의 \"paid and unfulfilled\" 주문 가져오기, `PUT /api/Order`"
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://help-mintsoft.theaccessgroup.com/en/articles/18788406-create-an-order-using-the-mintsoft-api",
+        "note": "스프레드시트 업로드, Shopify의 \"paid and unfulfilled\" 주문 가져오기, `PUT /api/Order`"
+      },
+      {
+        "product": "ShipBob",
+        "status": "yes",
+        "url": "https://www.shipbob.com/in-house-fulfillment/",
+        "note": "(부분) \"Turnkey integrations with all major ecommerce platforms\", \"Developer API for custom integrations\". CSV는 언급 없음"
+      },
+      {
+        "product": "ShipBob (fulfillment network/API, 참고)",
+        "status": "yes",
+        "url": "https://developer.shipbob.com/2026-07/api/orders/create-order.md",
+        "note": "머천트 API `POST /order`"
+      },
+      {
+        "product": "Extensiv",
+        "status": "yes",
+        "url": "https://help.extensiv.com/en_US/importing-orders-via-spreadsheet-in-bulk",
+        "note": "CSV/Text 주문 대량 import, Shopify 주문·재고 동기화, EDI/API"
+      },
+      {
+        "product": "Extensiv",
+        "status": "yes",
+        "url": "https://extensiv.com/extensiv-3pl-warehouse-manager",
+        "note": "CSV/Text 주문 대량 import, Shopify 주문·재고 동기화, EDI/API"
+      }
+    ]
+  },
+  {
+    "id": "F15",
+    "feature": "Allocation by FIFO / FEFO, with backorders",
+    "refs": [
+      {
+        "product": "EZwarehouse",
+        "status": "yes",
+        "url": "https://ezwarehouse.com.au/features/inventory-tracking",
+        "note": "(부분) \"Automatic FIFO and FEFO picking plans\". 백오더는 홈페이지 할당 화면 스크린샷의 \"Include backorders\" 문구뿐"
+      },
+      {
+        "product": "EZwarehouse",
+        "status": "yes",
+        "url": "https://ezwarehouse.com.au/",
+        "note": "(부분) \"Automatic FIFO and FEFO picking plans\". 백오더는 홈페이지 할당 화면 스크린샷의 \"Include backorders\" 문구뿐"
+      },
+      {
+        "product": "CartonCloud",
+        "status": "yes",
+        "url": "https://help.cartoncloud.com/knowledge/How-CartonCloud-chooses-outgoing-stock-Stock-Selection-Methods",
+        "note": "FEFO/FIFO/LIFO 선택, 백오더는 \"splits, holds or releases lines\""
+      },
+      {
+        "product": "CartonCloud",
+        "status": "yes",
+        "url": "https://www.cartoncloud.com/platform/wms-order-processing",
+        "note": "FEFO/FIFO/LIFO 선택, 백오더는 \"splits, holds or releases lines\""
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://help-mintsoft.theaccessgroup.com/en/articles/18788621-understand-stock-allocation-and-picking-logic",
+        "note": "유통기한이 가장 빠른 재고 우선, 같으면 FIFO. Back Order 할당 정책과 자동 재처리"
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://help-mintsoft.theaccessgroup.com/en/articles/18789075-resolve-stock-allocation-and-back-order-issues",
+        "note": "유통기한이 가장 빠른 재고 우선, 같으면 FIFO. Back Order 할당 정책과 자동 재처리"
+      },
+      {
+        "product": "ShipBob",
+        "status": "not_found",
+        "url": "https://www.shipbob.com/product/wms/",
+        "note": "WMS 페이지에는 언급 없음"
+      },
+      {
+        "product": "ShipBob (fulfillment network/API, 참고)",
+        "status": "yes",
+        "url": "https://www.shipbob.com/inventory-management/lot-tracking/",
+        "note": "풀필먼트 네트워크: 유통기한이 가장 가까운 lot부터 출고"
+      },
+      {
+        "product": "Extensiv",
+        "status": "yes",
+        "url": "https://help.extensiv.com/3pl-warehouse-manager-inventory-management/understanding-allocation-logic",
+        "note": "FIFO(기본)/LIFO/FEFO, 초과 할당 주문은 \"back-orders those line items\""
+      }
+    ]
+  },
+  {
+    "id": "F16",
+    "feature": "Picking sorted by location sequence with scan verification",
+    "refs": [
+      {
+        "product": "EZwarehouse",
+        "status": "yes",
+        "url": "https://apps.apple.com/au/app/id6830529646",
+        "note": "앱에서 \"location by location\" 순서로 선반을 스캔한 뒤 품목/시리얼 스캔, \"Barcode and serial verification while picking\""
+      },
+      {
+        "product": "EZwarehouse",
+        "status": "yes",
+        "url": "https://ezwarehouse.com.au/",
+        "note": "앱에서 \"location by location\" 순서로 선반을 스캔한 뒤 품목/시리얼 스캔, \"Barcode and serial verification while picking\""
+      },
+      {
+        "product": "CartonCloud",
+        "status": "yes",
+        "url": "https://help.cartoncloud.com/x/FweYHw",
+        "note": "\"Sort Pick/Pack List by Warehouse Locations Pick Order\", 위치·SKU·batch·expiry·serial 검증"
+      },
+      {
+        "product": "CartonCloud",
+        "status": "yes",
+        "url": "https://www.cartoncloud.com/platform/wms-mobile-app",
+        "note": "\"Sort Pick/Pack List by Warehouse Locations Pick Order\", 위치·SKU·batch·expiry·serial 검증"
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://help-mintsoft.theaccessgroup.com/en/articles/18789673-set-up-pick-sequence-ids-for-efficient-picking",
+        "note": "위치별 Pick Sequence ID, 바코드 검증 피킹 규칙"
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://help-mintsoft.theaccessgroup.com/en/articles/18788636-use-barcode-verified-picking",
+        "note": "위치별 Pick Sequence ID, 바코드 검증 피킹 규칙"
+      },
+      {
+        "product": "ShipBob",
+        "status": "not_found",
+        "url": "https://www.shipbob.com/product/wms/",
+        "note": "batch/cluster/single-order 피킹 방식만 있고 위치 순서와 스캔 검증 언급은 없음"
+      },
+      {
+        "product": "Extensiv",
+        "status": "yes",
+        "url": "https://help.extensiv.com/outbound-operations/enabling-pick-paths",
+        "note": "Pick Path 값 오름차순 피킹, lot/serial \"Require Scan at Pick\""
+      },
+      {
+        "product": "Extensiv",
+        "status": "yes",
+        "url": "https://help.extensiv.com/item-creation/entering-basic-item-details",
+        "note": "Pick Path 값 오름차순 피킹, lot/serial \"Require Scan at Pick\""
+      }
+    ]
+  },
+  {
+    "id": "F17",
+    "feature": "Scan-to-pack with box or pallet size presets and weight/dimensions",
+    "refs": [
+      {
+        "product": "EZwarehouse",
+        "status": "yes",
+        "url": "https://apps.apple.com/au/app/id6830529646",
+        "note": "(부분) \"pack items into cartons or pallets and record dimensions and weight\". 박스 규격 프리셋은 언급 없음"
+      },
+      {
+        "product": "EZwarehouse",
+        "status": "yes",
+        "url": "https://ezwarehouse.com.au/",
+        "note": "(부분) \"pack items into cartons or pallets and record dimensions and weight\". 박스 규격 프리셋은 언급 없음"
+      },
+      {
+        "product": "CartonCloud",
+        "status": "yes",
+        "url": "https://help.cartoncloud.com/knowledge/pack-screen",
+        "note": "Transport Product(박스·사첼) 바코드를 스캔하면 치수 자동 입력, 상품 중량 누적"
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://help-mintsoft.theaccessgroup.com/en/articles/18788482-new-box-packing-screen",
+        "note": "치수가 저장된 Shipping Box를 선택하거나 직접 입력, \"Calc Weight\", 스캔 패킹"
+      },
+      {
+        "product": "ShipBob",
+        "status": "not_found",
+        "url": "https://www.shipbob.com/product/wms/",
+        "note": "\"prescriptive, visual step-by-step packing flows\"만 있고 박스 프리셋과 중량 언급은 없음"
+      },
+      {
+        "product": "Extensiv",
+        "status": "yes",
+        "url": "https://help.extensiv.com/order-processing/packing-in-the-small-parcel-space",
+        "note": "SmartPack에서 패키지 유형 스캔/선택, Custom Dimensions(저울 필요), \"require team members to scan each SKU\""
+      },
+      {
+        "product": "Extensiv",
+        "status": "yes",
+        "url": "https://help.extensiv.com/en_US/outbound-operations/using-the-require-scan-to-pack-feature",
+        "note": "SmartPack에서 패키지 유형 스캔/선택, Custom Dimensions(저울 필요), \"require team members to scan each SKU\""
+      }
+    ]
+  },
+  {
+    "id": "F18",
+    "feature": "Packing slip and shipping label printing",
+    "refs": [
+      {
+        "product": "EZwarehouse",
+        "status": "yes",
+        "url": "https://apps.apple.com/au/app/id6830529646",
+        "note": "\"print shipping labels and packing lists to an AirPrint printer\""
+      },
+      {
+        "product": "CartonCloud",
+        "status": "yes",
+        "url": "https://help.cartoncloud.com/knowledge/pack-screen",
+        "note": "\"Print Packing Slip\"(A4), \"Complete packing & print labels\""
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://help-mintsoft.theaccessgroup.com/en/articles/18789066-print-and-unprint-a-despatch-note",
+        "note": "Despatch note 개별/배치 출력, 100개 이상 택배사의 배송 라벨"
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://www.mintsoft.com/order-management/",
+        "note": "Despatch note 개별/배치 출력, 100개 이상 택배사의 배송 라벨"
+      },
+      {
+        "product": "ShipBob",
+        "status": "not_found",
+        "url": "https://www.shipbob.com/product/wms/",
+        "note": "\"picked, packed, and labeled\" 상태 집계만 있음"
+      },
+      {
+        "product": "Extensiv",
+        "status": "yes",
+        "url": "https://help.extensiv.com/order-processing/packing-in-the-small-parcel-space",
+        "note": "Documents > Packing Slip, \"create and print custom labels right from the WMS\""
+      },
+      {
+        "product": "Extensiv",
+        "status": "yes",
+        "url": "https://www.extensiv.com/extensiv-3pl-warehouse-manager/small-parcel-suite",
+        "note": "Documents > Packing Slip, \"create and print custom labels right from the WMS\""
+      }
+    ]
+  },
+  {
+    "id": "F19",
+    "feature": "Dispatch with tracking number and carrier manifest",
+    "refs": [
+      {
+        "product": "EZwarehouse",
+        "status": "yes",
+        "url": "https://ezwarehouse.com.au/",
+        "note": "(부분) \"print the manifest and mark it shipped\", \"tracking numbers flow back to Shopify, the client portal and webhooks\". API의 carrierName/trackingNumber는 창고가 입력함. 택배사 전자 manifest 연동인지는 불명"
+      },
+      {
+        "product": "EZwarehouse",
+        "status": "yes",
+        "url": "https://ezwarehouse.com.au/api-docs",
+        "note": "(부분) \"print the manifest and mark it shipped\", \"tracking numbers flow back to Shopify, the client portal and webhooks\". API의 carrierName/trackingNumber는 창고가 입력함. 택배사 전자 manifest 연동인지는 불명"
+      },
+      {
+        "product": "CartonCloud",
+        "status": "yes",
+        "url": "https://help.cartoncloud.com/knowledge/Australia-Post-Integration",
+        "note": "(부분) AusPost 연동: 추적번호를 주문에 회신, 라벨 출력. 택배사 manifest/lodgement는 문서에 없음"
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://help-mintsoft.theaccessgroup.com/en/articles/18788725-australia-post-auspost-integration",
+        "note": "AusPost \"Create Manifest\"(Closeout ID, PDF/CSV), 추적번호 CSV 업로드 후 Despatched 처리"
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://help-mintsoft.theaccessgroup.com/en/articles/18789609-upload-tracking-numbers-in-bulk",
+        "note": "AusPost \"Create Manifest\"(Closeout ID, PDF/CSV), 추적번호 CSV 업로드 후 Despatched 처리"
+      },
+      {
+        "product": "ShipBob",
+        "status": "not_found",
+        "url": "https://www.shipbob.com/product/wms/",
+        "note": "\"order routing and carrier selection\"만 있고 추적번호와 manifest 언급은 없음"
+      },
+      {
+        "product": "Extensiv",
+        "status": "yes",
+        "url": "https://help.extensiv.com/en_US/shipping-with-australia-post",
+        "note": "Australia Post EOD manifest(전자/PDF), 추적 지원"
+      }
+    ]
+  },
+  {
+    "id": "F20",
+    "feature": "Mobile app or mobile web for floor staff (native app vs browser)",
+    "refs": [
+      {
+        "product": "EZwarehouse",
+        "status": "yes",
+        "url": "https://apps.apple.com/au/app/id6830529646",
+        "note": "네이티브 iOS 직원 앱(카메라/핸드헬드 스캐너), 웹 카메라 스캔은 \"There is no app to install\". Google Play 페이지는 본문 로드 실패"
+      },
+      {
+        "product": "EZwarehouse",
+        "status": "yes",
+        "url": "https://ezwarehouse.com.au/features/barcode-scanning",
+        "note": "네이티브 iOS 직원 앱(카메라/핸드헬드 스캐너), 웹 카메라 스캔은 \"There is no app to install\". Google Play 페이지는 본문 로드 실패"
+      },
+      {
+        "product": "EZwarehouse",
+        "status": "unloaded",
+        "url": "https://play.google.com/store/apps/details?id=au.com.ezwarehouse.app",
+        "note": "Google Play 페이지는 제목(\"EZwarehouse: WMS & Inventory\")만 로드되고 설명 본문은 로드되지 않음"
+      },
+      {
+        "product": "CartonCloud",
+        "status": "yes",
+        "url": "https://www.cartoncloud.com/platform/wms-mobile-app",
+        "note": "\"native iOS and Android apps\""
+      },
+      {
+        "product": "CartonCloud",
+        "status": "yes",
+        "url": "https://help.cartoncloud.com/knowledge/introducing-the-warehouse-mobile-app",
+        "note": "\"native iOS and Android apps\""
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://www.mintsoft.com/mobile-barcode-inventory/mobile-app/",
+        "note": "네이티브 Android 앱(Android 11+ 전용), iOS 언급 없음"
+      },
+      {
+        "product": "ShipBob",
+        "status": "not_found",
+        "url": "https://www.shipbob.com/product/wms/",
+        "note": "클라우드 원격 접속만 언급, 모바일 앱 언급 없음"
+      },
+      {
+        "product": "Extensiv",
+        "status": "yes",
+        "url": "https://help.extensiv.com/en_US/3pl-warehouse-manager/understanding-smartscan",
+        "note": "SmartScan은 \"our web-based mobile scanning application\"(브라우저), Android/iOS 기기"
+      }
+    ]
+  },
+  {
+    "id": "F21",
+    "feature": "Offline or poor-connectivity handling for scanning",
+    "refs": [
+      {
+        "product": "EZwarehouse",
+        "status": "not_found",
+        "url": "https://apps.apple.com/au/app/id6830529646",
+        "note": "오프라인 언급 없음(앱은 \"syncs with the same EZwarehouse workspace\")"
+      },
+      {
+        "product": "EZwarehouse",
+        "status": "not_found",
+        "url": "https://ezwarehouse.com.au/features/barcode-scanning",
+        "note": "오프라인 언급 없음(앱은 \"syncs with the same EZwarehouse workspace\")"
+      },
+      {
+        "product": "CartonCloud",
+        "status": "not_found",
+        "url": "https://help.cartoncloud.com/knowledge/Stocktake",
+        "note": "반대 근거: \"Stocktake requires an uninterrupted internet connection to work on portable devices\""
+      },
+      {
+        "product": "Mintsoft",
+        "status": "not_found",
+        "url": "https://help-mintsoft.theaccessgroup.com/en/articles/18788698-access-mintsoft-app-device-requirements",
+        "note": "기기 요건과 앱 페이지에 오프라인 언급 없음"
+      },
+      {
+        "product": "Mintsoft",
+        "status": "not_found",
+        "url": "https://www.mintsoft.com/mobile-barcode-inventory/mobile-app/",
+        "note": "기기 요건과 앱 페이지에 오프라인 언급 없음"
+      },
+      {
+        "product": "ShipBob",
+        "status": "not_found",
+        "url": "https://www.shipbob.com/product/wms/",
+        "note": "언급 없음"
+      },
+      {
+        "product": "Extensiv",
+        "status": "not_found",
+        "url": "https://help.extensiv.com/en_US/3pl-warehouse-manager/understanding-smartscan",
+        "note": "반대 근거: \"on a supported device with an Internet connection\""
+      }
+    ]
+  },
+  {
+    "id": "F22",
+    "feature": "Keyboard-wedge / PDA / Bluetooth scanner support",
+    "refs": [
+      {
+        "product": "EZwarehouse",
+        "status": "yes",
+        "url": "https://ezwarehouse.com.au/features/barcode-scanning",
+        "note": "\"Any USB or Bluetooth scanner, or the camera on a phone or tablet\". keyboard wedge/PDA라는 표현은 없음"
+      },
+      {
+        "product": "CartonCloud",
+        "status": "yes",
+        "url": "https://help.cartoncloud.com/knowledge/scanning-devices",
+        "note": "Zebra(TC21/TC22/MC930 등)와 Honeywell 모바일 컴퓨터, Bluetooth 스캐너(EYOYO, ProGlove)"
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://help-mintsoft.theaccessgroup.com/en/articles/18788795-access-mintsoft-app-scanner-configuration-settings",
+        "note": "Zebra DataWedge \"Keystroke output\", Honeywell \"Wedge Method\"=Keyboard, 휴대폰에는 Bluetooth 리더 페어링"
+      },
+      {
+        "product": "Mintsoft",
+        "status": "yes",
+        "url": "https://help-mintsoft.theaccessgroup.com/en/articles/18788698-access-mintsoft-app-device-requirements",
+        "note": "Zebra DataWedge \"Keystroke output\", Honeywell \"Wedge Method\"=Keyboard, 휴대폰에는 Bluetooth 리더 페어링"
+      },
+      {
+        "product": "ShipBob",
+        "status": "not_found",
+        "url": "https://www.shipbob.com/product/wms/",
+        "note": "언급 없음"
+      },
+      {
+        "product": "Extensiv",
+        "status": "yes",
+        "url": "https://help.extensiv.com/order-processing/packing-in-the-small-parcel-space",
+        "note": "패킹 스테이션에 \"USB or Bluetooth barcode scanner\", SmartScan은 Zebra/Keyence 기기 지원"
+      },
+      {
+        "product": "Extensiv",
+        "status": "yes",
+        "url": "https://help.extensiv.com/en_US/outbound-operations/packing-orders-with-smartscan",
+        "note": "패킹 스테이션에 \"USB or Bluetooth barcode scanner\", SmartScan은 Zebra/Keyence 기기 지원"
+      }
+    ]
+  }
+]

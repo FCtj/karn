@@ -1,0 +1,72 @@
+---
+/** 기능 22개 × 경쟁 서비스 5곳 비교표. 칸을 누르면 근거 페이지가 열린다. 데이터: src/data/evidence.json */
+import evidence from '../data/evidence.json';
+import { FEATURE_KO, PRODUCTS } from '../data/evidence-meta';
+type Ref = { product: string; status: string; url?: string; note: string };
+const cell = (refs: Ref[]) => {
+	const ys = refs.filter((r) => r.status === 'yes');
+	if (ys.length) {
+		const part = ys.every((r) => r.note.startsWith('(부분)'));
+		return { sym: part ? '◐' : '✅', kind: part ? 'warn' : 'good', title: part ? '있음(일부 확인)' : '있음', url: ys[0].url };
+	}
+	if (refs.some((r) => r.status === 'unloaded')) return { sym: '?', kind: 'code', title: '페이지 로드 실패' };
+	return { sym: '–', kind: 'none', title: '공개 페이지에서 확인 안 됨' };
+};
+const rows = (evidence as { id: string; refs: Ref[] }[]).map((f) => ({
+	id: f.id,
+	ko: FEATURE_KO[f.id][0],
+	screen: FEATURE_KO[f.id][1],
+	cells: PRODUCTS.map((p) => cell(f.refs.filter((r) => r.product === p))),
+}));
+const totals = PRODUCTS.map((_, i) => rows.filter((r) => r.cells[i].kind === 'good' || r.cells[i].kind === 'warn').length);
+---
+
+<div class="wrap not-content">
+	<table>
+		<thead>
+			<tr><th>ID</th><th>기능</th><th>관련 화면</th>{PRODUCTS.map((p) => <th class="c">{p}</th>)}</tr>
+		</thead>
+		<tbody>
+			{
+				rows.map((r) => (
+					<tr>
+						<td class="mono">{r.id}</td>
+						<td>{r.ko}</td>
+						<td class="muted">{r.screen}</td>
+						{r.cells.map((c) => (
+							<td class="c">
+								{c.url ? (
+									<a href={c.url} target="_blank" rel="noopener" title={c.title}><span class:list={['s', c.kind]}>{c.sym}</span></a>
+								) : (
+									<span class:list={['s', c.kind]} title={c.title}>{c.sym}</span>
+								)}
+							</td>
+						))}
+					</tr>
+				))
+			}
+		</tbody>
+		<tfoot>
+			<tr><td></td><td><b>확인된 기능 수</b></td><td></td>{totals.map((t) => <td class="c"><b>{t}</b><span class="muted"> / 22</span></td>)}</tr>
+		</tfoot>
+	</table>
+</div>
+<p class="legend">✅ 있음 · ◐ 있음(일부 확인) · – 공개 페이지에서 확인 안 됨 · ? 페이지 로드 실패. 칸을 누르면 근거 페이지가 새 탭으로 열립니다.</p>
+
+<style>
+	.wrap { overflow-x: auto; border: 1px solid var(--st-line); border-radius: 10px; margin: 1rem 0 0.4rem; background: var(--st-surface); }
+	.wrap table { display: table; width: 100%; border-collapse: collapse; font-size: 0.82rem; min-width: 46rem; }
+	th { text-align: left; font-size: 0.72rem; color: var(--st-muted); background: var(--st-surface-2); padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--st-line); white-space: nowrap; }
+	td { padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--st-line); color: var(--st-ink); }
+	.c { text-align: center; white-space: nowrap; }
+	.mono { font-family: var(--sl-font-mono); font-size: 0.75rem; }
+	.muted { color: var(--st-muted); font-size: 0.75rem; }
+	a { text-decoration: none; }
+	.s { display: inline-block; min-width: 1.6rem; padding: 0.05rem 0.3rem; border-radius: 5px; font-weight: 700; }
+	.s.good { background: var(--st-good-soft); color: var(--st-good); }
+	.s.warn { background: var(--st-warn-soft); color: var(--st-warn); }
+	.s.code { background: var(--st-surface-2); color: var(--st-ink); }
+	.s.none { color: var(--st-muted); }
+	tfoot td { background: var(--st-surface-2); border-top: 2px solid var(--st-line); border-bottom: none; }
+	.legend { font-size: 0.8rem; color: var(--st-muted); }
+</style>

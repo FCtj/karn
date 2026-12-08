@@ -1,0 +1,52 @@
+---
+/** UX 하루 흐름의 한 순간: 계기 → 누가·어디서 → 단계 → 화면 반응 → 끝났다는 신호 → 예외 */
+type Who = 'c' | 'o' | 'f' | 'p';
+interface Props {
+	time: string;
+	sub?: string;
+	title: string;
+	why: string;
+	who: [Who, string][];
+	steps: string[];
+	sys?: string;
+	done: string;
+	ex?: string;
+}
+const { time, sub, title, why, who, steps, sys, done, ex } = Astro.props;
+const label: Record<Who, string> = { c: '화주', o: '사무실', f: '현장', p: '패킹' };
+---
+
+<article class="moment not-content">
+	<div class="time">{time}{sub && <small>{sub}</small>}</div>
+	<div class="body">
+		<h4>{title}</h4>
+		<p class="why"><b>앱을 켜는 이유</b>{why}</p>
+		<p class="ww">{who.map(([k, t]) => <span class="wpair"><span class:list={['who', k]}>{label[k]}</span>{t}</span>)}</p>
+		<ol>{steps.map((s) => <li set:html={s} />)}</ol>
+		{sys && <p class="sys"><b>화면 반응</b><span set:html={sys} /></p>}
+		<p class="done"><b>끝났다는 신호</b><span set:html={done} /></p>
+		{ex && <p class="ex"><b>이럴 땐</b><span set:html={ex} /></p>}
+	</div>
+</article>
+
+<style>
+	.moment { position: relative; display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 1rem; margin: 0 0 1rem; }
+	.time { font-family: var(--sl-font-mono); font-weight: 600; font-size: 0.85rem; color: var(--st-ink); text-align: right; display: flex; flex-direction: column; padding-top: 0.6rem; }
+	.time small { font-family: var(--sl-font); font-weight: 400; font-size: 0.72rem; color: var(--st-muted); }
+	.body { background: var(--st-surface); border: 1px solid var(--st-line); border-left: 3px solid var(--st-wms); border-radius: 10px; padding: 0.85rem 1rem; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; }
+	h4 { margin: 0; font-size: 1rem; color: var(--st-ink); }
+	p { margin: 0; font-size: 0.88rem; color: var(--st-ink); }
+	p b { font-size: 0.72rem; letter-spacing: 0.03em; color: var(--st-muted); margin-right: 0.5rem; }
+	.ww { display: flex; flex-wrap: wrap; gap: 0.3rem 0.9rem; font-size: 0.8rem; color: var(--st-muted); }
+	.who { display: inline-flex; font-size: 0.7rem; font-weight: 700; padding: 0.05rem 0.45rem; border-radius: 999px; margin-right: 0.35rem; }
+	.who.c { background: var(--st-exp-soft); color: var(--st-exp); }
+	.who.o { background: var(--st-accent-soft); color: var(--st-accent); }
+	.who.f { background: var(--st-wms-soft); color: var(--st-wms); }
+	.who.p { background: var(--st-tms-soft); color: var(--st-tms); }
+	ol { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.88rem; color: var(--st-ink); }
+	ol li { margin: 0; }
+	.done { background: var(--st-good-soft); color: var(--st-good); border-radius: 7px; padding: 0.4rem 0.6rem; }
+	.done b { color: var(--st-good); }
+	.ex { font-size: 0.82rem; color: var(--st-muted); border-top: 1px dashed var(--st-line); padding-top: 0.4rem; }
+	@media (max-width: 40rem) { .moment { grid-template-columns: minmax(0, 1fr); gap: 0.3rem; } .time { text-align: left; flex-direction: row; gap: 0.5rem; padding-top: 0; } }
+</style>
