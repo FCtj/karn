@@ -29,8 +29,8 @@ export default defineConfig({
 			sidebar: [
 				{ label: '한눈에 보기', link: '/' },
 				{
-					label: '개발 현황',
-					items: [{ label: '창고관리 개발 계획', slug: 'dev/wms-plan' }],
+					label: '기획',
+					items: [{ label: '창고관리 기획', slug: 'dev/wms-plan' }],
 				},
 				{
 					label: '프로젝트',
@@ -45,15 +45,6 @@ export default defineConfig({
 						{ label: '창고 관리 (WMS)', slug: 'domains/wms' },
 						{ label: '해외 수입·특송', slug: 'domains/express' },
 						{ label: '호주 배송 (TMS)', slug: 'domains/tms' },
-					],
-				},
-				{
-					label: '설계',
-					items: [
-						{ label: '통합 플랫폼 구조', slug: 'design/platform' },
-						{ label: '웹 전용 기술', slug: 'design/web-only' },
-						{ label: '호주 규제 체크', slug: 'design/regulations' },
-						{ label: '로드맵', slug: 'design/roadmap' },
 					],
 				},
 				{

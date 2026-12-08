@@ -1,13 +1,13 @@
 ---
-title: 창고관리 개발 계획
-description: 창고관리(WMS) 요구사항 확정안, 관리자 화면 구성, 첫 2주 개발 범위
+title: 창고관리 기획
+description: 창고관리(WMS) 요구사항 확정안과 관리자 화면 구성
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 import Chip from '../../../components/Chip.astro';
 import WmsDashboardMock from '../../../components/WmsDashboardMock.astro';
 
-**개발은 창고관리(WMS)부터 시작합니다.** 업계 조사(시장·실무 관점)와 기술 분해(화면·데이터·API 관점)를 따로 진행한 뒤, 두 결과를 대조해 요구사항을 확정했습니다.
+**창고관리(WMS)를 첫 번째 패키지로 기획하고 있습니다.** 업계 조사(시장·실무 관점)와 기능 분해(화면·데이터 관점)를 따로 진행한 뒤, 두 결과를 대조해 요구사항을 정리했습니다. 현재 업무 흐름(UX)을 상세히 다듬는 중입니다.
 
 ## 관리자 홈 화면 구성
 
@@ -19,29 +19,16 @@ import WmsDashboardMock from '../../../components/WmsDashboardMock.astro';
 |---|---|---|---|
 | 홈 | WMS 대시보드 (KPI, 작업 큐, 알림) | 관리자 | <Chip kind="mvp">MVP</Chip> |
 | 작업함 | 작업함·예외 처리 | 관리자 | <Chip kind="mvp">MVP</Chip> |
-| 입고 | 입고 예정(ASN) 목록·상세 | 관리자 | <Chip kind="mvp">MVP</Chip> <Chip kind="good">2주</Chip> |
+| 입고 | 입고 예정(ASN) 목록·상세 | 관리자 | <Chip kind="mvp">MVP</Chip> |
 | 재고 | 재고 현황·이력, 재고 조정·승인, 실사 계획·차이 승인 | 관리자 | <Chip kind="mvp">MVP</Chip> |
-| 출고 | 출고 주문, 출하·매니페스트 | 관리자 | <Chip kind="mvp">MVP</Chip> <Chip kind="good">2주</Chip> |
+| 출고 | 출고 주문, 출하·매니페스트 | 관리자 | <Chip kind="mvp">MVP</Chip> |
 | 반품 | 반품 접수·검수·판정 | 관리자·현장 | <Chip kind="mvp">MVP</Chip> |
-| 기준 정보 | 상품(SKU·바코드), 로케이션 | 관리자 | <Chip kind="mvp">MVP</Chip> <Chip kind="good">2주</Chip> |
+| 기준 정보 | 상품(SKU·바코드), 로케이션 | 관리자 | <Chip kind="mvp">MVP</Chip> |
 | 정산 | 요율표·청구서 | 관리자 | <Chip kind="mvp">MVP</Chip> |
 | 설정 | 창고·화주·사용자, 연동 | 관리자 | <Chip kind="mvp">MVP</Chip> |
-| 현장 | 입고 검수, 적치, 피킹, 패킹·라벨, 조회·이동·실사 | 현장 직원 (PDA) | <Chip kind="mvp">MVP</Chip> <Chip kind="good">2주</Chip> |
+| 현장 | 입고 검수, 적치, 피킹, 패킹·라벨, 조회·이동·실사 | 현장 직원 (PDA) | <Chip kind="mvp">MVP</Chip> |
 | 화주 포털 | 재고·작업·청구 조회, 상품·입출고 요청 | 화주 | <Chip kind="mvp">MVP</Chip> |
 | 이후 | 창고 간 이동, 고급 작업 규칙 | 관리자 | <Chip kind="v2">V2</Chip> |
-
-## 첫 2주 개발 범위
-
-| 근무일 | 구현 | 완료 기준 |
-|---|---|---|
-| Day 1–2 | 로그인, 회사·창고·화주 데이터 분리, 재고 원장, 기초 데이터 | 다른 회사·화주의 데이터에 접근할 수 없음 |
-| Day 3–4 | 입고 예정 등록, 스캔 검수, 차이 승인, 적치 | 입고 칸 → 보관 칸 이동 후 수량 합계 유지 |
-| Day 5–6 | 출고 등록, 선입선출 할당, 피킹 스캔 | 재고 부족 시 대기 처리, 동시에 두 주문이 같은 재고를 가져가지 못함 |
-| Day 7–8 | 패킹, 패킹 슬립 인쇄, 운송장 번호 입력, 출하 | 출하를 두 번 눌러도 재고는 한 번만 차감 |
-| Day 9 | 끊김 대비 스캔 재전송, 변경 이력 | 재접속 후 다시 보내도 중복 반영 없음 |
-| Day 10 | 실제 PDA로 전 구간 시연 | 입고 10 → 적치 10 → 출고 4 → 남은 재고 6 |
-
-2주 다음 순서: ① 로트·유통기한·선만료 출고·리콜 조회 → ② 실사·반품·조정 → ③ 화주 포털 → ④ 요율표·청구·세금계산서 → ⑤ Shopify 연동.
 
 ## 우선순위를 정리한 항목
 
@@ -50,7 +37,7 @@ import WmsDashboardMock from '../../../components/WmsDashboardMock.astro';
 | AusPost·StarTrack 라벨 연동 | <Chip kind="v2">V2</Chip> | 고객사 계약 계정과 라벨 인증이 필요하다. 처음엔 운송장 번호 입력·CSV로 처리 |
 | Xero 회계 연동 | <Chip kind="v2">V2</Chip> | 처음엔 Xero·MYOB용 CSV 내보내기로 처리 |
 | Shopify / WooCommerce | Shopify <Chip kind="mvp">MVP</Chip>, WooCommerce <Chip kind="v2">V2</Chip> | 연동은 하나씩 검증 |
-| 반품 | <Chip kind="mvp">MVP</Chip> | 실제 운영에 반품 재고 처리가 필요 (2주 범위 밖) |
+| 반품 | <Chip kind="mvp">MVP</Chip> | 실제 운영에 반품 재고 처리가 필요 |
 | 창고 간 이동 | <Chip kind="v2">V2</Chip> | 첫 고객은 창고 1곳 기준. 칸 간 이동은 MVP |
 | 월 최소 청구액 | <Chip kind="v2">V2</Chip> | 기본 청구 검증 후 추가 |
 
@@ -81,9 +68,8 @@ import WmsDashboardMock from '../../../components/WmsDashboardMock.astro';
 
 ## 확인이 필요한 사항
 
-1. 기술 스택과 호스팅 (개발 시작 전 결정)
-2. 첫 파일럿 고객의 업종, 주문량, 과금 방식
-3. 현장 기기: PDA 기종, 라벨 프린터 종류
-4. 모든 화주가 모든 창고를 쓰는지 여부
-5. 유통기한 정책: 최소 잔여 기한, 부분 할당
-6. 작업료 생성 시점, 보관료 기준(일 마감 vs 일중 최대), 해외 화주 GST
+1. 첫 파일럿 고객의 업종, 주문량, 과금 방식
+2. 현장 기기: PDA 기종, 라벨 프린터 종류
+3. 모든 화주가 모든 창고를 쓰는지 여부
+4. 유통기한 정책: 최소 잔여 기한, 부분 할당
+5. 작업료 생성 시점, 보관료 기준(일 마감 vs 일중 최대), 해외 화주 GST
