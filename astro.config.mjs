@@ -43,6 +43,8 @@ export default defineConfig({
 						{ label: '기능 근거·경쟁 비교', slug: 'dev/wms-evidence', attrs: { 'data-n': 'W4' } },
 						{ label: '화면 와이어프레임', slug: 'dev/wms-wireframes', attrs: { 'data-n': 'W5' } },
 						{ label: '로트·유통기한 기획 (검토 중)', slug: 'dev/wms-lot-plan', attrs: { 'data-n': 'W6' } },
+						{ label: '로트 업무 흐름 (UX)', slug: 'dev/wms-lot-ux', attrs: { 'data-n': 'W6' } },
+						{ label: '로트 화면 와이어프레임', slug: 'dev/wms-lot-wireframes', attrs: { 'data-n': 'W6' } },
 					],
 				},
 				{
