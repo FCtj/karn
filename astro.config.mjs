@@ -27,7 +27,7 @@ export default defineConfig({
 			lastUpdated: false,
 			pagination: true,
 			sidebar: [
-				{ label: '한눈에 보기', link: '/dashboard/' },
+				{ label: '한눈에 보기', link: '/' },
 				{
 					label: '개발 현황',
 					items: [{ label: '창고관리 개발 계획', slug: 'dev/wms-plan' }],
