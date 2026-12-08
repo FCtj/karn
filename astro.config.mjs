@@ -30,39 +30,40 @@ export default defineConfig({
 			],
 			lastUpdated: false,
 			pagination: true,
+			// 아티팩트 작업 공간 목차와 같은 묶음·번호(공개 범위만: 기초·설계 장은 넣지 않음)
 			sidebar: [
-				{ label: '한눈에 보기', link: '/' },
+				{ label: '시작', items: [{ label: '한눈에 보기', link: '/', attrs: { 'data-n': '00' } }] },
 				{
-					label: '창고관리 서비스',
+					label: '창고관리 서비스 · 개발 중',
 					items: [
-						{ label: '서비스 개요 · 시연 앱', slug: 'dev/wms-service' },
-						{ label: '창고관리 기획', slug: 'dev/wms-plan' },
-						{ label: '창고 업무 흐름 (UX)', slug: 'dev/wms-ux' },
-						{ label: '화면 와이어프레임', slug: 'dev/wms-wireframes' },
-						{ label: '업무 규칙과 권한', slug: 'dev/wms-rules' },
-						{ label: '기능 근거·경쟁 비교', slug: 'dev/wms-evidence' },
+						{ label: '서비스 개요 · 시연 앱', slug: 'dev/wms-service', attrs: { 'data-n': 'W0' } },
+						{ label: '업무 흐름 (UX)', slug: 'dev/wms-ux', attrs: { 'data-n': 'W1' } },
+						{ label: '요구사항 확정안', slug: 'dev/wms-plan', attrs: { 'data-n': 'W2' } },
+						{ label: '업무 규칙과 권한', slug: 'dev/wms-rules', attrs: { 'data-n': 'W3' } },
+						{ label: '기능 근거·경쟁 비교', slug: 'dev/wms-evidence', attrs: { 'data-n': 'W4' } },
+						{ label: '화면 와이어프레임', slug: 'dev/wms-wireframes', attrs: { 'data-n': 'W5' } },
 					],
 				},
 				{
 					label: '프로젝트',
 					items: [
-						{ label: '배경과 경쟁 제품', slug: 'project/background' },
-						{ label: '요구사항', slug: 'project/requirements' },
+						{ label: '배경과 경쟁 제품', slug: 'project/background', attrs: { 'data-n': '02' } },
+						{ label: '요구사항', slug: 'project/requirements', attrs: { 'data-n': '03' } },
 					],
 				},
 				{
 					label: '도메인',
 					items: [
-						{ label: '창고 관리 (WMS)', slug: 'domains/wms' },
-						{ label: '해외 수입·특송', slug: 'domains/express' },
-						{ label: '호주 배송 (TMS)', slug: 'domains/tms' },
+						{ label: '창고 관리 (WMS)', slug: 'domains/wms', attrs: { 'data-n': '04' } },
+						{ label: '해외 수입·특송', slug: 'domains/express', attrs: { 'data-n': '05' } },
+						{ label: '호주 배송 (TMS)', slug: 'domains/tms', attrs: { 'data-n': '06' } },
 					],
 				},
 				{
 					label: '참고',
 					items: [
-						{ label: '용어집', slug: 'reference/glossary' },
-						{ label: '진행 기록', slug: 'reference/log' },
+						{ label: '용어집', slug: 'reference/glossary', attrs: { 'data-n': 'Aa' } },
+						{ label: '진행 기록', slug: 'reference/log', attrs: { 'data-n': '↻' } },
 					],
 				},
 			],

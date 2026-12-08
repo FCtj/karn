@@ -30,20 +30,20 @@ import Chip from '../../../components/Chip.astro';
 | 3 | 입고 예정 등록, 현장 입고 검수 | <Chip kind="good">완료</Chip> |
 | 4 | 입고 차이 화주 확인, 적치, 재고 조회 | <Chip kind="good">완료</Chip> |
 | 5 | 출고 주문 등록·CSV, 할당, 우편번호 자동 확인 | <Chip kind="good">완료</Chip> |
-| 6 | 피킹 배정, 피킹(함께 꺼내기 추천) | <Chip kind="mvp">다음</Chip> |
-| 7 | 패킹(무게 자동 검수), 패킹 슬립 | <Chip>예정</Chip> |
-| 8 | 출하, 운송장, 관리자 홈 숫자 | <Chip>예정</Chip> |
-| 9 | 끊김 대비, 이력, Shopify 연동, 메일 발송 | <Chip>예정</Chip> |
-| 10 | 실제 기기 리허설, 시연 데이터 | <Chip>예정</Chip> |
+| 6 | 피킹 배정, 피킹(함께 꺼내기 추천) | <Chip kind="good">완료</Chip> |
+| 7 | 패킹(무게 자동 검수), 패킹 슬립 | <Chip kind="good">완료</Chip> · 시연 앱 반영 전 |
+| 8 | 출하, 운송장, 매니페스트, 관리자 홈 숫자 | <Chip kind="good">완료</Chip> · 시연 앱 반영 전 |
+| 9 | 끊김 대비(미전송 대기열), 이력, 화주·설정 화면 | <Chip kind="good">완료</Chip> · 시연 앱 반영 전 |
+| 10 | 시연 앱 반영, 실제 기기 리허설 | <Chip kind="mvp">다음</Chip> |
 
-각 단계는 자동 테스트로 확인합니다. 지금까지 39개 시험 항목이 모두 통과했습니다(다른 회사 데이터 차단, 같은 스캔 두 번 반영 방지, 동시에 할당해도 재고 중복 예약 없음 등).
+각 단계는 자동 테스트로 확인합니다. 지금까지 51개 시험 항목이 모두 통과했습니다(다른 회사 데이터 차단, 같은 스캔 두 번 반영 방지, 동시에 할당해도 재고 중복 예약 없음 등).
 
 ## 기획 문서
 
 <CardGrid>
-	<LinkCard title="창고관리 기획" description="요구사항과 관리자 화면 구성" href="/dashboard/dev/wms-plan/" />
-	<LinkCard title="창고 업무 흐름 (UX)" description="한 컨테이너가 들어와 택배로 나갈 때까지의 하루" href="/dashboard/dev/wms-ux/" />
-	<LinkCard title="화면 와이어프레임" description="흐름 순서대로 그린 화면과 경쟁 서비스 근거" href="/dashboard/dev/wms-wireframes/" />
-	<LinkCard title="업무 규칙과 권한" description="결정한 업무 규칙과 역할별 권한" href="/dashboard/dev/wms-rules/" />
-	<LinkCard title="기능 근거·경쟁 비교" description="기능 22개 × 경쟁 서비스 공개 페이지" href="/dashboard/dev/wms-evidence/" />
+	<LinkCard title="W1 업무 흐름 (UX)" description="한 컨테이너가 들어와 택배로 나갈 때까지의 하루" href="/dashboard/dev/wms-ux/" />
+	<LinkCard title="W2 요구사항 확정안" description="요구사항과 관리자 화면 구성" href="/dashboard/dev/wms-plan/" />
+	<LinkCard title="W3 업무 규칙과 권한" description="결정한 업무 규칙과 역할별 권한" href="/dashboard/dev/wms-rules/" />
+	<LinkCard title="W4 기능 근거·경쟁 비교" description="기능 22개 × 경쟁 서비스 공개 페이지" href="/dashboard/dev/wms-evidence/" />
+	<LinkCard title="W5 화면 와이어프레임" description="흐름 순서대로 그린 화면과 경쟁 서비스 근거" href="/dashboard/dev/wms-wireframes/" />
 </CardGrid>

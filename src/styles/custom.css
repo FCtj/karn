@@ -124,3 +124,44 @@
 	html.sb-collapsed { --sl-sidebar-width: 0rem; }
 	html.sb-collapsed .sidebar-pane { display: none; }
 }
+
+/* 탭: 항상 한 줄. 넘치면 줄을 바꾸지 않고 가로로 밀어 본다 */
+starlight-tabs .tablist-wrapper { position: relative; }
+starlight-tabs [role='tablist'] {
+	flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain;
+	scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+starlight-tabs [role='tablist']::-webkit-scrollbar { display: none; }
+starlight-tabs [role='tablist'] > li { flex: none; }
+starlight-tabs [role='tab'] {
+	white-space: nowrap; padding: 0 0.8rem; font-size: 0.92rem; line-height: 2.4;
+}
+@media (max-width: 50rem) {
+	starlight-tabs [role='tab'] { padding: 0 0.65rem; font-size: 0.88rem; }
+}
+
+/* 왼쪽 메뉴: 작업 공간 목차와 같은 모양 (작은 묶음 이름 + 고정폭 번호) */
+.sidebar-content .top-level > li + li { margin-top: 1.1rem; }
+.sidebar-content summary { padding: 0.15rem 0.6rem; border-radius: 6px; margin-bottom: 0.2rem; }
+.sidebar-content summary:hover { background: var(--st-surface-2); }
+.sidebar-content summary .group-label .large {
+	font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; color: var(--st-muted);
+}
+.sidebar-content summary:hover .group-label .large { color: var(--st-ink); }
+.sidebar-content summary .caret { width: 0.9rem; height: 0.9rem; color: var(--st-muted); }
+.sidebar-content ul ul li { margin-inline-start: 0; border-inline-start: 0; padding-inline-start: 0; }
+.sidebar-content ul ul li + li { margin-top: 2px; }
+.sidebar-content a {
+	display: flex; align-items: baseline; gap: 0.7rem;
+	padding: 0.42rem 0.6rem; border-radius: 7px;
+	font-size: 0.86rem; font-weight: 400; color: var(--st-ink); line-height: 1.35;
+}
+.sidebar-content a:hover, .sidebar-content a:focus-visible { background: var(--st-surface-2); color: var(--st-ink); }
+.sidebar-content a[aria-current='page'], .sidebar-content a[aria-current='page']:hover {
+	background: var(--st-accent-soft); color: var(--st-accent); font-weight: 600;
+}
+.sidebar-content a[data-n]::before {
+	content: attr(data-n); flex: none; min-width: 1.4rem;
+	font: 400 0.7rem/1 var(--sl-font-mono); color: var(--st-muted);
+}
+.sidebar-content a[data-n][aria-current='page']::before { color: var(--st-accent); }

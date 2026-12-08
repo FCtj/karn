@@ -177,9 +177,7 @@
 .wf-weight em{font-style:normal;font-size:10.5px;color:var(--muted)}
 @media (max-width:760px){.wf-kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.wf-2col,.wf-split,.wf-split.even{grid-template-columns:minmax(0,1fr)}.wf-form{grid-template-columns:repeat(2,minmax(0,1fr))}.wf-app{grid-template-columns:minmax(0,1fr)}.wf-nav{display:none}.wf-notes{position:static}}
 
-/* 탭 이름이 꺾이지 않게 여러 줄로 감싼다 */
-starlight-tabs:has(.wfx) [role='tablist']{flex-wrap:wrap;border-bottom:none;gap:4px}
-starlight-tabs:has(.wfx) [role='tab']{white-space:nowrap}
+/* 탭 모양은 custom.css의 공통 규칙(한 줄, 넘치면 가로 스크롤)을 따른다 */
 /* 대시보드 본문 폭에서는 설명을 화면 아래로 */
 .wfx .wf-row{grid-template-columns:minmax(0,1fr)}
 .wfx .wf-notes{position:static}
