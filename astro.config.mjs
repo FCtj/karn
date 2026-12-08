@@ -85,6 +85,7 @@ export default defineConfig({
 				{
 					label: '참고',
 					items: [
+						{ label: '기초 공부 🔒', link: 'https://study.karn.needslab.co.kr/', attrs: { 'data-n': 'S', target: '_blank', rel: 'noopener' } },
 						{ label: '용어집', slug: 'reference/glossary', attrs: { 'data-n': 'Aa' } },
 						{ label: '진행 기록', slug: 'reference/log', attrs: { 'data-n': '↻' } },
 					],
