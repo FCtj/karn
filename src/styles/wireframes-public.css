@@ -280,21 +280,21 @@ body.pl-lock{overflow:hidden}
 @media (max-width:1100px){.scs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:640px){.scs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tl.exp .moment::before{border-color:var(--exp)}
+.mdh5{font-size:13.5px;margin:10px 0 2px;padding-top:8px;border-top:1px dashed var(--line)}
+.mdlist{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
 
 /* 탭 모양은 custom.css의 공통 규칙(한 줄, 넘치면 가로 스크롤)을 따른다 */
-/* ===== 디자인 키트(design/wms-ui) 반영: 흑연·강철 바탕 + 안전 앰버, 각진 모서리, 아이콘 =====
-   와이어프레임 안의 화면만 앱과 같은 색으로 바꾼다. 번호 핀(분홍)은 설명용이라 그대로 둔다. */
-.wfx{--bg:#121619;--surface:#1b2024;--surface-2:#252c32;--ink:#f3f5f6;--muted:#b2bbc3;--line:#74808a;--line-soft:#414a52;
- --accent:#ffba52;--accent-soft:#392811;--on-accent:#211908;--good:#88d3aa;--good-soft:#193529;--warn:#ffba52;--warn-soft:#392811;
- --crit:#ff9f96;--crit-soft:#3b2221;--wms:#ffba52;--wms-soft:#392811;--steel:#252c32;--on-steel:#fff;--hazard:#ffba52;--on-hazard:#211908;--scan:#ffba52;--radius:4px}
-:root[data-theme='light'] .wfx{--bg:#e9ebed;--surface:#fff;--surface-2:#eff1f2;--ink:#1a1f24;--muted:#4e5963;--line:#7a838a;--line-soft:#c9ced2;
- --accent:#824600;--accent-soft:#f8e7cd;--on-accent:#fff;--good:#205e41;--good-soft:#e0efe6;--warn:#824600;--warn-soft:#fbecd5;
- --crit:#982e27;--crit-soft:#f8e4e1;--wms:#824600;--wms-soft:#f8e7cd;--scan:#824600}
+/* ===== 앱과 같은 밝고 시원한 색(2026-12-09 TJ 요청). 와이어프레임 안 화면은 사이트 테마와 상관없이 앱처럼 밝게 =====
+   번호 핀(분홍)은 설명용이라 그대로 둔다. */
+.wfx .wf-pda,.wfx .wf-desk{--bg:#f3f7fc;--surface:#fff;--surface-2:#eaf1f9;--ink:#0f2137;--muted:#52647a;--line:#a9b8ca;--line-soft:#dde6f0;
+ --accent:#0a6cd6;--accent-soft:#e2effd;--on-accent:#fff;--good:#0b8a5c;--good-soft:#def5ea;--warn:#b35c00;--warn-soft:#fff1dc;
+ --crit:#cc2f2f;--crit-soft:#fde7e7;--wms:#0a6cd6;--wms-soft:#e2effd;--steel:#0a5fbf;--on-steel:#fff;--hazard:#ffd34d;--on-hazard:#3a2a00;--scan:#0a6cd6;--radius:8px;color:var(--ink)}
+.wfx{--line-soft:var(--line)}
 .wfx .wf-ico{flex:none;vertical-align:middle}
-.wfx .chip,.wfx .wf-unsent{border-radius:2px}
+.wfx .chip,.wfx .wf-unsent{border-radius:4px}
 .wfx .card,.wfx .tbl-wrap,.wfx .wf-notes{border-color:var(--line-soft)}
-.wfx .wf-desk{border-radius:6px}
-.wfx .wf-pda{border-radius:14px}.wfx .wf-pda .scr{border-radius:6px}
+.wfx .wf-desk{border-radius:10px;border-color:var(--line)}
+.wfx .wf-pda{border-radius:20px;border-color:var(--line)}.wfx .wf-pda .scr{border-radius:12px}
 .wfx .wf-sb{background:var(--steel);color:var(--on-steel);font:600 10.5px var(--font-body);min-height:26px}
 .wfx .wf-sb>span:first-child{display:flex;align-items:center;gap:5px}
 .wfx .wf-sb .wf-unsent{background:transparent;color:var(--on-steel);border-color:rgb(255 255 255 / .4)}
@@ -305,19 +305,20 @@ body.pl-lock{overflow:hidden}
 .wfx .wf-nav span i{display:flex;align-items:center;gap:6px;font-style:normal}
 .wfx .wf-nav span.on{border-left-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:700}
 .wfx .wf-nav em{border-radius:2px}
-.wfx .wf-kpis div{border-radius:4px;border-color:var(--line-soft);border-top:3px solid var(--steel)}
-:root[data-theme='dark'] .wfx .wf-kpis div{border-top-color:var(--line)}
+.wfx .wf-kpis div{border-radius:6px;border-color:var(--line-soft);border-top:3px solid var(--accent);background:var(--surface)}
 .wfx .wf-kpis div.crit{border-top-color:var(--crit)}
-.wfx .wf-tile{border-radius:4px;justify-content:space-between;gap:4px;min-height:84px}
-.wfx .wf-tile .wf-ico{margin-bottom:4px}
+.wfx .wf-tile{border-radius:8px;justify-content:space-between;gap:4px;min-height:84px}
+.wfx .wf-tile .wf-ico{margin-bottom:4px;color:var(--accent)}
+.wfx .wf-tile.off .wf-ico{color:var(--muted)}
+.wfx .wf-nav b{color:var(--accent)!important}
 .wfx .wf-tile em{border-radius:2px;color:var(--on-accent)}
 .wfx .wf-tile em.z{color:var(--muted)}
 .wfx .wf-tile.off{opacity:.6;color:var(--muted)}
-.wfx .wf-scanin{border:2px solid var(--scan);border-radius:2px;color:var(--muted);font-weight:500}
+.wfx .wf-scanin{border:2px solid var(--scan);border-radius:6px;color:var(--muted);font-weight:500}
 .wfx .wf-scanin::after{background:var(--scan)}
-.wfx .wf-flash{border-radius:2px;border-left-width:4px}
-.wfx .wf-big{background:var(--steel);color:var(--on-steel);border-radius:4px;padding:8px 0;font-weight:600}
-.wfx .wf-btn{border-radius:4px}
+.wfx .wf-flash{border-radius:6px;border-left-width:4px}
+.wfx .wf-big{background:var(--steel);color:var(--on-steel);border-radius:8px;padding:8px 0;font-weight:600}
+.wfx .wf-btn{border-radius:6px}
 /* 대시보드 본문 폭에서는 설명을 화면 아래로 */
 .wfx .wf-row{grid-template-columns:minmax(0,1fr)}
 .wfx .wf-notes{position:static}
