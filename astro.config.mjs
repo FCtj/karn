@@ -58,8 +58,9 @@ export default defineConfig({
 					],
 				},
 				{
-					label: '해외 수입·특송 기획 · 검토 중',
+					label: '해외 수입·특송 · 개발 중',
 					items: [
+						{ label: '서비스 개요 · 시연 앱', slug: 'dev/exp-service', attrs: { 'data-n': 'X0' } },
 						{ label: '업무 흐름 (UX)', slug: 'dev/exp-ux', attrs: { 'data-n': 'X1' } },
 						{ label: '요구사항 확정안', slug: 'dev/exp-req', attrs: { 'data-n': 'X2' } },
 						{ label: '1차 상세 기획', slug: 'dev/exp-plan', attrs: { 'data-n': 'X3' } },

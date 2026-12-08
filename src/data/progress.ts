@@ -9,6 +9,6 @@ export const progress: { phase: string; title: string; status: Status }[] = [
 	{ phase: '4', title: '창고관리 업무 흐름(UX)·화면 기획', status: 'done' },
 	{ phase: '5', title: '창고관리 MVP 개발 (10일 중 9일 완료)', status: 'next' },
 	{ phase: '6', title: '호주 배송(TMS) 기획 → MVP (기획 중)', status: 'next' },
-	{ phase: '7', title: '해외 수입·특송 기획 → MVP (조사 중)', status: 'next' },
+	{ phase: '7', title: '해외 수입·특송 MVP 개발 (10일 완료, 시연 앱 공개)', status: 'next' },
 	{ phase: '8', title: '세 모듈 통합 시연', status: 'todo' },
 ];
