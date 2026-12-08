@@ -1,0 +1,101 @@
+---
+/** 창고관리 관리자 홈 화면 구성 예시 (숫자는 예시). 요구사항 확정안 5장 기준. */
+const menu = [
+	['홈', true],
+	['작업함', false],
+	['입고', false],
+	['재고', false],
+	['출고', false],
+	['반품', false],
+	['기준 정보', false],
+	['정산', false],
+	['설정', false],
+] as const;
+const kpis: [string, string, string, string][] = [
+	['오늘 출고', '64%', '41 / 64건 출하', 'ok'],
+	['컷오프 위험', '12', '2시간 안에 피킹 전', 'crit'],
+	['오늘 입고', '3 / 5', 'ASN 완료 / 예정', 'ok'],
+	['미처리 예외', '7', '라벨 실패 2 · 입고 차이 5', 'warn'],
+];
+const queues: [string, number][] = [
+	['적치 대기 (입고 칸 체류)', 9],
+	['할당 대기 · 재고 부족', 4],
+	['피킹 → 패킹 대기', 18],
+	['재고 조정 승인 대기', 2],
+	['화주 요청 (ASN · 출고)', 6],
+];
+const alerts = ['유통기한 30일 이내 SKU 8개', '입고 칸 24시간 초과 체류 LPN 3개', 'Shopify 연결 만료 (화주 A)'];
+---
+
+<figure class="mock not-content" aria-label="창고관리 관리자 홈 화면 예시">
+	<div class="frame">
+		<nav class="side">
+			<span class="logo">WMS</span>
+			{menu.map(([m, on]) => <span class:list={['mi', { on }]}>{m}</span>)}
+		</nav>
+		<div class="main">
+			<div class="filters"><span>시드니 창고 ▾</span><span>전체 화주 ▾</span><span>오늘 ▾</span></div>
+			<div class="kpis">
+				{
+					kpis.map(([l, v, s, k]) => (
+						<div class:list={['kpi', k]}>
+							<span class="l">{l}</span>
+							<b>{v}</b>
+							<span class="s">{s}</span>
+						</div>
+					))
+				}
+			</div>
+			<div class="cols">
+				<div class="box">
+					<span class="h">작업 큐</span>
+					{
+						queues.map(([q, n]) => (
+							<div class="q">
+								<span>{q}</span>
+								<b>{n}</b>
+							</div>
+						))
+					}
+				</div>
+				<div class="box">
+					<span class="h">알림</span>
+					{alerts.map((a) => <div class="a">{a}</div>)}
+				</div>
+			</div>
+		</div>
+	</div>
+	<figcaption>관리자가 아침에 가장 먼저 봐야 할 것은 "오늘 컷오프까지 나갈 주문과 막힌 작업"이다. 그래서 작업 큐와 예외를 위에 두고 추세 차트는 아래에 둔다. 숫자는 예시다.</figcaption>
+</figure>
+
+<style>
+	.mock { margin: 1rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+	.frame { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); border: 1px solid var(--st-line); border-radius: 12px; overflow: hidden; background: var(--st-surface); min-height: 20rem; }
+	.side { display: flex; flex-direction: column; gap: 0.15rem; padding: 0.75rem 0.5rem; background: var(--st-surface-2); border-right: 1px solid var(--st-line); }
+	.logo { font-family: var(--sl-font-mono); font-weight: 600; font-size: 0.8rem; color: var(--st-wms); padding: 0 0.4rem 0.5rem; }
+	.mi { font-size: 0.78rem; padding: 0.3rem 0.45rem; border-radius: 6px; color: var(--st-muted); }
+	.mi.on { background: var(--st-wms-soft); color: var(--st-wms); font-weight: 600; }
+	.main { padding: 0.8rem; display: flex; flex-direction: column; gap: 0.7rem; min-width: 0; }
+	.filters { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+	.filters span { font-size: 0.72rem; padding: 0.2rem 0.5rem; border: 1px solid var(--st-line); border-radius: 6px; color: var(--st-ink); }
+	.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 0.45rem; }
+	.kpi { border: 1px solid var(--st-line); border-left-width: 3px; border-radius: 8px; padding: 0.5rem 0.6rem; display: flex; flex-direction: column; gap: 0.1rem; }
+	.kpi.ok { border-left-color: var(--st-good); }
+	.kpi.warn { border-left-color: var(--st-warn); }
+	.kpi.crit { border-left-color: var(--st-crit); }
+	.kpi .l { font-size: 0.72rem; color: var(--st-muted); }
+	.kpi b { font-family: var(--sl-font-mono); font-size: 1.2rem; color: var(--st-ink); font-variant-numeric: tabular-nums; }
+	.kpi .s { font-size: 0.68rem; color: var(--st-muted); }
+	.cols { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 0.5rem; }
+	.box { border: 1px solid var(--st-line); border-radius: 8px; padding: 0.55rem 0.65rem; display: flex; flex-direction: column; gap: 0.3rem; }
+	.h { font-size: 0.75rem; font-weight: 700; color: var(--st-ink); }
+	.q { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.75rem; color: var(--st-ink); border-bottom: 1px dashed var(--st-line); padding-bottom: 0.25rem; }
+	.q b { font-family: var(--sl-font-mono); }
+	.a { font-size: 0.72rem; color: var(--st-warn); background: var(--st-warn-soft); border-radius: 5px; padding: 0.25rem 0.4rem; }
+	figcaption { font-size: 0.8rem; color: var(--st-muted); }
+	@media (max-width: 40rem) {
+		.frame { grid-template-columns: minmax(0, 1fr); }
+		.side { flex-direction: row; flex-wrap: wrap; border-right: none; border-bottom: 1px solid var(--st-line); }
+		.cols { grid-template-columns: minmax(0, 1fr); }
+	}
+</style>

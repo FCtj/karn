@@ -1,0 +1,42 @@
+---
+/** 경쟁사 세 제품을 가장 싼 요금제로 다 쓸 때의 월 비용 (GST 별도). 막대 폭은 금액에 비례. */
+const parts: [string, number, string, string][] = [
+	['EZwarehouse Starter', 1250, 'wms', '창고 Starter'],
+	['EZexpress Starter', 990, 'exp', '특송 Starter'],
+	['EZtms 기사 5명', 195, 'tms', '배송 Starter, 기사 5명'],
+];
+const total = parts.reduce((s, p) => s + p[1], 0);
+const fmt = (n: number) => `A$${n.toLocaleString('en-AU')}`;
+---
+
+<div class="card not-content">
+	<div class="bar" role="img" aria-label={`월 합계 ${fmt(total)}: ` + parts.map(([n, v]) => `${n} ${fmt(v)}`).join(', ')}>
+		{
+			parts.map(([n, v, k]) => (
+				<div class={k} style={`width:${((v / total) * 100).toFixed(1)}%`} title={`${n} ${fmt(v)}`}>
+					{v / total > 0.15 ? `${n.split(' ')[0]} ${fmt(v)}` : fmt(v)}
+				</div>
+			))
+		}
+	</div>
+	<div class="legend">
+		{parts.map(([, , k, l]) => <span><i class={k}></i>{l}</span>)}
+		<span><b>월 {fmt(total)}</b> (GST 별도)</span>
+	</div>
+</div>
+
+<style>
+	.card { border: 1px solid var(--st-line); border-radius: 10px; padding: 0.9rem; background: var(--st-surface); display: flex; flex-direction: column; gap: 0.6rem; margin: 1rem 0; }
+	.bar { display: flex; height: 2.1rem; border-radius: 7px; overflow: hidden; border: 1px solid var(--st-line); }
+	.bar > div { display: flex; align-items: center; padding: 0 0.5rem; font-size: 0.75rem; font-weight: 600; white-space: nowrap; overflow: hidden; font-variant-numeric: tabular-nums; }
+	.legend { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; font-size: 0.8rem; color: var(--st-muted); }
+	.legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+	.legend b { color: var(--st-ink); }
+	.legend i { width: 0.65rem; height: 0.65rem; border-radius: 3px; display: inline-block; }
+	.wms { background: var(--st-wms-soft); color: var(--st-wms); }
+	.exp { background: var(--st-exp-soft); color: var(--st-exp); }
+	.tms { background: var(--st-tms-soft); color: var(--st-tms); }
+	.legend i.wms { background: var(--st-wms); }
+	.legend i.exp { background: var(--st-exp); }
+	.legend i.tms { background: var(--st-tms); }
+</style>

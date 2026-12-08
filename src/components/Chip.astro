@@ -1,0 +1,38 @@
+---
+/**
+ * 작은 상태 표시 칩.
+ * kind: mvp | v2 | v3 | exp | wms | tms | good | warn | crit | code
+ */
+interface Props {
+	kind?: 'mvp' | 'v2' | 'v3' | 'exp' | 'wms' | 'tms' | 'good' | 'warn' | 'crit' | 'code';
+}
+const { kind = 'code' } = Astro.props;
+---
+
+<span class:list={['chip', kind]}><slot /></span>
+
+<style>
+	.chip {
+		display: inline-flex;
+		align-items: center;
+		font-family: var(--sl-font-mono);
+		font-size: 0.72rem;
+		font-weight: 600;
+		line-height: 1.5;
+		padding: 0.05rem 0.45rem;
+		border-radius: 5px;
+		white-space: nowrap;
+		border: 1px solid transparent;
+		vertical-align: middle;
+	}
+	.mvp { background: var(--st-accent); color: var(--st-on-accent); }
+	.v2 { background: var(--st-surface-2); color: var(--st-ink); border-color: var(--st-line); }
+	.v3 { background: transparent; color: var(--st-muted); border-color: var(--st-line); }
+	.exp { background: var(--st-exp-soft); color: var(--st-exp); }
+	.wms { background: var(--st-wms-soft); color: var(--st-wms); }
+	.tms { background: var(--st-tms-soft); color: var(--st-tms); }
+	.good { background: var(--st-good-soft); color: var(--st-good); }
+	.warn { background: var(--st-warn-soft); color: var(--st-warn); }
+	.crit { background: var(--st-crit-soft); color: var(--st-crit); }
+	.code { background: var(--st-surface-2); color: var(--st-ink); border-color: var(--st-line); }
+</style>

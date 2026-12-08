@@ -1,0 +1,81 @@
+---
+/** 용어집: 검색어와 분야 필터로 걸러 본다. 데이터는 src/data/glossary.ts */
+import { glossary, type Category } from '../data/glossary';
+const cats: ('전체' | Category)[] = ['전체', '공통', 'WMS', 'EXPRESS', 'TMS', '웹'];
+const cls: Record<Category, string> = { 공통: 'code', WMS: 'wms', EXPRESS: 'exp', TMS: 'tms', 웹: 'code' };
+---
+
+<div class="glossary not-content" data-glossary>
+	<div class="tools">
+		<label class="sr-only" for="gq">용어 검색</label>
+		<input id="gq" type="search" placeholder="용어나 뜻으로 검색 (예: HBL, 통관, 오프라인)" autocomplete="off" />
+		<div class="filters" role="group" aria-label="분야">
+			{cats.map((c, i) => <button type="button" data-cat={c} aria-pressed={i === 0 ? 'true' : 'false'}>{c}</button>)}
+		</div>
+	</div>
+	<p class="count" aria-live="polite"></p>
+	<ul class="list">
+		{
+			glossary.map((g) => (
+				<li data-cat={g.cat} data-text={`${g.term} ${g.desc}`.toLowerCase()}>
+					<span class="t">
+						{g.term} <span class:list={['tag', cls[g.cat]]}>{g.cat}</span>
+					</span>
+					<p>{g.desc}</p>
+				</li>
+			))
+		}
+	</ul>
+	<p class="empty" hidden>맞는 용어가 없습니다. 다른 단어로 검색해 보세요.</p>
+</div>
+
+<script>
+	document.querySelectorAll<HTMLElement>('[data-glossary]').forEach((root) => {
+		const q = root.querySelector<HTMLInputElement>('input')!;
+		const buttons = [...root.querySelectorAll<HTMLButtonElement>('button[data-cat]')];
+		const items = [...root.querySelectorAll<HTMLLIElement>('li[data-cat]')];
+		const count = root.querySelector<HTMLElement>('.count')!;
+		const empty = root.querySelector<HTMLElement>('.empty')!;
+		let cat = '전체';
+		const render = () => {
+			const k = q.value.trim().toLowerCase();
+			let n = 0;
+			items.forEach((li) => {
+				const show = (cat === '전체' || li.dataset.cat === cat) && (!k || li.dataset.text!.includes(k));
+				li.hidden = !show;
+				if (show) n++;
+			});
+			count.textContent = `${n}개 용어`;
+			empty.hidden = n > 0;
+		};
+		buttons.forEach((b) =>
+			b.addEventListener('click', () => {
+				cat = b.dataset.cat!;
+				buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+				render();
+			}),
+		);
+		q.addEventListener('input', render);
+		render();
+	});
+</script>
+
+<style>
+	.tools { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 1rem; }
+	input { flex: 1 1 14rem; min-width: 0; padding: 0.55rem 0.75rem; border-radius: 8px; border: 1px solid var(--st-line); background: var(--st-surface); color: var(--st-ink); font: inherit; }
+	.filters { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+	button { padding: 0.35rem 0.7rem; border-radius: 7px; border: 1px solid var(--st-line); background: var(--st-surface); color: var(--st-ink); font: inherit; font-size: 0.8rem; cursor: pointer; }
+	button[aria-pressed='true'] { background: var(--st-accent); color: var(--st-on-accent); border-color: var(--st-accent); }
+	.count { font-size: 0.8rem; color: var(--st-muted); margin: 0.6rem 0; }
+	.list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 0.5rem; }
+	li { margin: 0; background: var(--st-surface); border: 1px solid var(--st-line); border-radius: 8px; padding: 0.6rem 0.75rem; display: flex; flex-direction: column; gap: 0.25rem; }
+	li[hidden] { display: none; }
+	.t { display: flex; gap: 0.45rem; align-items: center; flex-wrap: wrap; font-weight: 600; color: var(--st-ink); }
+	li p { margin: 0; font-size: 0.85rem; color: var(--st-muted); }
+	.tag { font-family: var(--sl-font-mono); font-size: 0.65rem; padding: 0.05rem 0.4rem; border-radius: 5px; }
+	.code { background: var(--st-surface-2); color: var(--st-ink); }
+	.wms { background: var(--st-wms-soft); color: var(--st-wms); }
+	.exp { background: var(--st-exp-soft); color: var(--st-exp); }
+	.tms { background: var(--st-tms-soft); color: var(--st-tms); }
+	.empty { color: var(--st-muted); font-size: 0.85rem; }
+</style>

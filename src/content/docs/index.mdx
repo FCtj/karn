@@ -1,0 +1,52 @@
+---
+title: 한눈에 보기
+description: 창고 · 해외 수입 · 호주 배송 통합 물류 SaaS 프로젝트 대시보드
+---
+
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import Chip from '../../components/Chip.astro';
+import Progress from '../../components/Progress.astro';
+import Log from '../../components/Log.astro';
+
+호주 한인·현지 비즈니스를 위한 **창고 관리, 해외 수입 화물, 호주 내 배송** 통합 물류 SaaS 프로젝트의 진행 현황과 정리 자료입니다. 앱 설치 없이 **웹으로만** 동작하도록 설계합니다.
+
+범례: <Chip kind="mvp">MVP</Chip> 첫 출시에 필요 · <Chip kind="v2">V2</Chip> 출시 후 경쟁 기능 · <Chip kind="v3">V3</Chip> 확장
+
+<LinkCard title="지금 진행 중: 창고관리 개발 계획" description="요구사항 확정안, 관리자 화면 구성, 첫 2주 개발 범위" href="/dashboard/dev/wms-plan/" />
+
+## 세 개의 패키지
+
+<CardGrid>
+	<Card title="창고 관리 (WMS)" icon="list-format">
+		입고, 적치, 보관, 출고, 반품을 로케이션 단위로 추적하고 화주별로 보관료와 작업료를 청구한다. **첫 번째로 개발한다.**
+	</Card>
+	<Card title="해외 수입·특송" icon="rocket">
+		한국 등 해외에서 박스를 받아 항공·해상으로 호주까지 보내고 통관한다. 포워딩과 배대지 업무를 함께 다룬다.
+	</Card>
+	<Card title="호주 배송 (TMS)" icon="seti:pipeline">
+		주문을 받아 기사와 차량에 배차하고, 경로를 짜고, 배송 완료 증빙(POD)을 남긴다.
+	</Card>
+	<Card title="통합 플랫폼" icon="puzzle">
+		세 모듈이 로그인, 거래처, 청구를 공유한다. 수입 → 창고 → 배송을 바코드 하나로 잇는다.
+	</Card>
+</CardGrid>
+
+## 진행 단계
+
+<Progress />
+
+## 핵심 방향
+
+| 방향 | 내용 |
+|---|---|
+| **웹 전용** | 현장 직원과 기사도 앱 설치 없이 모바일 브라우저로 쓴다. 앱스토어 심사 없이 바로 배포할 수 있다. |
+| **처음부터 통합** | 세 모듈이 하나의 데이터로 이어진다. 수입 화물이 통관되면 창고 입고 예정이, 창고에서 출고되면 배송 주문이 자동으로 생긴다. |
+| **따라 하기 어려운 강점** | 화면 디자인보다 가격 구조, 통합, 호스팅·도메인 인프라에서 차별화한다. |
+| **과금은 스위치로** | 무료로 시작하고, 관리자 화면에서 모듈별 과금을 켠다. 사용량 기반 소액 요금을 지원한다. |
+| **작고 빠르게** | 코드베이스 하나, 관리형 서비스, 재사용 컴포넌트로 빠르게 만들고 고친다. |
+
+## 최근 진행 기록
+
+<Log limit={4} />
+
+<LinkCard title="전체 진행 기록 보기" href="/dashboard/reference/log/" />

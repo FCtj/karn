@@ -1,0 +1,112 @@
+/*
+ * 디자인 토큰
+ * Starlight는 :root(다크 기본)와 :root[data-theme='light']로 테마를 나눈다.
+ * 모듈 색: EXPRESS(인디고) · WMS(황토) · TMS(청록). 의미 색: good / warn / crit.
+ */
+:root {
+	--sl-font: 'IBM Plex Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+	--sl-font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+	--sl-color-accent-low: #1e2a4a;
+	--sl-color-accent: #6f8ff5;
+	--sl-color-accent-high: #c9d5ff;
+
+	--st-surface: #141c2a;
+	--st-surface-2: #1b2537;
+	--st-line: #29344a;
+	--st-ink: #e5e9f1;
+	--st-muted: #9aa4b8;
+	--st-exp: #8f99f3;
+	--st-exp-soft: #232849;
+	--st-wms: #e5a64a;
+	--st-wms-soft: #3a2b14;
+	--st-tms: #43c3c4;
+	--st-tms-soft: #123335;
+	--st-good: #5cc47f;
+	--st-good-soft: #15301f;
+	--st-warn: #e8ac3e;
+	--st-warn-soft: #382a10;
+	--st-crit: #f27766;
+	--st-crit-soft: #3b1c18;
+	--st-accent: #7d9cff;
+	--st-accent-soft: #1e2a4a;
+	--st-on-accent: #0d131e;
+}
+
+:root[data-theme='light'] {
+	--sl-color-accent-low: #e3eafb;
+	--sl-color-accent: #2450c8;
+	--sl-color-accent-high: #16306f;
+
+	--st-surface: #ffffff;
+	--st-surface-2: #eef1f5;
+	--st-line: #d3d9e3;
+	--st-ink: #13203a;
+	--st-muted: #58637a;
+	--st-exp: #5161d6;
+	--st-exp-soft: #e7e9fb;
+	--st-wms: #b26f0c;
+	--st-wms-soft: #f7ebd8;
+	--st-tms: #0e8587;
+	--st-tms-soft: #dcf1f1;
+	--st-good: #2c8a4b;
+	--st-good-soft: #dff1e5;
+	--st-warn: #b87400;
+	--st-warn-soft: #fbeed6;
+	--st-crit: #c23d2c;
+	--st-crit-soft: #f9e1dd;
+	--st-accent: #2450c8;
+	--st-accent-soft: #e3eafb;
+	--st-on-accent: #ffffff;
+}
+
+.sl-markdown-content h1,
+.sl-markdown-content h2,
+.sl-markdown-content h3 {
+	text-wrap: balance;
+	letter-spacing: -0.01em;
+}
+
+/* 본문을 넓게, 오른쪽 목차는 좁게 (넓은 화면 72rem 이상). 본문은 남는 공간의 가운데에 둔다. */
+:root {
+	--sl-content-width: 60rem;
+	--st-toc-width: 13rem;
+}
+@media (min-width: 72rem) {
+	.right-sidebar-container,
+	.right-sidebar {
+		width: var(--st-toc-width);
+		flex-shrink: 0;
+	}
+	.right-sidebar-panel .sl-container {
+		width: calc(var(--st-toc-width) - 2 * var(--sl-sidebar-pad-x));
+		max-width: none;
+	}
+	[data-has-sidebar][data-has-toc] .main-pane {
+		--sl-content-margin-inline: auto;
+		width: calc(100% - var(--st-toc-width));
+	}
+}
+
+/* 표: 좁은 화면에서는 표 안에서만 가로 스크롤 */
+.sl-markdown-content table {
+	display: block;
+	overflow-x: auto;
+	font-size: var(--sl-text-sm);
+}
+.sl-markdown-content td,
+.sl-markdown-content th {
+	vertical-align: top;
+}
+
+/* 공통 블록 */
+.st-note {
+	font-size: var(--sl-text-sm);
+	color: var(--st-muted);
+	border: 1px dashed var(--st-line);
+	border-radius: 8px;
+	padding: 0.6rem 0.8rem;
+}
+.st-muted {
+	color: var(--st-muted);
+}

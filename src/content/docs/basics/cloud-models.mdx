@@ -1,0 +1,41 @@
+---
+title: SaaS와 클라우드 서비스 모델
+description: IaaS·PaaS·FaaS·SaaS의 차이와 SaaS·마켓플레이스의 수익 구조 차이
+---
+
+import Chip from '../../../components/Chip.astro';
+import ResponsibilityStack from '../../../components/ResponsibilityStack.astro';
+
+우리가 만드는 것이 왜 "SaaS"인지, 다른 클라우드 모델과 무엇이 다른지 정리합니다.
+
+## 사용자가 실제로 하는 일로 구분하기
+
+| 모델 | 사용자가 받는 것 | 사용자가 하는 일 | 대표 서비스 | 과금 방식 |
+|---|---|---|---|---|
+| **IaaS** (Infrastructure) | 빈 서버, 디스크, 네트워크 | OS 설치부터 앱 배포, 보안 패치까지 직접 | AWS EC2, Google Compute Engine, Azure VM, 각종 VPS·GPU 서버 | 사양 × 사용 시간 |
+| **PaaS** (Platform) | 코드를 올리면 돌아가는 실행 환경 | 코드와 데이터만 관리, 서버는 신경 쓰지 않음 | Heroku, Google App Engine, Vercel, Render | 앱 인스턴스·리소스 단위 |
+| **FaaS** (Function) | 함수 하나 단위의 실행 | 이벤트가 오면 실행될 함수만 작성 | AWS Lambda, Cloudflare Workers, Google Cloud Functions | 호출 횟수 × 실행 시간 |
+| **SaaS** (Software) | 완성된 업무 프로그램 | 로그인해서 업무만 처리 (설치·운영 없음) | Google Workspace, Slack, Xero, Shopify | 사용자·기능·사용량 구독 |
+
+## 누가 무엇을 관리하나
+
+<ResponsibilityStack />
+
+## SaaS와 마켓플레이스는 돈을 버는 방식이 다르다
+
+| 구분 | SaaS | 마켓플레이스 |
+|---|---|---|
+| 파는 것 | 업무를 처리하는 도구 | 판매자와 구매자의 만남(거래) |
+| 수익원 | 구독료, 사용량 요금 | 거래 수수료, 등록비, 광고 |
+| 핵심 지표 | MRR(월 반복 매출), 이탈률, 고객당 매출 | GMV(거래액), take rate(수수료율), 재구매율 |
+| 성장 엔진 | 고객 한 곳이 깊게 쓰게 만들기(전환 비용) | 공급과 수요가 서로를 끌어당기는 네트워크 효과 |
+| 초반 난제 | 기능 완성도와 도입 설득 | 공급과 수요 중 무엇을 먼저 모을지(닭과 달걀) |
+| 예시 | Xero, Shopify, 경쟁사 EZcore | Airbnb, Uber, 쿠팡 마켓플레이스 |
+
+## 이 프로젝트는 어디에 해당하나
+
+| 구분 | 모델 | 메모 |
+|---|---|---|
+| 호스팅, 서버, IDC | <Chip>IaaS</Chip> | 우리 SaaS가 올라가는 인프라. 호주 내 데이터 보관의 근거 |
+| 도메인 | <Chip>인프라 서비스</Chip> | 고객사 전용 도메인 포털(화이트라벨)로 SaaS와 결합할 수 있음 |
+| **이번 물류 SaaS** | <Chip kind="mvp">Vertical SaaS</Chip> | 특정 산업(물류) 전용 SaaS. 나중에 기사·창고 매칭 같은 마켓플레이스 기능을 얹을 여지가 있음 |

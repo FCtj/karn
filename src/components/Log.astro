@@ -1,0 +1,30 @@
+---
+/** 학습 로그 타임라인. 데이터는 src/data/log.ts */
+import { log } from '../data/log';
+interface Props {
+	limit?: number;
+}
+const { limit } = Astro.props;
+const items = limit ? log.slice(0, limit) : log;
+---
+
+<ol class="log not-content">
+	{
+		items.map((e) => (
+			<li>
+				<time datetime={e.date}>{e.date}</time>
+				<b>{e.title}</b>
+				<p>{e.body}</p>
+			</li>
+		))
+	}
+</ol>
+
+<style>
+	.log { list-style: none; margin: 1rem 0 1rem 0.4rem; padding: 0; border-left: 2px solid var(--st-line); }
+	li { position: relative; margin: 0; padding: 0 0 1rem 1.2rem; display: flex; flex-direction: column; gap: 0.15rem; }
+	li::before { content: ''; position: absolute; left: -0.45rem; top: 0.35rem; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: var(--st-surface); border: 2px solid var(--st-accent); }
+	time { font-family: var(--sl-font-mono); font-size: 0.75rem; color: var(--st-muted); }
+	b { color: var(--st-ink); }
+	p { margin: 0; font-size: 0.85rem; color: var(--st-muted); }
+</style>

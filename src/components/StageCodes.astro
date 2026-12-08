@@ -1,0 +1,42 @@
+---
+/** 수입·특송: 고객이 보는 7단계와 그 아래 내부 상태 코드. */
+const stages: [string, [string, string, boolean?][]][] = [
+	['예약', [['BKD', '예약'], ['EXP', '입고 예정']]],
+	['입고', [['RCV', '입고'], ['MSR', '실측'], ['QTD', '견적'], ['PAD', '결제'], ['CON', '합포장'], ['STO', '장기 보관']]],
+	['출고', [['RDY', '출고 준비'], ['LDD', '적입']]],
+	['운송', [['DEP', '출항'], ['ARR', '도착']]],
+	['통관', [['CSB', '신고'], ['HLD', '보류', true], ['CLR', '통관 완료'], ['DCN', '분류']]],
+	['배송', [['TRF', '이송'], ['PKR', '픽업 대기'], ['OFD', '배송 중'], ['FDA', '배송 실패', true]]],
+	['완료', [['DLV', '인도'], ['WHS', '창고 입고'], ['RTN', '반송'], ['DSP', '폐기']]],
+];
+---
+
+<div class="scroll not-content">
+	<div class="stages">
+		{
+			stages.map(([name, codes]) => (
+				<div class="stage">
+					<span class="sn">{name}</span>
+					<div class="codes">
+						{codes.map(([c, l, bad]) => (
+							<span class:list={[{ hold: bad }]}>
+								<b>{c}</b> {l}
+							</span>
+						))}
+					</div>
+				</div>
+			))
+		}
+	</div>
+</div>
+
+<style>
+	.scroll { overflow-x: auto; margin: 1rem 0; }
+	.stages { display: grid; grid-template-columns: repeat(7, minmax(5.5rem, 1fr)); gap: 0.35rem; min-width: 42rem; }
+	.stage { background: var(--st-surface); border: 1px solid var(--st-line); border-radius: 8px; padding: 0.5rem; display: flex; flex-direction: column; gap: 0.4rem; }
+	.sn { font-size: 0.8rem; font-weight: 700; color: var(--st-ink); }
+	.codes { display: flex; flex-direction: column; gap: 0.25rem; }
+	.codes span { font-size: 0.7rem; padding: 0.1rem 0.3rem; border-radius: 4px; background: var(--st-surface-2); color: var(--st-ink); }
+	.codes b { font-family: var(--sl-font-mono); }
+	.codes .hold { background: var(--st-crit-soft); color: var(--st-crit); }
+</style>

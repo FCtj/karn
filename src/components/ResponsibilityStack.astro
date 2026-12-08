@@ -1,0 +1,41 @@
+---
+/** 클라우드 서비스 모델별로 누가 어느 계층을 관리하는지 보여 주는 격자. */
+const models = ['자체 서버', 'IaaS', 'PaaS', 'FaaS', 'SaaS'];
+// u: 사용자, v: 제공자, 그 밖의 문자열은 사용자 칸에 그대로 표시
+const layers: [string, string[]][] = [
+	['애플리케이션', ['u', 'u', 'u', '함수만', 'v']],
+	['데이터', ['u', 'u', 'u', 'u', '입력만']],
+	['런타임', ['u', 'u', 'v', 'v', 'v']],
+	['OS', ['u', 'u', 'v', 'v', 'v']],
+	['가상화·서버', ['u', 'v', 'v', 'v', 'v']],
+	['네트워크·IDC', ['u', 'v', 'v', 'v', 'v']],
+];
+---
+
+<div class="scroll not-content">
+	<div class="grid" role="img" aria-label="서비스 모델별로 사용자와 제공자가 관리하는 계층">
+		<div></div>
+		{models.map((m) => <div class="hd">{m}</div>)}
+		{
+			layers.map(([name, cells]) => (
+				<>
+					<div class="lbl">{name}</div>
+					{cells.map((c) => (
+						<div class:list={['c', c === 'v' ? 'ven' : 'you']}>{c === 'u' ? '사용자' : c === 'v' ? '제공자' : c}</div>
+					))}
+				</>
+			))
+		}
+	</div>
+</div>
+<p class="st-muted" style="font-size:0.85rem">오른쪽으로 갈수록 제공자가 더 많이 맡는다. SaaS 사용자는 업무 데이터만 넣는다.</p>
+
+<style>
+	.scroll { overflow-x: auto; margin: 1rem 0 0.4rem; border: 1px solid var(--st-line); border-radius: 10px; padding: 0.8rem; background: var(--st-surface); }
+	.grid { display: grid; grid-template-columns: 7rem repeat(5, minmax(4rem, 1fr)); gap: 3px; font-size: 0.75rem; min-width: 34rem; }
+	.hd { font-weight: 700; text-align: center; padding: 0.35rem 0.1rem; color: var(--st-ink); }
+	.lbl { color: var(--st-muted); padding: 0.3rem 0.35rem; display: flex; align-items: center; }
+	.c { border-radius: 4px; padding: 0.3rem 0.1rem; text-align: center; }
+	.you { background: var(--st-accent); color: var(--st-on-accent); font-weight: 600; }
+	.ven { background: var(--st-surface-2); color: var(--st-muted); border: 1px solid var(--st-line); }
+</style>

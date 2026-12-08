@@ -1,0 +1,49 @@
+---
+/**
+ * 상태 흐름. items: 문자열 또는 { label, kind? }. '|'는 갈래 구분(→ 대신 · 표시).
+ * kind: end(완료) | bad(예외)
+ */
+type Item = string | { label: string; kind?: 'end' | 'bad' };
+interface Props {
+	items: Item[];
+	title?: string;
+}
+const { items, title } = Astro.props;
+const norm = items.map((it) => (typeof it === 'string' ? { label: it } : it));
+---
+
+<div class="states not-content">
+	{title && <span class="t">{title}</span>}
+	<div class="row">
+		{
+			norm.map((it, i) =>
+				it.label === '|' ? (
+					<i class="sep">·</i>
+				) : (
+					<>
+						{i > 0 && norm[i - 1].label !== '|' && <i>→</i>}
+						<span class:list={['s', it.kind]}>{it.label}</span>
+					</>
+				),
+			)
+		}
+	</div>
+</div>
+
+<style>
+	.states { display: flex; flex-direction: column; gap: 0.35rem; margin: 0.8rem 0; }
+	.t { font-size: 0.8rem; font-weight: 600; color: var(--st-muted); }
+	.row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem;
+		align-items: center;
+		font-family: var(--sl-font-mono);
+		font-size: 0.75rem;
+	}
+	.s { padding: 0.15rem 0.5rem; border-radius: 5px; background: var(--st-surface); border: 1px solid var(--st-line); color: var(--st-ink); }
+	.end { background: var(--st-good-soft); border-color: var(--st-good); color: var(--st-good); }
+	.bad { background: var(--st-crit-soft); border-color: var(--st-crit); color: var(--st-crit); }
+	i { font-style: normal; color: var(--st-muted); }
+	.sep { margin: 0 0.25rem; }
+</style>

@@ -1,0 +1,29 @@
+---
+/** 프로젝트 진행 단계. 상태는 src/data/progress.ts에서 관리한다. */
+import { progress } from '../data/progress';
+const label = { done: '완료', next: '다음', todo: '' } as const;
+---
+
+<ol class="progress not-content">
+	{
+		progress.map((p) => (
+			<li class={p.status}>
+				<span class="ph">
+					{p.phase}
+					{label[p.status] && ` · ${label[p.status]}`}
+				</span>
+				{p.title}
+			</li>
+		))
+	}
+</ol>
+
+<style>
+	.progress { list-style: none; padding: 0; margin: 1rem 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 0.45rem; }
+	li { margin: 0; padding: 0.6rem 0.75rem; border-radius: 8px; border: 1px solid var(--st-line); background: var(--st-surface); display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.85rem; color: var(--st-ink); }
+	.ph { font-family: var(--sl-font-mono); font-size: 0.7rem; color: var(--st-muted); }
+	.done { border-color: var(--st-good); background: var(--st-good-soft); }
+	.done .ph { color: var(--st-good); }
+	.next { border-color: var(--st-accent); background: var(--st-accent-soft); }
+	.next .ph { color: var(--st-accent); }
+</style>

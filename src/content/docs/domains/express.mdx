@@ -1,0 +1,74 @@
+---
+title: 해외 수입·특송
+description: 특송, 포워딩, 배대지를 하나의 데이터 구조로 다루고 호주 통관 경로를 자동 분류한다
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Chip from '../../../components/Chip.astro';
+import Phone from '../../../components/Phone.astro';
+import StageCodes from '../../../components/StageCodes.astro';
+import CustomsDecision from '../../../components/CustomsDecision.astro';
+
+특송, 포워딩, 배대지라는 세 가지 사업 모델을 하나의 데이터 구조로 다룹니다. 박스(물리), HBL(통관), 예약(고객 화면) 세 단계로 상태를 관리합니다.
+
+
+## 현장 화면 예시 · 출발지 입고 실측
+
+<Phone
+	topLeft="입고 · 인천 센터"
+	topRight="MB1024"
+	title="박스 KR-26-004812"
+	rows={[
+		['가로 × 세로 × 높이', '40 × 30 × 25 cm'],
+		['실중량', '4.2 kg'],
+		['부피중량 (÷5000)', '6.0 kg'],
+		['과금 중량', '6.0 kg'],
+		['사진', '외관 2 · 라벨 1'],
+	]}
+	buttons={[[{ label: '오류 입고', kind: 'bad' }, { label: '실측 완료', kind: 'pri' }]]}
+	caption="가로×세로×높이를 divisor(여기서는 5,000)로 나눈 부피중량과 실중량 중 큰 값으로 요금을 매긴다. 설명용 예시다."
+/>
+
+## 세 가지 사업 모델
+
+| 모델 | 설명 | 대표 흐름 |
+|---|---|---|
+| 특송·직배송 | 셀러나 기업이 출발지 센터에 박스를 맡기면 호주까지 보내고 현지 배송 | 예약 → 입고 → 출고 → 운송 → 통관 → 배송 |
+| 포워딩 | B2B 화물을 묶어 마스터 운송장(MBL/MAWB) 아래 개별 운송장(HBL)으로 운송 | 부킹 → 혼재 → 항차 → 도착 → 분류 → 배송 |
+| 배대지 | 고객이 한국 쇼핑몰에서 산 물건을 대신 받아 검수·합포장 후 해외 발송 | 신청서 → 국내 택배 입고 → 실측·사진 → 견적·결제 → 합포장 → 출고 |
+
+## 고객이 보는 7단계와 내부 상태 코드
+
+<StageCodes />
+
+내부 전용 코드: <Chip>UNK</Chip> 미확인 입고, <Chip>CNL</Chip> 취소.
+
+다음 단계로 넘어가기 전 검사(control gate)를 둔다. 예: 결제 전 출고 불가, 매니페스트 확정 전 출항 처리 불가, 통관 보류 중 인도 불가.
+
+## 호주 통관 경로 자동 분류
+
+<CustomsDecision />
+
+<Aside type="note">
+MVP는 호주 국경 시스템(ICS)에 직접 연동하지 않고, 관세사가 바로 쓸 수 있는 데이터 export와 보고 시한 리마인더로 시작한다. 기준 금액과 수수료는 바뀔 수 있으므로 설정값으로 둔다.
+</Aside>
+
+## 기능 모듈
+
+| 모듈 | MVP 범위 | 이후 |
+|---|---|---|
+| 고객·예약 | 회원 사서함 코드, 신청서, 엑셀 업로드, 한국·호주 주소 검증 | <Chip kind="v2">V2</Chip> 여신·후불, 고객별 요율 |
+| 출발지 입고 | 스캔 입고, 실측·부피중량, 사진, 미확인 화물 연결, 라벨 | <Chip kind="v2">V2</Chip> 택배 자동 조회, 보관료 |
+| 합포장 | 합치기(원 박스 추적 유지), HBL을 마스터에 할당 | <Chip kind="v2">V2</Chip> 분할, 리패킹 |
+| HBL·마스터 | 번호 체계, 품목·신고가, 필드 변경 이력 | <Chip kind="v2">V2</Chip> OCR, FCL/LCL |
+| 항차·컨테이너 | ETD/ETA, 컨테이너·봉인, 적입 스캔, 매니페스트 잠금 | <Chip kind="v2">V2</Chip> 항차 손익 |
+| 서류 | Commercial Invoice, Packing List, 매니페스트, 관세사용 export | <Chip kind="v2">V2</Chip> 템플릿 편집 |
+| 통관 | SAC/FID/REVIEW 분류, 보류 사유, 고객 서류 요청 | <Chip kind="v2">V2</Chip> 관세사 포털 <Chip kind="v3">V3</Chip> ABF API |
+| 도착·분류 | 팔레트·박스 대사, 분기(픽업·배송·보관·보류) | <Chip kind="v2">V2</Chip> 창고 입고 예정 자동 생성 |
+| 인계 | 픽업 코드·서명 인도, 배송(TMS) 주문 자동 생성 | <Chip kind="v2">V2</Chip> AusPost·StarTrack·Aramex 라벨 |
+| 추적·알림 | 공개 추적(예약번호 + 전화번호 뒤 4자리), 이메일 | <Chip kind="v2">V2</Chip> SMS, 알림톡, 웹훅 |
+| 요율·견적 | 버전 관리 요율표, 견적 계산기와 PDF | <Chip kind="v2">V2</Chip> 계약 요율, 할증 |
+| 청구·결제 | 실측 확정 시 청구 자동 생성, 인보이스, 카드 결제, 일 마감 | <Chip kind="v2">V2</Chip> 후불, 미수 aging, Xero |
+| 예외 | 예외 코드, 티켓·SLA, control gate | <Chip kind="v2">V2</Chip> 원인 리포트 |
+| 고객 포털 | 가입, 신청서, 입고 사진, 합포장 요청, 결제, 추적 | <Chip kind="v2">V2</Chip> 커스텀 도메인, 서류 업로드 |
+| 관리·감사 | 센터·직원·권한, 감사 로그 | <Chip kind="v2">V2</Chip> 번호 체계·보관 정책 설정 |

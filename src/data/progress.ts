@@ -1,0 +1,13 @@
+// 프로젝트 진행 단계. 단계가 끝나면 status를 바꾸고 진행 기록(log.ts)에도 남긴다.
+export type Status = 'done' | 'next' | 'todo';
+
+export const progress: { phase: string; title: string; status: Status }[] = [
+	{ phase: '0', title: '경쟁 분석과 요구사항 정리', status: 'done' },
+	{ phase: '1', title: '패키지별 필요 항목 조사 3종', status: 'done' },
+	{ phase: '2', title: '통합 관리자 대시보드 설계', status: 'done' },
+	{ phase: '3', title: '창고관리 요구사항 확정', status: 'done' },
+	{ phase: '4', title: '창고관리 MVP 개발', status: 'next' },
+	{ phase: '5', title: '호주 배송(TMS) MVP', status: 'todo' },
+	{ phase: '6', title: '해외 수입·특송 MVP', status: 'todo' },
+	{ phase: '7', title: '세 모듈 통합 시연', status: 'todo' },
+];

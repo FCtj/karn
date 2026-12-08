@@ -1,0 +1,36 @@
+---
+/** 통합 홈 맨 위의 엔드투엔드 파이프라인 바 (예시 숫자). */
+const cells: [string, string, string][] = [
+	['출발지 입고', '120', 'exp'],
+	['운송 중', '340', 'exp'],
+	['통관 보류', '7', 'hold'],
+	['창고 보관', '2,140', 'wms'],
+	['배송 중', '86', 'tms'],
+	['오늘 완료', '412', 'done'],
+];
+---
+
+<div class="scroll not-content">
+	<div class="pipe" role="img" aria-label={cells.map(([l, n]) => `${l} ${n}`).join(', ')}>
+		{
+			cells.map(([l, n, k]) => (
+				<div class={k}>
+					<span>{l}</span>
+					<b>{n}</b>
+				</div>
+			))
+		}
+	</div>
+</div>
+
+<style>
+	.scroll { overflow-x: auto; margin: 1rem 0 0.3rem; }
+	.pipe { display: grid; grid-template-columns: repeat(6, minmax(5.5rem, 1fr)); gap: 0.25rem; min-width: 36rem; }
+	.pipe div { padding: 0.6rem; border-radius: 7px; display: flex; flex-direction: column; gap: 0.1rem; font-size: 0.75rem; }
+	.pipe b { font-family: var(--sl-font-mono); font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+	.exp { background: var(--st-exp-soft); color: var(--st-exp); }
+	.hold { background: var(--st-crit-soft); color: var(--st-crit); }
+	.wms { background: var(--st-wms-soft); color: var(--st-wms); }
+	.tms { background: var(--st-tms-soft); color: var(--st-tms); }
+	.done { background: var(--st-good-soft); color: var(--st-good); }
+</style>

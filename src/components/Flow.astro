@@ -1,0 +1,72 @@
+---
+/**
+ * 업무 흐름(체인). steps: [{ title, sub?, mod? }]
+ * mod: exp | wms | tms | bill (색 구분), 없으면 중립
+ */
+interface Step {
+	title: string;
+	sub?: string;
+	mod?: 'exp' | 'wms' | 'tms' | 'bill';
+}
+interface Props {
+	steps: Step[];
+	label?: string;
+}
+const { steps, label } = Astro.props;
+---
+
+<ol class="flow not-content" aria-label={label ?? '업무 흐름'}>
+	{
+		steps.map((s, i) => (
+			<li class:list={['step', s.mod]}>
+				<span class="n">{String(i + 1).padStart(2, '0')}</span>
+				<b>{s.title}</b>
+				{s.sub && <small>{s.sub}</small>}
+			</li>
+		))
+	}
+</ol>
+
+<style>
+	.flow {
+		list-style: none;
+		padding: 0;
+		margin: 1rem 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1rem;
+	}
+	.step {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		gap: 0.1rem;
+		padding: 0.5rem 0.75rem;
+		border-radius: 8px;
+		background: var(--st-surface);
+		border: 1px solid var(--st-line);
+		font-size: 0.85rem;
+		min-width: 0;
+		margin: 0;
+	}
+	.step + .step::before {
+		content: '→';
+		position: absolute;
+		left: -0.5rem;
+		top: 50%;
+		transform: translate(-50%, -50%);
+		color: var(--st-muted);
+		font-size: 0.7rem;
+	}
+	.step .n {
+		font-family: var(--sl-font-mono);
+		font-size: 0.65rem;
+		color: var(--st-muted);
+	}
+	.step b { font-weight: 600; color: var(--st-ink); }
+	.step small { color: var(--st-muted); font-size: 0.75rem; }
+	.exp { border-color: var(--st-exp); background: var(--st-exp-soft); }
+	.wms { border-color: var(--st-wms); background: var(--st-wms-soft); }
+	.tms { border-color: var(--st-tms); background: var(--st-tms-soft); }
+	.bill { border-color: var(--st-accent); background: var(--st-accent-soft); }
+</style>

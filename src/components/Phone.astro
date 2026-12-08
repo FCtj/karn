@@ -1,0 +1,72 @@
+---
+/**
+ * 현장 모바일 웹 화면 예시(와이어프레임). 실제 제품 화면이 아니라 설명용 예시다.
+ */
+interface Button {
+	label: string;
+	kind?: 'pri' | 'bad';
+}
+interface Props {
+	topLeft: string;
+	topRight?: string;
+	title: string;
+	big?: string;
+	rows?: [string, string][];
+	scan?: string;
+	buttons?: Button[][];
+	caption?: string;
+}
+const { topLeft, topRight, title, big, rows = [], scan, buttons = [], caption } = Astro.props;
+---
+
+<figure class="wrap not-content">
+	<div class="phone" role="img" aria-label={`${title} 화면 예시`}>
+		<div class="top"><span>{topLeft}</span>{topRight && <span>{topRight}</span>}</div>
+		<div class="ttl">{title}</div>
+		{big && <div class="big">{big}</div>}
+		{
+			rows.map(([k, v]) => (
+				<div class="row">
+					<span>{k}</span>
+					<span>{v}</span>
+				</div>
+			))
+		}
+		{scan && <div class="scan">{scan}</div>}
+		{
+			buttons.map((line) => (
+				<div class="btns">
+					{line.map((b) => (
+						<span class:list={['btn', b.kind]}>{b.label}</span>
+					))}
+				</div>
+			))
+		}
+	</div>
+	{caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+	.wrap { display: flex; flex-direction: column; gap: 0.5rem; margin: 1rem 0; max-width: 20rem; }
+	.phone {
+		background: var(--st-surface);
+		border: 1px solid var(--st-line);
+		border-radius: 22px;
+		padding: 0.9rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.6rem;
+	}
+	.top { display: flex; justify-content: space-between; font-family: var(--sl-font-mono); font-size: 0.7rem; color: var(--st-muted); }
+	.ttl { font-weight: 700; font-size: 0.9rem; color: var(--st-ink); }
+	.big { font-family: var(--sl-font-mono); font-size: 1.4rem; font-weight: 600; color: var(--st-ink); }
+	.row { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.78rem; border-bottom: 1px dashed var(--st-line); padding-bottom: 0.3rem; }
+	.row span:first-child { color: var(--st-muted); }
+	.row span:last-child { font-family: var(--sl-font-mono); text-align: right; color: var(--st-ink); }
+	.scan { border: 2px dashed var(--st-accent); border-radius: 9px; padding: 0.6rem; text-align: center; font-size: 0.78rem; color: var(--st-accent); font-weight: 600; }
+	.btns { display: flex; gap: 0.4rem; }
+	.btn { flex: 1; text-align: center; padding: 0.55rem 0.3rem; border-radius: 8px; font-size: 0.78rem; font-weight: 600; border: 1px solid var(--st-line); background: var(--st-surface-2); color: var(--st-ink); }
+	.pri { background: var(--st-accent); color: var(--st-on-accent); border-color: var(--st-accent); }
+	.bad { background: var(--st-crit-soft); color: var(--st-crit); border-color: var(--st-crit); }
+	figcaption { font-size: 0.8rem; color: var(--st-muted); }
+</style>

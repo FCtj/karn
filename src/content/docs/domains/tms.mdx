@@ -1,0 +1,91 @@
+---
+title: 호주 배송 (TMS)
+description: 주문 접수부터 배차, 기사 모바일 웹, 배송 증빙, 정산까지
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+import Chip from '../../../components/Chip.astro';
+import Flow from '../../../components/Flow.astro';
+import States from '../../../components/States.astro';
+import Phone from '../../../components/Phone.astro';
+
+하루 단위 운영입니다. 주문 접수부터 주소 정제, 배차, 상차, 배송, 증빙, 예외 처리, 정산까지 이어집니다.
+
+
+## 현장 화면 예시 · 기사 배송지 카드
+
+<Phone
+	topLeft="STOP 7 / 23"
+	topRight="미전송 0건"
+	title="12 Station St, Box Hill VIC 3128"
+	rows={[
+		['시간창', '10:00–12:00'],
+		['박스', '2개 · 상차 확인'],
+		['무인 배송(ATL)', '허용 · 사진 필수'],
+		['메모', '뒷문 출입'],
+	]}
+	buttons={[
+		[{ label: '내비 열기' }, { label: '전화' }],
+		[{ label: '배송 실패', kind: 'bad' }, { label: '배송 완료', kind: 'pri' }],
+	]}
+	caption="앱 설치 없이 모바일 웹(PWA)으로 동작한다. 내비는 구글 지도·Waze 링크로 한 정거장씩 넘긴다. 설명용 예시다."
+/>
+
+## 기사 하루 흐름
+
+<Flow
+	steps={[
+		{ title: '로그인', sub: '매직 링크', mod: 'tms' },
+		{ title: '오늘의 run', sub: '미리 내려받기', mod: 'tms' },
+		{ title: '상차 스캔', sub: '누락 확인', mod: 'tms' },
+		{ title: '배송지 카드', sub: '내비 열기', mod: 'tms' },
+		{ title: '증빙', sub: '사진·서명·이름·좌표', mod: 'tms' },
+		{ title: '복귀', sub: '반품 하차 스캔', mod: 'tms' },
+		{ title: '근무 종료', sub: '미전송 0건일 때만' },
+	]}
+/>
+
+## 주문 상태
+
+<States items={['DRAFT', 'CONFIRMED', 'PLANNED', 'DISPATCHED', 'LOADED', 'OUT_FOR_DELIVERY', { label: 'DELIVERED', kind: 'end' }]} />
+
+<States title="실패했을 때" items={['OUT_FOR_DELIVERY', { label: 'FAILED_ATTEMPT', kind: 'bad' }, 'REDELIVERY_SCHEDULED', '|', 'RETURNING', 'RETURNED_TO_DEPOT']} />
+
+최대 시도 횟수를 넘으면 자동으로 반송 처리한다. 오프라인에서 한 완료 처리와 관제의 재배정이 충돌하면 완료 쪽을 우선하고 관제에 알린다.
+
+## 기능 모듈
+
+| 모듈 | MVP 범위 | 이후 |
+|---|---|---|
+| 주문 접수 | 단건 입력, CSV(매핑 템플릿·행 단위 검증), 픽업·배송 쌍 | <Chip kind="v2">V2</Chip> API, Shopify, 정기 주문 |
+| 주소 검증 | 호주 주소 자동완성, 신뢰도 점수, 주소 예외 큐, 지도 핀 보정 | <Chip kind="v2">V2</Chip> 배송 메모 학습 |
+| 구역 | 우편번호 목록으로 구역, 구역별 센터·마감 시간 | <Chip kind="v2">V2</Chip> 지도 폴리곤 |
+| 차량 | 유형, 최대 중량·부피, 중차량 플래그 | <Chip kind="v2">V2</Chip> 냉장, 정비 알림 |
+| 기사·근무조 | 초대, 고용 형태(직원·계약자 ABN), 면허, 근무조 | <Chip kind="v2">V2</Chip> 서류 만료, 운행 전 점검 |
+| 배차 | 자동 배차, 드래그 앤 드롭, 재상차 운행, 배포 후 변경 알림 | <Chip kind="v2">V2</Chip> 당일 끼워 넣기 추천 |
+| 경로 최적화 | 시간창·용량·다중 차량 최적화, 순서 고정 | <Chip kind="v2">V2</Chip> 교통 반영, 중차량 경로 |
+| 기사 모바일 웹 | run → 상차 → 배송지 → 내비 → 증빙·실패 → 복귀, 오프라인 우선 | <Chip kind="v2">V2</Chip> 블루투스 스캐너 |
+| 배송 증빙 (POD) | 사진 1~10장, 서명, 이름, 좌표, 무인 배송 규칙, 바코드 확인 | <Chip kind="v2">V2</Chip> 품목 단위 확인 |
+| 예외·재배송 | 실패 사유 코드, 재배송·반송 정책, 시도 횟수 | <Chip kind="v2">V2</Chip> 수취인 셀프 일정 변경 |
+| 추적·ETA | 마지막 위치 지도, 완료 이벤트로 ETA 재계산 | <Chip kind="v2">V2</Chip> 지연 예측 |
+| 고객 알림 | 이메일 무료, SMS 종량제, 추적 링크, 발신자 이름 등록 | <Chip kind="v2">V2</Chip> 템플릿 편집 |
+| 화주 포털 | 주문 등록, 상태, 증빙 열람 (간이) | <Chip kind="v2">V2</Chip> API 키, 청구 |
+| 요금·정산 | – | <Chip kind="v2">V2</Chip> 건당·구역 요금, 청구서, 계약 기사 RCTI |
+| 연동 | CSV, 창고·수입 패키지 내부 연동 | <Chip kind="v2">V2</Chip> API, 웹훅, Shopify |
+| 리포트·감사 | 일일 결과, 기사 실적, 감사 로그 | <Chip kind="v2">V2</Chip> 정시율, 첫 시도 성공률 |
+
+## 경쟁사 대비 기회
+
+<CardGrid>
+	<Card title="차별화">
+		- 수입 → 창고 → 배송 → 반품 통합
+		- 화주 포털, 요금표, 청구, 기사 정산(RCTI)까지 "배송부터 돈 받기까지"
+		- SMS 발신자 이름 등록 대행과 브랜드 추적 페이지
+		- 기사당 월정액 외에 배송 건당 종량제
+	</Card>
+	<Card title="웹 전용의 강점">
+		- 설치 없이 링크 하나로 기사 온보딩. 단기 계약 기사에게 유리
+		- 앱스토어 심사가 없어 당일 배포 가능
+		- 관제, 기사 화면, 화주 포털을 코드 하나로 만들어 개발비가 낮다
+	</Card>
+</CardGrid>

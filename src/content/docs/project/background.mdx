@@ -1,0 +1,45 @@
+---
+title: 배경과 경쟁 제품
+description: 프로젝트 배경과 경쟁 물류 SaaS 제품 분석
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+import Chip from '../../../components/Chip.astro';
+import CostBar from '../../../components/CostBar.astro';
+
+## 프로젝트 배경
+
+- 호주 한인 비즈니스 시장에 물류 SaaS 제품이 출시되기 시작했다(2026년 11월).
+- 우리는 **창고 관리, 해외 수입 화물 관리, 호주 내 배송 관리** 세 패키지를 **웹 전용**으로 개발한다.
+- 진행 방식: 패키지별 필요 항목 조사 → 관리자 대시보드 설계 → 기능 구현.
+
+<CardGrid>
+	<Card title="우리의 강점">
+		- 오랜 IT 운영 경험과 기술력
+		- 호스팅, 도메인, 자체 IDC 인프라
+		- 한인 커뮤니티와 기존 고객 기반
+		- 3PL 플랫폼 구축 경험
+	</Card>
+	<Card title="경쟁 제품의 특징">
+		- 세 제품이 이미 출시되어 있다(웹 + 네이티브 앱).
+		- 화면 디자인 완성도가 높다.
+		- 세 제품이 도메인과 요금제가 따로이고, 통합판은 아직 개발 중이다.
+	</Card>
+</CardGrid>
+
+## 경쟁 제품 (EZcore 제품군)
+
+| 우리 패키지 | 경쟁 제품 | 핵심 기능 | 월 요금 (GST 별도) | 상태 |
+|---|---|---|---|---|
+| <Chip kind="tms">TMS</Chip> | EZtms | 배차, 순서 최적화, 기사 앱, 사진 증빙, 수령인 조회 링크, SMS | 기사당 A$39 / 59 / 79 | <Chip kind="good">출시</Chip> |
+| <Chip kind="exp">EXPRESS</Chip> | EZexpress | 배대지·포워딩, 실측·사진, 항차·컨테이너, 통관 상태, 청구·미수, Xero | A$990 / 2,490 / 3,990 | <Chip kind="good">출시</Chip> <Chip kind="warn">Android 심사 중</Chip> |
+| <Chip kind="wms">WMS</Chip> | EZwarehouse | 3PL WMS, 로트·유통기한, 스캔 피킹, 화주 포털, Shopify·네이버, AI 입출고 | A$1,250 / 1,990 / 3,290 | <Chip kind="good">출시</Chip> |
+| 통합 | EZcore | 세 제품 통합판 | – | <Chip kind="crit">개발 중</Chip> |
+
+공개 웹사이트 기준(2026-12-08)이며, 실제 제품 기능과 다를 수 있다.
+
+## 경쟁 제품 세 개를 가장 싸게 다 쓰면
+
+<CostBar />
+
+작은 업체에게는 부담되는 금액이다. 통합 묶음 가격이나 사용량 기반 소액 요금으로 들어갈 틈이 여기 있다.

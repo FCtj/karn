@@ -1,0 +1,98 @@
+---
+title: 창고 관리 (WMS)
+description: 입고부터 출고까지 로케이션 단위로 재고를 추적하고 3PL 청구를 자동화한다
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+import Chip from '../../../components/Chip.astro';
+import Flow from '../../../components/Flow.astro';
+import States from '../../../components/States.astro';
+import Phone from '../../../components/Phone.astro';
+
+재고가 입고부터 출고까지 어느 칸(로케이션)에 몇 개 있는지 추적하고, 3PL이라면 화주별로 보관료와 작업료를 청구합니다.
+
+
+## 현장 화면 예시 · 피킹
+
+<Phone
+	topLeft="PICK 3 / 12"
+	topRight="SO-10482"
+	title="이 칸으로 가세요"
+	big="A02-03-2"
+	rows={[
+		['상품', 'KIMCHI-500G'],
+		['수량', '6 EA'],
+		['로트 · 유통기한', 'L2611 · 14/03/2027'],
+	]}
+	scan="상품 바코드를 스캔하세요"
+	buttons={[[{ label: '부족 신고' }, { label: '다음', kind: 'pri' }]]}
+	caption="PDA 스캐너로 칸과 상품을 스캔해 검증한다. 유통기한이 빠른 로트부터 꺼낸다(FEFO). 설명용 예시다."
+/>
+
+## 업무 흐름
+
+<Flow
+	steps={[
+		{ title: '입고 예정', sub: 'ASN 등록', mod: 'wms' },
+		{ title: '입고 검수', sub: '스캔, 차이 기록', mod: 'wms' },
+		{ title: '적치', sub: '칸 스캔', mod: 'wms' },
+		{ title: '보관', sub: '보관료 집계', mod: 'wms' },
+		{ title: '출고', sub: '할당 → 피킹 → 패킹', mod: 'wms' },
+		{ title: '출하', sub: '라벨, 매니페스트', mod: 'wms' },
+		{ title: '반품', sub: '재입고 · 격리 · 폐기' },
+	]}
+/>
+
+## 3PL WMS가 일반 재고 앱과 다른 세 가지
+
+<CardGrid>
+	<Card title="화주별 격리">재고, 주문, 청구가 모두 화주(client)에 묶인다. 자가창고 업체는 화주가 1개인 특수한 경우로 처리한다.</Card>
+	<Card title="작업 증빙">누가 언제 무엇을 스캔했는지가 곧 청구 근거다. 재고는 이동 기록(ledger)을 합산한 값이다.</Card>
+	<Card title="청구 자동화">보관(pallet-day), 작업(입고·피킹·패킹), 부가작업을 이벤트로 모아 월 청구서를 만든다.</Card>
+</CardGrid>
+
+## 기능 모듈
+
+| 모듈 | MVP 범위 | 이후 |
+|---|---|---|
+| 상품 마스터 | SKU, 다중 바코드, 로트·유통기한·시리얼 추적 플래그, 단위 환산, CSV 업로드 | <Chip kind="v2">V2</Chip> 세트 상품, 위험물, 온도대 |
+| 입고 (ASN) | 관리자·포털·CSV·API로 등록, 스캔 검수, 과부족·파손 사진, 입고 라벨 | <Chip kind="v2">V2</Chip> 블라인드 입고, 수입 패키지에서 자동 생성 |
+| 적치 | LPN → 칸 스캔, 추천 칸 표시 | <Chip kind="v2">V2</Chip> 규칙 기반 지정 적치 |
+| 로케이션 | 창고-존-통로-베이-단-칸 계층, 유형, 라벨 일괄 출력 | <Chip kind="v2">V2</Chip> 용량, 보충 |
+| 재고 | 이동 기록 기반, 상태(가용·할당·보류·격리·파손), 유통기한 임박, 조정 승인 | <Chip kind="v2">V2</Chip> 리콜 보류, 저재고 알림 |
+| 출고 주문 | 수동·CSV·포털·Shopify·WooCommerce·API, FIFO/FEFO 할당 | <Chip kind="v2">V2</Chip> 규칙 엔진, wave |
+| 피킹·패킹·출하 | 칸 순서 피킹, 스캔 검증, 패킹·라벨, 운송사별 매니페스트 | <Chip kind="v2">V2</Chip> 클러스터 피킹, SSCC 팔레트 라벨 |
+| 재고실사 | 전체·범위·블라인드 카운트, 차이 승인 | <Chip kind="v2">V2</Chip> 정기 순환 실사 |
+| 이동 | 칸 간 이동 스캔 | <Chip kind="v2">V2</Chip> 창고 간 이동 |
+| 반품 | 접수, 검수, 판정(재입고·격리·폐기) | <Chip kind="v2">V2</Chip> 화주 사전 등록 |
+| 화주 포털 | 재고·이력 조회, ASN·출고 요청, 청구 조회 | <Chip kind="v2">V2</Chip> 셀프 연동, 화이트라벨 |
+| 3PL 청구 | 화주별 요율표, 작업료, pallet-day 보관료, 부가작업, GST 세금계산서, Xero | <Chip kind="v2">V2</Chip> 청구 누락 감지 |
+| 연동 | Shopify, WooCommerce, Xero, AusPost·StarTrack, REST API·웹훅 | <Chip kind="v2">V2</Chip> 다중 운송사, 네이버, MCP |
+| 리포트·감사 | 표준 리포트, 수정할 수 없는 감사 로그 | <Chip kind="v2">V2</Chip> 작업자 생산성, SLA |
+
+## 상태 흐름
+
+<States title="입고 (ASN)" items={['DRAFT', 'SUBMITTED', 'ARRIVED', 'RECEIVING', 'RECEIVED', 'PUTAWAY', { label: 'COMPLETED', kind: 'end' }]} />
+
+<States
+	title="출고 주문"
+	items={['NEW', 'ALLOCATED', 'PICKING', 'PICKED', 'PACKED', 'LABELLED', { label: 'DISPATCHED', kind: 'end' }, '|', { label: 'BACKORDERED', kind: 'bad' }, '|', { label: 'CANCELLED', kind: 'bad' }]}
+/>
+
+할당되면 할당 수량이 늘고, 출하 확정 때 실제 재고가 줄어든다. 출하 시 쇼핑몰에 운송장 번호를 회신하고 청구 이벤트를 만든다.
+
+## 경쟁사 대비 기회
+
+<CardGrid>
+	<Card title="사이트에서 확인되지 않은 기능">
+		- 보관료(pallet-day) 자동 과금과 Xero 연동
+		- 반품 모듈
+		- SSCC 팔레트 라벨 (Woolworths·Coles 납품 필수)
+		- WooCommerce 기본 연동
+		- 운송사 라벨 API 직접 연동
+	</Card>
+	<Card title="우리가 조심할 점">
+		- 경쟁사는 네이티브 스캔 앱이 있다. 우리는 "안드로이드 PDA 권장"으로 스캔 품질을 맞춘다.
+		- AI 입출고와 MCP는 경쟁사가 이미 있어 차별점이 아니라 따라잡을 항목이다.
+	</Card>
+</CardGrid>
