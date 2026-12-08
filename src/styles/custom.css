@@ -110,3 +110,17 @@
 .st-muted {
 	color: var(--st-muted);
 }
+
+/* 왼쪽 메뉴 접기 버튼 (astro.config.mjs head 스크립트) */
+.sb-toggle { display: none; }
+@media (min-width: 50rem) {
+	.header .title-wrapper { display: flex; align-items: center; gap: 0.6rem; }
+	.sb-toggle {
+		display: grid; place-items: center; width: 1.9rem; height: 1.9rem; flex: none;
+		border: 1px solid var(--st-line); border-radius: 7px; background: var(--st-surface);
+		color: var(--st-muted); font: 600 1rem/1 var(--sl-font-mono); cursor: pointer;
+	}
+	.sb-toggle:hover { color: var(--st-ink); background: var(--st-surface-2); }
+	html.sb-collapsed { --sl-sidebar-width: 0rem; }
+	html.sb-collapsed .sidebar-pane { display: none; }
+}

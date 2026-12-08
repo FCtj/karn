@@ -15,7 +15,11 @@ export default defineConfig({
 			locales: {
 				root: { label: '한국어', lang: 'ko' },
 			},
-			head: [{ tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' } }],
+			head: [
+				{ tag: 'meta', attrs: { name: 'robots', content: 'noindex, nofollow' } },
+				// 왼쪽 메뉴 접기 (넓은 화면 전용, 상태는 브라우저에 기억)
+				{ tag: 'script', content: "(()=>{const K='karn-dash-sb';let c=false;try{c=localStorage.getItem(K)==='1'}catch(e){}if(c)document.documentElement.classList.add('sb-collapsed');addEventListener('DOMContentLoaded',()=>{const t=document.querySelector('.header .title-wrapper');if(!t)return;const b=document.createElement('button');b.type='button';b.className='sb-toggle';const sync=()=>{const on=document.documentElement.classList.contains('sb-collapsed');b.textContent=on?'›':'‹';b.setAttribute('aria-expanded',String(!on));b.setAttribute('aria-label',on?'메뉴 펼치기':'메뉴 접기');b.title=on?'메뉴 펼치기':'메뉴 접기'};sync();b.addEventListener('click',()=>{const on=document.documentElement.classList.toggle('sb-collapsed');try{localStorage.setItem(K,on?'1':'0')}catch(e){}sync()});t.prepend(b)})})();" },
+			],
 			customCss: [
 				'@fontsource/ibm-plex-sans-kr/400.css',
 				'@fontsource/ibm-plex-sans-kr/600.css',
