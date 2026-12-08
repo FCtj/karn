@@ -20,11 +20,6 @@ export const log: { date: string; title: string; body: string }[] = [
 		title: '패키지별 필요 항목 조사',
 		body: '창고(15개 모듈), 수입·특송(15개 모듈, 상태 코드 26개), 배송(16개 모듈)을 업계 SaaS와 비교해 정리했다.',
 	},
-	{
-		date: '2026-12-08',
-		title: 'SaaS와 클라우드 모델 정리',
-		body: 'IaaS·PaaS·FaaS·SaaS의 차이, SaaS와 마켓플레이스의 수익 구조 차이를 정리했다.',
-	},
 	{ date: '2026-12-08', title: '요구사항과 설계 원칙 정리', body: '기본 요구사항 5개, 설계 원칙 6개, 확인할 사항 6개를 정리했다.' },
 	{ date: '2026-12-08', title: '경쟁 제품 분석', body: 'EZtms·EZexpress·EZwarehouse는 출시됐고, 통합판 EZcore는 개발 중이다.' },
 ];

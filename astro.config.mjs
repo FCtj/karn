@@ -33,10 +33,6 @@ export default defineConfig({
 					items: [{ label: '창고관리 개발 계획', slug: 'dev/wms-plan' }],
 				},
 				{
-					label: '기초',
-					items: [{ label: 'SaaS와 클라우드 모델', slug: 'basics/cloud-models' }],
-				},
-				{
 					label: '프로젝트',
 					items: [
 						{ label: '배경과 경쟁 제품', slug: 'project/background' },
