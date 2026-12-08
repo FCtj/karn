@@ -69,6 +69,10 @@ export default defineConfig({
 					],
 				},
 				{
+					label: '플랫폼 · 검토 중',
+					items: [{ label: '1차 상세 기획', slug: 'dev/platform-plan', attrs: { 'data-n': 'P1' } }],
+				},
+				{
 					label: '프로젝트',
 					items: [
 						{ label: '배경과 경쟁 제품', slug: 'project/background', attrs: { 'data-n': '02' } },
