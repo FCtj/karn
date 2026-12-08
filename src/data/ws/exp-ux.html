@@ -1,0 +1,370 @@
+<section class="chapter" id="exp-ux">
+      <div class="ch-head">
+        <span class="eyebrow">X1 · 해외 수입·특송 기획 <span class="chip exp">EXPRESS</span> <span class="chip warn">검토 중</span></span>
+        <h2>해외 수입·특송 업무 흐름 (UX)</h2>
+        <p class="lede">가상의 한국→호주 특송·배대지 회사 "다리특송"이 회원의 택배 두 개와 화주의 샘플 박스 하나를 한국 센터에서 받아 시드니까지 보내고, 통관을 거쳐 배송(바로배송)과 창고(시드니 DC)로 넘길 때까지의 한 주를 정리합니다. 창고 W1·배송 T1의 이야기와 같은 사람·같은 바코드로 이어집니다. 기준은 구현 분해 분해(<span class="mono">docs/express-requirements-codex.md</span>)의 1차 범위, 통관 규칙·업계 실무 조사(<span class="mono">docs/express-requirements-research.md</span>, 브리핑 02의 9곳을 바로잡음)와 브리핑 02이고, 2차 기능은 따로 표시했습니다. 노선은 양방향(한국→호주, 호주→한국)으로 정했고, 1차 중심은 특송·배대지(박스 단위)입니다. 이 장은 한국→호주 흐름으로 보여 주고, 역방향에서 달라지는 점은 "창고·배송과 다른 점" 탭에 따로 적었습니다.</p>
+      </div>
+
+      <h3 data-tab="people">사용자 역할</h3>
+      <div class="grid g2">
+        <div class="card"><h4><span class="who c">회원</span>Sarah · 배대지 회원 (시드니 Chatswood)</h4><p class="small">한국 쇼핑몰에서 산 물건을 다리특송 한국 센터 주소로 받는다. <b>고객 포털</b>(휴대폰 웹)에서 입고 신청, 입고 사진 확인, 합포장 요청, 결제, 추적을 한다. 배송 T1의 그 Sarah다.</p></div>
+        <div class="card"><h4><span class="who c">화주</span>지은 · 한빛푸드 (B2B)</h4><p class="small">한국 공장 샘플 박스를 시드니 창고로 보낸다. 포털에서 예약하고 품목을 신고한다. 도착하면 창고(W1)에 입고 예정이 자동으로 생긴다.</p></div>
+        <div class="card"><h4><span class="who f">출발지</span>준영 · 인천 센터 현장</h4><p class="small">안드로이드 PDA의 <b>현장 화면</b>으로 택배 입고 스캔, 실측·사진, 합포장, 적재 스캔을 한다. 창고 현장 화면과 같은 틀이다.</p></div>
+        <div class="card"><h4><span class="who o">선적</span>하나 · 서울 사무실 운영</h4><p class="small">PC <b>운영 콘솔</b>에서 예약을 확인하고, 항공편과 MAWB를 만들고, 박스를 HAWB로 묶어 적하목록을 잠근다. 결제 확인도 한다.</p></div>
+        <div class="card"><h4><span class="who o">통관</span>Daniel · 시드니 사무실 통관 담당</h4><p class="small">통관 후보 분류(저가·정식·검토)를 확인하고 <b>관세사용 파일</b>을 내보낸다. 관세사 회신(제출·보류·해제)을 기록하고 인계를 결정한다. 세관 시스템에 직접 연결하지 않는다.</p></div>
+        <div class="card"><h4><span class="who p">도착지</span>리사 · 시드니 센터 현장</h4><p class="small">PDA로 도착 박스를 스캔해 적하목록과 맞추고, 통관이 끝난 박스를 배송 또는 창고로 넘긴다.</p></div>
+      </div>
+
+      <h3 data-tab="diff">창고·배송과 다른 점</h3>
+      <div class="grid g2">
+        <div class="card"><h4>하루가 아니라 일주일, 두 나라</h4><p class="small">한국 센터(입고·실측·합포장·적재)와 호주(통관·도착·인계)가 시차를 두고 같은 박스를 다룬다. 시각은 각 센터 현지 시각으로 보여 준다.</p></div>
+        <div class="card"><h4>박스·서류·통관이 따로 움직인다</h4><p class="small">실물은 박스, 운송 서류는 HAWB(회원·화주 1건)와 MAWB(항공편 1건), 세관 신고는 통관 건. 셋을 각각 기록하고 서로 연결한다.</p></div>
+        <div class="card"><h4>돈이 흐름 중간에 끼어 있다</h4><p class="small">최종 실측이 나와야 운임이 정해지고, 결제가 돼야 비행기에 싣는다. 결제는 실물 흐름과 따로 보여 주되 "출고 준비" 문에서 만난다.</p></div>
+        <div class="card"><h4>반대 방향 (호주→한국)</h4><p class="small">호주 센터가 출발지, 한국이 도착지가 된다. 한국 통관에 필요한 <b>개인통관고유부호</b>를 받는다(암호화 저장, 화면에는 가림, 열람할 때마다 기록). 2026-01-01부터 유효기간이 1년이고, 2026-02-02부터 배송지 우편번호와 대조하므로 입력 화면에서 만료일과 우편번호 불일치를 경고한다. 한국은 목록통관과 정식 수입신고를 구분하고, 출발지 호주에서는 수출 신고 필요 여부를 표시한다. 화면 구성은 이 장과 같고 통관 규칙만 바뀐다.</p></div>
+        <div class="card"><h4>포워딩(B2B 컨테이너)은 구조만</h4><p class="small">컨테이너·HBL/MBL도 같은 데이터 구조(박스 → House → Master → 편·항차)로 담는다. 1차 화면은 특송·배대지 박스 중심이고 컨테이너 적입·봉인 화면은 뒤로 미룬다.</p></div>
+        <div class="card"><h4>밖의 사람이 결정한다</h4><p class="small">통관 여부는 관세사·세관·검역이 정한다. 우리는 후보와 이유를 제안하고 파일을 만들고, 회신을 기록한다. 마지막은 다른 모듈(배송·창고)로 자동 인계해 다시 입력하지 않는다.</p></div>
+      </div>
+
+      <h3 data-tab="flow">한 장으로 보는 흐름</h3>
+      <div class="flow">
+        <div class="step"><b>주소·입고 신청</b><small>회원 · 월</small></div><span class="arrow">→</span>
+        <div class="step exp"><b>입고·실측·사진</b><small>인천 · 수</small></div><span class="arrow">→</span>
+        <div class="step exp"><b>합포장</b><small>인천 · 수</small></div><span class="arrow">→</span>
+        <div class="step bill"><b>견적·결제</b><small>회원·서울 · 수</small></div><span class="arrow">→</span>
+        <div class="step"><b>편·HAWB·적하목록</b><small>서울 · 목</small></div><span class="arrow">→</span>
+        <div class="step exp"><b>적재·출발</b><small>인천 · 목~금</small></div><span class="arrow">→</span>
+        <div class="step"><b>통관 자료·회신</b><small>시드니 · 금</small></div><span class="arrow">→</span>
+        <div class="step exp"><b>도착 대사</b><small>시드니 · 금</small></div><span class="arrow">→</span>
+        <div class="step tms"><b>배송 인계</b><small>→ 바로배송</small></div><span class="arrow">·</span>
+        <div class="step wms"><b>창고 인계</b><small>→ 시드니 DC</small></div>
+      </div>
+      <p class="small muted">고객이 알리고(신청), 출발지가 실물을 확정하고(스캔·실측), 돈이 확정되면 싣고(결제 문), 통관이 풀리고 실물이 맞으면 다음 모듈로 넘긴다(인계). 바코드는 인천에서 붙인 그대로 시드니 창고와 기사 상차까지 간다.</p>
+
+      <h3 data-tab="journey">박스 하나의 여정 (Sarah의 합포장 박스)</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>단계</th><th>박스는 어디에</th><th>박스 상태</th><th>Sarah가 보는 단계</th><th>누가 바꿨나</th></tr></thead>
+        <tbody>
+          <tr><td>입고 신청</td><td>한국 택배 2개가 오는 중</td><td><span class="chip code">입고 예정</span></td><td>입고 예정</td><td>Sarah · 포털</td></tr>
+          <tr><td>입고</td><td class="mono">인천 센터 선반</td><td><span class="chip code">입고</span> → <span class="chip code">실측</span></td><td>한국 센터 도착 (사진)</td><td>준영 · 스캔·실측</td></tr>
+          <tr><td>합포장</td><td class="mono">새 박스 XU-20261209-0518</td><td><span class="chip code">합포장</span> → <span class="chip code">실측</span></td><td>합포장 완료</td><td>준영 · 원박스 2개 스캔</td></tr>
+          <tr><td>결제</td><td class="mono">인천 출고 대기</td><td><span class="chip good">출고 준비</span></td><td>결제 완료</td><td>Sarah · 이체 / 하나 · 입금 확인</td></tr>
+          <tr><td>적재·출발</td><td>ICN→SYD 항공편</td><td><span class="chip warn">적재</span> → <span class="chip warn">출발</span></td><td>한국 출발</td><td>준영 · 적재 스캔 / 하나 · 출발 기록</td></tr>
+          <tr><td>통관</td><td>시드니 공항 → 센터</td><td><span class="chip warn">도착</span> + 통관 <span class="chip good">해제</span></td><td>통관 중 → 통관 완료</td><td>리사 · 도착 스캔 / Daniel · 해제 기록</td></tr>
+          <tr><td>인계</td><td class="mono">시드니 센터 → 바로배송</td><td><span class="chip good">인계</span></td><td>배송 준비</td><td>시스템 · 배송 주문 자동 생성</td></tr>
+          <tr><td>배송</td><td>대성의 밴 → Sarah 집</td><td>(배송 화면이 관리)</td><td>배송 중 → 완료</td><td>바로배송 (T1)</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small muted">문(게이트) 순서: 입고·실측·사진 → 신고 확정 → 합포장 → 견적 → 결제 → 출고 준비 → 편 배정·통관 분류. 앞 단계가 끝나야 다음으로 넘어간다. 박스 상태는 실물 기준, 결제는 따로 기록한다. 고객에게는 내부 상태(실측, 적재, 대사) 대신 짧은 단계만 보여 준다. 합포장한 원박스 두 개는 지우지 않고 "합포장됨"으로 이력에 남는다.</p>
+
+      <h3 data-tab="day">한 주 흐름</h3>
+      <div class="pl-cta"><button type="button" data-play="exp">▶ 와이어프레임으로 재생</button><span class="small">장면 14개를 순서대로 넘기며 그 순간의 X5 화면을 띄우고 단계마다 해당 부분을 강조합니다. 장면마다 "▶ 여기부터"로 중간부터 볼 수 있습니다.</span></div>
+      <div class="tl exp">
+
+        <article class="moment">
+          <div class="time">월 09:00<small>처음 한 번</small></div>
+          <div class="mbody">
+            <h4>회원이 된다 → 한국 배대지 주소 받기</h4>
+            <p class="why"><b>화면을 여는 이유</b> Sarah가 한국 쇼핑몰에서 화장품과 옷을 샀는데 호주로는 배송해 주지 않는다. 한국 안에서 받아 줄 주소가 필요하다.</p>
+            <p class="whowhere"><span class="who c">회원</span>Sarah · 휴대폰 · 고객 포털 &nbsp; <span class="chip code" title="X3 화면 ID">E-14</span></p>
+            <ol>
+              <li>다리특송 홈페이지에서 [회원 가입]. 이메일, 이름(영문), 호주 주소, 휴대폰을 넣는다. 주소는 suburb·우편번호를 대응표로 확인한다.</li>
+              <li>가입이 끝나면 "내 한국 주소" 카드가 뜬다: 인천 센터 주소 + 회원 코드 <span class="mono">DR-1024</span>. [주소 복사] 버튼.</li>
+              <li>쇼핑몰 배송지에 이 주소를 붙여 넣고, 받는 사람 이름 뒤에 회원 코드를 붙인다(안내 그림 제공).</li>
+            </ol>
+            <p class="donesig">끝났다는 신호: 포털 홈에 "내 한국 주소"와 "입고 신청하기" 버튼이 보인다.</p>
+            <p class="ex"><b>이럴 땐</b> 회원 코드를 빼먹고 주문하면 센터에서 "미확인 박스"가 된다(수요일 장면). 포털에서 송장 번호만 알려 주면 연결된다.</p>
+          </div>
+        </article>
+
+        <article class="moment">
+          <div class="time">월 21:00<small>쇼핑 직후</small></div>
+          <div class="mbody">
+            <h4>무엇이 올지 미리 알린다 → 입고 신청과 품목 신고</h4>
+            <p class="why"><b>화면을 여는 이유</b> 쇼핑몰 두 곳에서 산 물건의 송장 번호가 나왔다. 미리 알려야 센터가 바로 내 것으로 받는다. 통관에 쓸 품목·금액도 이때 적는다.</p>
+            <p class="whowhere"><span class="who c">회원</span>Sarah · 휴대폰 · 고객 포털 › 입고 신청 &nbsp; <span class="chip code" title="X3 화면 ID">E-14</span></p>
+            <ol>
+              <li>[입고 신청]에 송장 번호를 붙여 넣는다. 여러 건은 줄을 바꿔 한 번에. 번호 형식으로 택배사(CJ대한통운·한진·롯데·우체국 등)가 자동으로 잡힌다.</li>
+              <li>박스마다 품목을 넣는다. 전에 신고한 품목은 [자주 신고한 품목]에서 검색해 불러온다(이름·영문명·품목 분류·단가 재사용) <span class="chip v2">출시</span>. 처음 넣는 품목만 영문 품명과 분류를 직접 고른다. 예: "스킨케어 세트 · 3개 · ₩96,000", "니트 · 1개 · ₩86,000".</li>
+              <li>쇼핑몰 주문 캡처(또는 영수증)를 박스마다 올린다. 캡처의 주문 금액과 신고 금액이 크게 다르면 노란 경고 "주문 금액과 다릅니다"가 뜬다 <span class="chip v2">출시</span>.</li>
+              <li>아직 내용물을 정확히 모르면 [도착 후 신고]를 고를 수 있다. 송장 번호만 먼저 등록하고, 입고 때 센터가 찍은 내용물 사진을 보고 품목을 확정한다. 출고 전까지 신고를 마쳐야 한다 <span class="chip v2">출시</span>. 2주 시연에서는 박스별 신고 상태(미완료·완료)와 출고 준비 문의 차단만 동작한다.</li>
+              <li>수취인(주소록)과 수령 방법(배송)을 확인하고, "두 박스가 다 오면 합쳐서 보내기"와 "재포장(원박스 제거·완충재)"을 체크한 뒤 [신청]. 합포장·재포장 요청은 이것 한 번이다. 수령 방법(배송·창고, 창고는 B2B만)이 도착 후 인계 목적지가 된다.</li>
+            </ol>
+            <p class="sys"><b>화면 반응</b> 예약 번호 <span class="mono">XB-20261207-0031</span>이 생기고 박스 2개가 <span class="chip code">입고 예정</span>으로 보인다. 입력하는 동안 기본 경고가 바로 뜬다: 합계가 저가 기준(A$1,000, 출발일 환율로 어림)을 넘을 것 같으면 노랑, 육류·씨앗처럼 호주 반입이 제한될 수 있는 품목은 노란 "반입 제한일 수 있음". 담배·전자담배는 빨간 "호주로 보낼 수 없는 품목입니다"와 함께 [신청]이 꺼진다(허가 없는 담배는 수입 금지, 전자담배는 우편·특송 수입 불가). 배터리·식품은 신청은 되고 "확인 필요" 표시가 붙는다.</p>
+            <p class="donesig">끝났다는 신호: 포털 "내 박스"에 입고 예정 2개.</p>
+            <p class="ex"><b>2차</b> 쇼핑몰 주문 내역·주문 확인 메일을 붙여 넣거나 전용 주소로 전달하면 품목이 자동으로 채워진다. 한글 상품명을 넣으면 영문 신고명과 품목 분류를 추천하고, 원화 금액을 자동으로 환산해 보여 준다.</p>
+            <p class="ex"><b>같은 날</b> 화주 지은도 포털에서 B2B 예약을 넣는다: 한빛푸드 샘플 박스 1개, 품목은 창고에 등록된 상품(김치 1kg 12개)으로 고른다. 도착 후 창고 입고로 넘길 박스다.</p>
+          </div>
+        </article>
+
+        <article class="moment">
+          <div class="time">수 11:00<small>인천 · 택배 도착</small></div>
+          <div class="mbody">
+            <h4>택배가 쏟아진다 → 출발지 입고 스캔</h4>
+            <p class="why"><b>화면을 여는 이유</b> 오늘 택배 140개가 왔다. 누구 것인지 확인하고 우리 바코드를 붙여야 한다.</p>
+            <p class="whowhere"><span class="who f">출발지</span>준영 · PDA · 현장 화면 › 입고 &nbsp; <span class="chip code" title="X3 화면 ID">E-04a · E-04</span></p>
+            <ol>
+              <li>택배 송장 바코드를 스캔한다. 입고 신청과 맞으면 초록 "Sarah DR-1024 · 1/2"이 뜨고 박스 라벨 <span class="mono">XU-20261209-0501</span>이 인쇄된다.</li>
+              <li>라벨을 붙이고 다음 택배. 두 번째 박스도 "2/2"로 맞는다.</li>
+              <li>송장이 신청에 없고 이름 옆 회원 코드도 없는 택배는 노랗게 "미확인"이 되고 미확인 선반으로 간다.</li>
+              <li>찌그러진 박스는 [파손]을 켜고 스캔한다.</li>
+            </ol>
+            <p class="sys"><b>화면 반응</b> 같은 송장을 두 번 스캔해도 한 번만 입고된다. 미확인 박스는 고객 화면에 보이지 않고 운영 작업함에 쌓인다.</p>
+            <p class="donesig">끝났다는 신호: Sarah 포털에 "한국 센터 도착 2/2"와 함께 다음 단계 "실측 중".</p>
+            <p class="ex"><b>이럴 땐</b> 미확인 박스는 송장 번호로 회원이 포털에서 "제 것이에요"를 누르거나 운영이 연결한다. 보관 기한이 지나면 안내 후 처리한다(기한은 X3에서 정함).</p>
+          </div>
+        </article>
+
+        <article class="moment">
+          <div class="time">수 11:20<small>인천 · 입고 직후</small></div>
+          <div class="mbody">
+            <h4>재고 사진을 찍는다 → 실측·사진</h4>
+            <p class="why"><b>화면을 여는 이유</b> 운임은 무게와 부피로 정해진다. 고객은 내 물건이 잘 왔는지 사진으로 보고 싶다.</p>
+            <p class="whowhere"><span class="who f">출발지</span>준영 · PDA · 실측 &nbsp; <span class="chip code" title="X3 화면 ID">E-05</span></p>
+            <ol>
+              <li>박스 라벨을 스캔하고 저울 무게(1.2kg)와 가로·세로·높이를 넣는다.</li>
+              <li>화면이 부피 무게(30×25×16 ÷ 5000 = 2.4kg)와 운임 기준 무게(실중량과 부피 무게 중 큰 값을 0.5kg 단위로 올림, 2.5kg)를 바로 계산해 보여 준다. 나눗수는 요율표마다 정한다(특송 5000, 우편 6000).</li>
+              <li>외관 사진 1장을 찍고 [완료].</li>
+            </ol>
+            <p class="donesig">끝났다는 신호: Sarah 포털에 박스별 사진과 무게가 뜬다. [도착 후 신고]를 고른 회원은 이 사진을 보고 포털(<span class="mono">E-15</span> [품목 신고하기])에서 품목을 확정한다.</p>
+            <p class="ex"><b>이럴 땐</b> 배터리·식품처럼 운송이나 검역이 까다로운 품목이 신고돼 있으면 실측 화면 위에 노란 "확인 필요" 띠가 뜨고 운영 작업함에 올라간다. 신고에 없던 담배·전자담배가 상자에서 나오면 [접수 불가 품목]으로 기록하고 회원에게 반송·폐기를 안내한다.</p>
+          </div>
+        </article>
+
+        <article class="moment">
+          <div class="time">수 15:00<small>인천 · 오후</small></div>
+          <div class="mbody">
+            <h4>두 박스를 하나로 → 합포장</h4>
+            <p class="why"><b>화면을 여는 이유</b> Sarah가 신청 때 "다 오면 합쳐서 보내기"를 체크했고, 오전에 두 번째 박스까지 입고됐다. 마지막 박스가 입고되는 순간 합포장 작업 지시가 자동으로 생겼다.</p>
+            <p class="whowhere"><span class="who f">출발지</span>준영 · PDA · 합포장·재포장 &nbsp; <span class="who c">회원</span>Sarah · 포털 (확인만) &nbsp; <span class="chip code" title="X3 화면 ID">E-06 · E-15</span></p>
+            <ol>
+              <li>준영: 합포장 작업 목록에서 Sarah 건을 연다. 원박스 2개를 스캔한다(다른 사람 박스는 거절).</li>
+              <li>새 박스에 옮겨 담고 새 라벨 <span class="mono">XU-20261209-0518</span>을 붙인 뒤 다시 실측·사진.</li>
+              <li>신고 품목 수량(스킨케어 3 + 니트 1)이 그대로 옮겨졌는지 확인하고 [완료].</li>
+            </ol>
+            <p class="sys"><b>화면 반응</b> 원박스 두 개는 "합포장됨"으로 닫히고 이력에 남는다. 새 박스가 이후 모든 단계의 기준이 된다. Sarah 포털에는 <b>합포장 전후 무게와 사진이 나란히</b> 보인다(원박스 1.2kg + 1.6kg → 합포장 2.6kg → 재포장 후 2.4kg). 재포장 뒤 무게가 늘었다는 다툼에 대비한 것이다.</p>
+            <p class="donesig">끝났다는 신호: 합포장(2.6kg)에 이어 재포장까지 끝나면 Sarah 포털에 박스 1개(2.4kg, 청구 2.5kg)와 [견적 확인]이 뜬다.</p>
+            <p class="ex"><b>규칙</b> 신청 때 체크하지 않았으면 입고된 박스를 골라 [합포장 요청]을 누를 수 있다. 결제한 뒤에는 합포장 요청을 할 수 없다. <b>재포장(2주 간이)</b> 결제 전 박스에 한해 신청 때 또는 포털 [재포장 요청]으로 "원박스 제거·완충재 추가"를 고르면 합포장과 같은 방식으로 작업 지시가 생긴다. 둘 다 요청하면 합포장 → 재포장 순서로 한 번에 처리한다. 바코드는 그대로이고 실측·사진만 새 버전이 되며, 전후 무게·사진이 포털에 나란히 남는다. 작업비는 고정 금액으로 견적에 붙는다. 진공 포장 등 옵션 추가는 <span class="chip v2">출시</span>. <b>2차</b> 한 박스를 둘로 나누는 분할.</p>
+          </div>
+        </article>
+
+        <article class="moment">
+          <div class="time">수 16:00<small>회원·서울</small></div>
+          <div class="mbody">
+            <h4>운임을 정하고 낸다 → 견적·결제</h4>
+            <p class="why"><b>화면을 여는 이유</b> 최종 실측이 나왔으니 운임이 확정됐다. 결제가 돼야 비행기에 실린다.</p>
+            <p class="whowhere"><span class="who c">회원</span>Sarah · 포털 &nbsp; <span class="who o">선적</span>하나 · 콘솔 › 결제 확인 &nbsp; <span class="chip code" title="X3 화면 ID">E-15 · E-12</span></p>
+            <ol>
+              <li>Sarah: 견적 "항공 청구 2.5kg A$31 + 합포장 A$6 + 재포장 A$4 = A$41 · <b>관세·GST·통관비 별도(해당 시)</b>"를 확인하고 [이 금액으로 보내기].</li>
+              <li>안내된 계좌로 이체하고 [입금했어요]를 누른다.</li>
+              <li>하나: 콘솔 "입금 확인 대기"에서 은행 내역과 맞춰 [입금 확인].</li>
+            </ol>
+            <p class="sys"><b>화면 반응</b> 견적은 실측 버전과 요율 버전을 함께 저장해 나중에 요율이 바뀌어도 금액이 변하지 않는다. 결제가 확인되면 박스가 <span class="chip good">출고 준비</span>가 된다.</p>
+            <p class="donesig">끝났다는 신호: Sarah 포털 "결제 완료 · 다음 출발 금요일".</p>
+            <p class="ex"><b>GST</b> 법이 말하는 redeliverer가 바로 배대지라서, 다리특송이 A$1,000 이하 물품의 GST(10%)를 걷어야 하는 경우가 있다. 견적에 물품 GST 줄을 붙일지는 업체 설정으로 둔다(질문 XU10). <span class="chip v2">출시</span> 카드 결제(PG)로 바로 확정(2주는 계좌 이체 + 수동 확인). <b>2차</b> 예치금, 화주 후불(월 마감). 화주 지은 건은 후불 계약이라 결제 문을 그대로 통과한다(설정).</p>
+          </div>
+        </article>
+
+        <article class="moment">
+          <div class="time">목 10:00<small>서울 · 선적 준비</small></div>
+          <div class="mbody">
+            <h4>보낼 편을 정한다 → 항공편·MAWB·HAWB</h4>
+            <p class="why"><b>화면을 여는 이유</b> 금요일 새벽 인천→시드니 편에 이번 주 출고 준비 박스를 싣는다.</p>
+            <p class="whowhere"><span class="who o">선적</span>하나 · PC · 콘솔 › 선적 &nbsp; <span class="chip code" title="X3 화면 ID">E-07</span></p>
+            <ol>
+              <li>[새 편]에서 항공사·편명·출발 예정을 넣고, 항공사에서 받은 MAWB 번호를 입력한다.</li>
+              <li>"출고 준비" 박스 목록에서 이번 편에 실을 박스를 고른다. 회원·화주 예약마다 HAWB가 자동 발행된다(Sarah 1건, 한빛푸드 1건 …).</li>
+              <li>결제 안 됨·미확인·확인 필요 박스는 회색으로 고를 수 없고 이유가 보인다.</li>
+            </ol>
+            <p class="sys"><b>화면 반응</b> 도착 예정(시드니 금 14:00)을 넣으면 호주 <b>적하목록 보고(cargo report) 기한</b>이 함께 계산된다: 항공은 도착 2시간 전, 금 12:00. 보고 주체는 포워더인 다리특송이고, 실제 제출은 설정한 대행(관세사·보고 대행사)이 한다.</p>
+            <p class="donesig">끝났다는 신호: 편 카드 "ICN→SYD 금 01:30 · HAWB 38 · 박스 52 · 412kg · 적하목록 보고 금 12:00까지".</p>
+            <p class="ex"><b>한국 출발 쪽</b> 한국 수출은 금액에 따라 목록통관(HS 2단위 이상 기재)·간이수출·정식 수출신고로 나뉜다. 편을 만들 때 HAWB별 구분이 표시되고 한국 쪽 목록 파일도 함께 만들어진다(기준 금액은 설정값). <b>2차</b> 해상(컨테이너·봉인) 화면. 데이터 구조는 1차부터 같다.</p>
+          </div>
+        </article>
+
+        <article class="moment">
+          <div class="time">목 18:00<small>인천 · 출고</small></div>
+          <div class="mbody">
+            <h4>비행기에 실을 박스를 확인한다 → 적재 스캔·적하목록 잠금</h4>
+            <p class="why"><b>화면을 여는 이유</b> 서류에 있는 박스와 실제로 싣는 박스가 정확히 같아야 한다. 하나라도 다르면 시드니 통관과 도착 대사가 꼬인다.</p>
+            <p class="whowhere"><span class="who f">출발지</span>준영 · PDA · 적재 &nbsp; <span class="who o">선적</span>하나 · 콘솔 &nbsp; <span class="chip code" title="X3 화면 ID">E-09a · E-07</span></p>
+            <ol>
+              <li>준영: 적재 화면에서 편을 고르고 박스를 하나씩 스캔한다. "51/52".</li>
+              <li>남은 1개를 찾지 못하면 [빠진 채 진행]은 없다. 운영에게 "적재 누락 1" 알림이 가고, 하나가 그 박스를 이번 편에서 빼거나 찾을 때까지 기다린다.</li>
+              <li>하나: 52/52가 되면 [적하목록 잠금]. 버전 1이 고정되고 파일(적하목록·HAWB 목록)이 만들어진다.</li>
+            </ol>
+            <p class="sys"><b>화면 반응</b> 잠근 뒤에는 고칠 수 없고, 꼭 고쳐야 하면 "정정본 v2"를 새로 만든다. 이전 버전은 그대로 남는다.</p>
+            <p class="donesig">끝났다는 신호: 편 상태 <span class="chip warn">적하목록 잠김</span>. 출발 예정 시각(금 01:30)이 지나면 시스템이 자동으로 "출발"로 바꾸고 고객 52명에게 "한국에서 출발" 메일을 보낸다. 하나는 아침에 출근해 실제 출발을 확인만 한다(지연·결항이면 고친다).</p>
+          </div>
+        </article>
+
+        <article class="moment">
+          <div class="time">금 08:00<small>시드니 · 도착 전</small></div>
+          <div class="mbody">
+            <h4>통관 자료를 만든다 → 분류 후보와 관세사용 파일</h4>
+            <p class="why"><b>화면을 여는 이유</b> 편이 오늘 오후 도착한다. 관세사가 미리 신고할 수 있게 건별 자료를 넘겨야 한다.</p>
+            <p class="whowhere"><span class="who o">통관</span>Daniel · PC · 콘솔 › 통관 &nbsp; <span class="chip code" title="X3 화면 ID">E-10 · E-07</span></p>
+            <ol>
+              <li>편 카드 맨 위에 "적하목록 보고 기한 12:00 · 대행 제출 대기"가 있다. 보고 대행이 제출했다는 회신을 받으면 [적하목록 보고 제출됨]과 참조번호를 기록한다(세관 시스템에 직접 연결하지 않음).</li>
+              <li>통관 건 38개가 자동으로 나뉘어 있다: 저가 간이신고 후보 34, 정식 신고 후보 1, 검토 필요 3.</li>
+              <li>Sarah 건: "저가 후보 · A$165 (출발일 환율 기준, 확정은 관세사) · 특이 품목 없음". 한빛푸드 건: "검토 필요 · 식품(부패성 가능) → 저가 간이신고 제외 대상일 수 있음 + 검역 서류 확인".</li>
+              <li>검토 필요 3건을 열어 사유를 확인하고 메모를 남긴 뒤 [관세사용 파일 내보내기]. CSV 두 개(건 목록·품목 목록)가 버전과 함께 만들어진다.</li>
+              <li>파일을 관세사에게 보내고 [제출 요청함]을 기록한다.</li>
+            </ol>
+            <p class="sys"><b>화면 반응</b> 분류는 "후보"일 뿐이다. 실제 신고 방식은 관세사가 정하고, 회신을 받은 대로 기록한다. 파일을 내보냈다고 신고된 것으로 보지 않는다. 관세사는 2026년부터 수입자 신원을 확인해야 하므로, 파일에는 <b>수입자 신원 항목(이름·주소·ABN)</b>과 주문 캡처·영수증 첨부 여부가 함께 들어간다.</p>
+            <p class="donesig">끝났다는 신호: 통관 건 상태가 <span class="chip code">관세사 제출</span>로 바뀌고 고객 단계가 "통관 중"이 된다.</p>
+            <p class="ex"><b>이럴 땐</b> 금액·통화가 빠졌거나, <b>같은 수취인 + 같은 항공편</b>으로 묶은 합계가 A$1,000을 넘는데 건이 나뉘어 있으면 자동으로 "검토 필요"가 된다(법의 판단 단위가 한 번에 실려 온 같은 수취인의 화물이기 때문).</p>
+          </div>
+        </article>
+
+        <article class="moment">
+          <div class="time">금 14:00<small>시드니 · 도착</small></div>
+          <div class="mbody">
+            <h4>도착 박스를 맞춘다 → 도착 스캔·대사</h4>
+            <p class="why"><b>화면을 여는 이유</b> 공항에서 센터로 박스가 들어왔다. 적하목록대로 왔는지 확인해야 다음으로 넘길 수 있다.</p>
+            <p class="whowhere"><span class="who p">도착지</span>리사 · PDA · 도착 &nbsp; <span class="chip code" title="X3 화면 ID">E-09b · E-11</span></p>
+            <ol>
+              <li>편을 고르고 박스를 스캔한다. 진행 "50 / 52".</li>
+              <li>남은 2개를 다시 찾는다. 1개는 찾아 스캔, 1개는 겉이 젖어 [파손]으로 스캔하고 사진을 찍는다.</li>
+              <li>[대사 마감]: "정상 51 · 파손 1 · 누락 0".</li>
+            </ol>
+            <p class="donesig">끝났다는 신호: 대사가 끝난 박스는 "통관 해제를 기다림" 또는 바로 인계 후보가 된다. 파손 1건은 작업함으로.</p>
+            <p class="ex"><b>이럴 땐</b> 적하목록에 없는 박스(초과)는 빨간 경고와 함께 따로 보관하고 출발지 운영에 알린다.</p>
+          </div>
+        </article>
+
+        <article class="moment">
+          <div class="time">금 16:00<small>시드니 · 관세사 회신</small></div>
+          <div class="mbody">
+            <h4>통관 결과를 기록한다 → 해제와 보류</h4>
+            <p class="why"><b>화면을 여는 이유</b> 관세사가 메일로 회신했다: 37건 해제, 한빛푸드 건은 검역 서류 요청으로 보류.</p>
+            <p class="whowhere"><span class="who o">통관</span>Daniel · 콘솔 › 통관 &nbsp; <span class="chip code" title="X3 화면 ID">E-10</span></p>
+            <ol>
+              <li>회신 파일을 올리거나 건마다 [해제] [보류]를 기록한다. 관세사 참조번호와 회신 시각을 함께 남긴다.</li>
+              <li>한빛푸드 건에 [보류 · 검역 서류]를 기록하면 지은에게 "수입 서류(성분표·원산지)를 보내 주세요" 메일이 자동으로 나간다. 2주 시연은 메일 회신으로 서류를 받고, 포털에서 직접 올리는 것은 <span class="chip v2">출시</span>.</li>
+            </ol>
+            <p class="sys"><b>화면 반응</b> 해제됐고 도착 대사도 끝난 박스만 인계된다. 둘 중 하나라도 안 되면 기다린다(순서는 상관없음).</p>
+            <p class="donesig">끝났다는 신호: Sarah 고객 단계 "통관 완료", 한빛푸드는 "통관 보류 · 서류 요청".</p>
+          </div>
+        </article>
+
+        <article class="moment">
+          <div class="time">금 16:05<small>자동 · 해제 직후</small></div>
+          <div class="mbody">
+            <h4>다음 모듈로 넘긴다 → 배송·창고 자동 인계</h4>
+            <p class="why"><b>화면을 여는 이유</b> 해제되고 실물도 확인된 박스는 사람이 다시 입력하지 않고 다음 단계로 넘어가야 한다.</p>
+            <p class="whowhere"><span class="who o">통관</span>Daniel · 콘솔 › 인계 (확인만) &nbsp; <span class="who p">도착지</span>리사 · PDA &nbsp; <span class="chip code" title="X3 화면 ID">E-11</span></p>
+            <ol>
+              <li>Sarah 박스: 예약의 수령 방법이 "배송"이라 바로배송에 <b>배송 주문이 자동으로 생긴다</b>. 같은 바코드 <span class="mono">XU-20261209-0518</span>, 주소·연락처가 그대로 넘어간다(배송 T1의 목요일 주문 접수와 같은 자리).</li>
+              <li>리사: 인계된 박스를 "배송 대기" 칸에 옮긴다.</li>
+              <li>인계 목록에 실패가 있으면(주소 오류 등) 이유와 [다시 보내기]가 보인다.</li>
+            </ol>
+            <p class="sys"><b>화면 반응</b> 같은 박스를 두 번 넘기려 해도 주문은 1건만 생긴다. 한 박스는 배송 또는 창고 한쪽으로만 간다. 인계는 마지막 조건(해제 기록이든 대사 마감이든)을 채운 사람의 권한과 상관없이 시스템이 실행한다. 창고 인계는 창고 쪽 내부 함수로 입고 예정을 만든다.</p>
+            <p class="donesig">끝났다는 신호: Sarah 고객 단계 "배송 준비", 바로배송 미배정 목록에 Sarah 주문.</p>
+          </div>
+        </article>
+
+        <article class="moment">
+          <div class="time">금 17:00<small>회원 쪽</small></div>
+          <div class="mbody">
+            <h4>어디쯤 왔나 → 고객 추적</h4>
+            <p class="why"><b>화면을 여는 이유</b> Sarah가 메일 "통관이 끝났어요"의 링크를 눌렀다.</p>
+            <p class="whowhere"><span class="who c">회원</span>Sarah · 휴대폰 · 추적 링크 또는 포털 &nbsp; <span class="chip code" title="X3 화면 ID">E-16 · E-15</span></p>
+            <ol>
+              <li>단계: 입고 예정 → 한국 센터 도착 → 한국 출발 → 통관 중 → <b>통관 완료</b> → 배송 준비 → 배송 완료.</li>
+              <li>배송 주문이 생겼으니 "배송은 바로배송이 맡습니다 · 배송 조회" 링크가 함께 뜬다(T1의 배송 조회 화면으로 이어짐).</li>
+            </ol>
+            <p class="donesig">끝났다는 신호: 다음 주 월요일 바로배송 기사 대성이 Sarah 집에 배송하면 같은 화면이 "배송 완료"가 된다.</p>
+            <p class="ex"><b>공개 링크</b> 로그인 없이 볼 수 있는 링크에는 회원 코드·신고 금액·주소·사진을 보여 주지 않는다. 자세한 것은 포털에 로그인해서 본다. <b>2차</b> 카카오 알림톡.</p>
+          </div>
+        </article>
+
+        <article class="moment">
+          <div class="time">월 10:00<small>시드니 · 다음 주</small></div>
+          <div class="mbody">
+            <h4>보류가 풀리고 마감한다 → 창고 인계·편 마감·청구</h4>
+            <p class="why"><b>화면을 여는 이유</b> 지은이 주말에 서류를 올렸고 관세사가 월요일 아침 해제를 회신했다.</p>
+            <p class="whowhere"><span class="who o">통관</span>Daniel · 콘솔 &nbsp; <span class="chip code" title="X3 화면 ID">E-10 · E-11 · E-07 · E-12</span></p>
+            <ol>
+              <li>한빛푸드 건 [해제] 기록 → 예약의 수령 방법이 "창고"라 시드니 DC에 <b>입고 예정이 자동으로 생긴다</b>(김치 1kg 12개, 참조 HAWB 번호). 창고 W1의 입고 예정 등록과 같은 자리다.</li>
+              <li>편의 모든 박스가 인계·보관·예외 처리로 끝났는지 확인하고 [편 마감].</li>
+              <li>화주 후불 건은 월 마감 청구서로, 회원 선불 건은 영수증으로 정리된다.</li>
+            </ol>
+            <p class="donesig">끝났다는 신호: 편 상태 <span class="chip good">마감</span>, 작업함에 남은 것은 파손 1건(화주 클레임 진행)뿐.</p>
+          </div>
+        </article>
+      </div>
+
+      <h3 data-tab="exceptions">예외 상황 모음</h3>
+      <p class="small muted">예외는 모두 운영 콘솔 작업함(<span class="mono">E-01</span>)에 모여 처리합니다. <span class="chip v2">출시</span> 표시는 2주 시연 범위 밖입니다.</p>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>상황</th><th>누가 알게 되나</th><th>화면에서 하는 일</th><th>결과</th></tr></thead>
+        <tbody>
+          <tr><td>회원 코드 없는 택배 (미확인)</td><td>출발지 (입고 스캔)</td><td>미확인 선반에 두고 운영 작업함으로</td><td>회원이 포털에서 송장으로 찾거나 운영이 연결</td></tr>
+          <tr><td>신고와 실물이 다르다</td><td>출발지 (실측·합포장)</td><td>[신고와 다름] + 사진</td><td>회원에게 수정 요청, 고칠 때까지 출고 준비 불가</td></tr>
+          <tr><td>파손된 채 입고</td><td>출발지</td><td>[파손] 스캔 + 사진</td><td>회원 포털에 사진, 계속 보낼지 회원이 선택</td></tr>
+          <tr><td>담배·전자담배를 신고했다</td><td>회원 (입고 신청 화면)</td><td>빨간 안내, [신청] 꺼짐</td><td>접수 불가(허가 없는 담배는 수입 금지, 전자담배는 우편·특송 수입 불가)</td></tr>
+          <tr><td>신고에 없던 담배·전자담배가 나왔다</td><td>출발지 (실측)</td><td>[접수 불가 품목] + 사진</td><td>회원에게 반송·폐기 안내, 출고 불가</td></tr>
+          <tr><td>배터리·식품 등 까다로운 품목</td><td>출발지·운영 (자동 표시)</td><td>"확인 필요" 띠, 운영이 판단</td><td>운송 불가면 반송·폐기 안내, 가능하면 통관 "검토 필요"로</td></tr>
+          <tr><td>주문 금액과 신고 금액이 크게 다르다 <span class="chip v2">출시</span></td><td>회원 (입고 신청) · 통관</td><td>노란 경고, 주문 캡처 확인</td><td>고치지 않으면 통관 "검토 필요"</td></tr>
+          <tr><td>"도착 후 신고"를 고르고 아직 품목을 안 넣었다</td><td>회원 (포털 알림) · 선적</td><td>입고 사진을 보고 품목 확정 요청</td><td>신고 완료 전까지 견적·출고 준비 불가</td></tr>
+          <tr><td>결제가 안 됐다</td><td>선적 (편 배정 화면)</td><td>박스가 회색, 이유 표시</td><td>다음 편으로 밀림, 회원에게 안내</td></tr>
+          <tr><td>적재 중 박스가 없다</td><td>출발지 (적재 진행)</td><td>운영에 알림</td><td>이번 편에서 빼거나 찾을 때까지 잠금 불가</td></tr>
+          <tr><td>잠근 뒤 고쳐야 한다</td><td>선적</td><td>[정정본 만들기] + 사유</td><td>v2 발행, v1 보존, 관세사에 다시 보낼지 표시</td></tr>
+          <tr><td>금액·통화·환율이 비었다 / 같은 수취인 + 같은 항공편 합계가 A$1,000 넘는데 나뉨</td><td>통관 (자동 분류)</td><td>"검토 필요"와 사유 확인</td><td>보완 후 파일 내보내기</td></tr>
+          <tr><td>적하목록 보고 기한이 다가온다</td><td>통관 (편 카드 기한 표시)</td><td>보고 대행에 확인, [제출됨] 기록</td><td>기한 지나면 빨간 경고. 알림 메일은 <span class="chip v2">출시</span></td></tr>
+          <tr><td>통관 보류 (검역·서류)</td><td>통관 (관세사 회신)</td><td>[보류] 기록 → 고객 서류 요청 메일</td><td>인계 차단, 서류 받으면 관세사 재제출</td></tr>
+          <tr><td>도착 누락·초과·파손</td><td>도착지 (대사)</td><td>스캔·[파손]·사진, 대사 마감</td><td>작업함 티켓, 출발지·화주에 알림</td></tr>
+          <tr><td>창고 상품 매핑이 없다</td><td>통관 (창고 인계 실패)</td><td>품목을 창고 상품에 연결</td><td>[다시 보내기]로 입고 예정 1건 생성</td></tr>
+          <tr><td>호주 주소가 틀렸다</td><td>통관 (배송 인계) · 배송 작업함</td><td>주소 수정</td><td>배송 주문의 주소 확인으로 이어짐, 확인 전 배차 불가</td></tr>
+          <tr><td>미확인·미결제로 오래 남았다</td><td>운영 (보관 기한 알림)</td><td>고객 안내 후 보관료·처리 결정</td><td>기한·요금은 X3에서 정함</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3 data-tab="principles">UX 원칙</h3>
+      <div class="grid g2">
+        <div class="card"><h4>1. 바코드 하나로 끝까지</h4><p class="small">인천에서 붙인 박스 라벨이 시드니 도착 스캔, 창고 입고, 배송 상차까지 그대로 쓰인다. 모듈이 바뀌어도 다시 붙이거나 입력하지 않는다.</p></div>
+        <div class="card"><h4>2. 돈과 실물은 따로, 문에서 만난다</h4><p class="small">결제 상태와 박스 상태를 섞지 않는다. "출고 준비"라는 문에서만 결제를 확인하고, 막히면 이유를 문장으로 보여 준다.</p></div>
+        <div class="card"><h4>3. 통관은 제안까지, 결정은 관세사</h4><p class="small">저가·정식·검토 분류는 "후보"와 이유로만 보여 준다. 실제 신고와 해제는 관세사 회신을 기록한다. 파일을 내보낸 것과 신고된 것을 구분한다.</p></div>
+        <div class="card"><h4>4. 고객에게는 짧은 단계</h4><p class="small">입고 예정 → 한국 센터 도착 → 한국 출발 → 통관 중 → 통관 완료 → 배송 준비 → 배송 완료. 내부 상태(실측, 적재, 대사)는 보여 주지 않는다.</p></div>
+        <div class="card"><h4>5. 확정한 문서는 고치지 않는다</h4><p class="small">견적, 적하목록, 관세사용 파일은 버전으로 남긴다. 고칠 일이 생기면 정정본을 새로 만들고 이유를 적는다.</p></div>
+        <div class="card"><h4>6. 스캔이 곧 입력, 끊겨도 잃지 않음</h4><p class="small">창고 현장 화면과 같은 규칙. 같은 스캔이 두 번 가도 한 번만 반영하고, 미전송은 숫자로 보여 준다.</p></div>
+        <div class="card"><h4>7. 끝은 자동 인계</h4><p class="small">해제 + 대사가 끝난 박스는 예약의 수령 방법대로 배송 주문 또는 창고 입고 예정이 된다. 사람은 실패만 본다.</p></div>
+        <div class="card"><h4>8. 개인정보는 필요한 사람만</h4><p class="small">공개 추적 링크에는 신고 금액·주소·사진이 없다. 통관 서류와 사진은 담당자와 본인만 열람하고 열람 기록이 남는다.</p></div>
+      </div>
+
+      <h3 data-tab="screens">서비스 사용 예시</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>화면</th><th>누가</th><th>언제 여는가</th><th>끝나면 어디로</th></tr></thead>
+        <tbody>
+          <tr><td>고객 포털: 내 한국 주소·입고 신청</td><td>회원·화주</td><td>쇼핑 직후 / 예약할 때</td><td>입고 예정 목록</td></tr>
+          <tr><td>고객 포털: 내 박스·합포장·견적·결제</td><td>회원</td><td>입고 사진 알림</td><td>결제 완료 → 출발 대기</td></tr>
+          <tr><td>현장: 입고 스캔·실측·사진</td><td>출발지</td><td>택배 도착</td><td>회원 포털에 사진</td></tr>
+          <tr><td>현장: 합포장</td><td>출발지</td><td>합포장 요청 배지</td><td>새 박스 실측 → 견적</td></tr>
+          <tr><td>콘솔: 작업함</td><td>운영·통관</td><td>미확인·확인 필요·누락·보류·인계 실패 배지</td><td>처리 후 원래 흐름으로</td></tr>
+          <tr><td>콘솔: 결제 확인</td><td>선적</td><td>입금 알림</td><td>출고 준비</td></tr>
+          <tr><td>콘솔: 편·MAWB·HAWB</td><td>선적</td><td>출발 이틀 전</td><td>적재 목록</td></tr>
+          <tr><td>현장: 적재 스캔</td><td>출발지</td><td>출고 시각</td><td>적하목록 잠금</td></tr>
+          <tr><td>콘솔: 통관 (분류·파일·회신)</td><td>통관</td><td>도착 전 / 관세사 회신</td><td>해제 → 인계</td></tr>
+          <tr><td>현장: 도착 스캔·대사</td><td>도착지</td><td>박스 도착</td><td>인계 후보</td></tr>
+          <tr><td>콘솔: 인계 (배송·창고)</td><td>통관·도착지</td><td>해제 + 대사 완료 (자동)</td><td>배송 T1 / 창고 W1</td></tr>
+          <tr><td>추적 링크</td><td>회원·수령인</td><td>알림 메일</td><td>배송 조회로 이어짐</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3 data-tab="questions">확인할 UX 질문</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>#</th><th>질문</th><th>기본안</th></tr></thead>
+        <tbody>
+          <tr><td class="num">XU1</td><td>노선은 양방향으로 정해졌다. 2주 시연에 역방향(호주→한국)까지 넣을까?</td><td>2주 시연은 한국→호주로 전 구간 검증, 역방향(개인통관고유부호·한국 목록통관)은 출시 전에 추가. 데이터 구조는 처음부터 양방향</td></tr>
+          <tr><td class="num">XU2</td><td>결제는 언제? 합포장·실측 뒤 최종 금액으로 vs 입고 신청 때 선결제</td><td>최종 실측 뒤 결제, 결제돼야 출고 준비</td></tr>
+          <tr><td class="num">XU3</td><td>1차 결제 수단</td><td>2주 시연은 계좌 이체 + 수동 확인, 출시는 카드(PG). 예치금·후불은 2차(화주 후불은 설정으로 1차 허용)</td></tr>
+          <tr><td class="num">XU4</td><td>합포장을 1차에 넣을까? 분할·재포장은?</td><td><b>결정(2026-12-09)</b>: 합포장·재포장 모두 1차. 재포장은 2주 시연에 간이판(원박스 제거·완충재 추가 2개, 고정 작업비, 결제 전 박스만). 합포장과 같은 작업 지시 방식이고, 바코드는 그대로 두고 실측·사진만 새 버전으로 남긴다. 진공 등 옵션 추가는 <span class="chip v2">출시</span>, 분할은 2차</td></tr>
+          <tr><td class="num">XU5</td><td>미확인·미결제 박스 보관 기한과 보관료</td><td>무료 30일 → 일 보관료 → 60일 뒤 처리 안내, 모두 업체 설정값(업계는 무료 30~45일, 46~75일에 포기·폐기). 합포장 박스는 원박스 중 가장 이른 만료일을 이어받음</td></tr>
+          <tr><td class="num">XU6</td><td>도착 후 수령 방법</td><td>배송(바로배송 자동 인계) · 창고(시드니 DC 입고 예정) 두 가지. 센터 직접 수령은 출시 때</td></tr>
+          <tr><td class="num">XU7</td><td>고객 알림 채널</td><td>이메일 기본. 카카오 알림톡은 2차 차별점(경쟁 5곳 모두 없음)</td></tr>
+          <tr><td class="num">XU8</td><td>고객 화면 언어</td><td>한국어 기본 + 영어. 직원 화면은 한국어(인천)·영어(시드니) 선택</td></tr>
+          <tr><td class="num">XU9</td><td>항공만 먼저 할까?</td><td>1차 화면은 항공(HAWB·MAWB). 해상(컨테이너·봉인)은 구조만 두고 화면은 2차</td></tr>
+          <tr><td class="num">XU10</td><td>배대지(redeliverer)로서 A$1,000 이하 물품의 GST(10%)를 견적에 붙일까?</td><td>업체 설정으로 켜고 끔. 시연은 끔 + 견적에 "관세·GST·통관비 별도" 문구. 실제 의무 여부는 세무 자문</td></tr>
+        </tbody>
+      </table></div>
+    </section>

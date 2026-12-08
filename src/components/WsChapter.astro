@@ -1,0 +1,15 @@
+---
+// 작업 공간 배송·해외 수입 장을 그대로 보여 준다. 내용은 artifact/parts/export_dashboard.py 가 src/data/ws/ 에 만든다(직접 고치지 말 것).
+import '../styles/ws-chapters.css';
+interface Props { id: string; hidden?: string[]; player?: 'tms' | 'exp' }
+const files = import.meta.glob('../data/ws/*.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>;
+const get = (id: string) => files[`../data/ws/${id}.html`] ?? '';
+const { id, hidden = [], player } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<div class="wsx not-content">
+	<Fragment set:html={get(id)} />
+	{hidden.length > 0 && <div data-ws-hidden hidden>{hidden.map((h) => <Fragment set:html={get(h)} />)}</div>}
+</div>
+<script is:inline src={`${base}/ws/ws-tabs.js`}></script>
+{player && <script is:inline src={`${base}/ws/${player}-player.js`}></script>}

@@ -45,6 +45,26 @@ export default defineConfig({
 					],
 				},
 				{
+					label: '호주 배송 기획 · 검토 중',
+					items: [
+						{ label: '업무 흐름 (UX)', slug: 'dev/tms-ux', attrs: { 'data-n': 'T1' } },
+						{ label: '요구사항 확정안', slug: 'dev/tms-req', attrs: { 'data-n': 'T2' } },
+						{ label: '1차 상세 기획', slug: 'dev/tms-plan', attrs: { 'data-n': 'T3' } },
+						{ label: '기능 근거·경쟁 비교', slug: 'dev/tms-evidence', attrs: { 'data-n': 'T4' } },
+						{ label: '화면 와이어프레임', slug: 'dev/tms-wireframes', attrs: { 'data-n': 'T5' } },
+					],
+				},
+				{
+					label: '해외 수입·특송 기획 · 검토 중',
+					items: [
+						{ label: '업무 흐름 (UX)', slug: 'dev/exp-ux', attrs: { 'data-n': 'X1' } },
+						{ label: '요구사항 확정안', slug: 'dev/exp-req', attrs: { 'data-n': 'X2' } },
+						{ label: '1차 상세 기획', slug: 'dev/exp-plan', attrs: { 'data-n': 'X3' } },
+						{ label: '기능 근거·경쟁 비교', slug: 'dev/exp-evidence', attrs: { 'data-n': 'X4' } },
+						{ label: '화면 와이어프레임', slug: 'dev/exp-wireframes', attrs: { 'data-n': 'X5' } },
+					],
+				},
+				{
 					label: '프로젝트',
 					items: [
 						{ label: '배경과 경쟁 제품', slug: 'project/background', attrs: { 'data-n': '02' } },
