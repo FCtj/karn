@@ -50,7 +50,7 @@ export default defineConfig({
 						{ label: '실사 · 반품 · 재고 조정', slug: 'dev/wms-count-return-plan', attrs: { 'data-n': 'W9' } },
 						{ label: '화주 포털', slug: 'dev/wms-portal-plan', attrs: { 'data-n': 'W10' } },
 						{ label: '화주별 요율 · 청구', slug: 'dev/wms-billing-plan', attrs: { 'data-n': 'W11' } },
-						{ label: 'API · 웹훅 · 상품 일괄 등록 (검토 중)', slug: 'dev/wms-api-plan', attrs: { 'data-n': 'W12' } },
+						{ label: 'API · 웹훅 · 상품 일괄 등록', slug: 'dev/wms-api-plan', attrs: { 'data-n': 'W12' } },
 						{ label: 'Shopify 연동 (검토 중)', slug: 'dev/wms-shopify-plan', attrs: { 'data-n': 'W13' } },
 					],
 				},
@@ -77,6 +77,7 @@ export default defineConfig({
 						{ label: '화면 와이어프레임', slug: 'dev/exp-wireframes', attrs: { 'data-n': 'X5' } },
 						{ label: '종이 출력 기획', slug: 'dev/exp-print-plan', attrs: { 'data-n': 'X6' } },
 						{ label: '역방향(호주→한국) 기획', slug: 'dev/exp-reverse-plan', attrs: { 'data-n': 'X7' } },
+						{ label: '재포장 기획', slug: 'dev/exp-repack-plan', attrs: { 'data-n': 'X8' } },
 					],
 				},
 				{
