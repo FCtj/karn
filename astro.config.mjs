@@ -66,6 +66,7 @@ export default defineConfig({
 						{ label: '1차 상세 기획', slug: 'dev/exp-plan', attrs: { 'data-n': 'X3' } },
 						{ label: '기능 근거·경쟁 비교', slug: 'dev/exp-evidence', attrs: { 'data-n': 'X4' } },
 						{ label: '화면 와이어프레임', slug: 'dev/exp-wireframes', attrs: { 'data-n': 'X5' } },
+						{ label: '종이 출력 기획 (검토 중)', slug: 'dev/exp-print-plan', attrs: { 'data-n': 'X6' } },
 					],
 				},
 				{
