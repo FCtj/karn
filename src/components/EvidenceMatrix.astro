@@ -1,7 +1,7 @@
 ---
 /** 기능 22개 × 경쟁 서비스 5곳 비교표. 칸을 누르면 근거 페이지가 열린다. 데이터: src/data/evidence.json */
 import evidence from '../data/evidence.json';
-import { FEATURE_KO, PRODUCTS } from '../data/evidence-meta';
+import { FEATURE_KO, OURS, OURS_AS_OF, PRODUCTS } from '../data/evidence-meta';
 type Ref = { product: string; status: string; url?: string; note: string };
 const cell = (refs: Ref[]) => {
 	const ys = refs.filter((r) => r.status === 'yes');
@@ -17,14 +17,21 @@ const rows = (evidence as { id: string; refs: Ref[] }[]).map((f) => ({
 	ko: FEATURE_KO[f.id][0],
 	screen: FEATURE_KO[f.id][1],
 	cells: PRODUCTS.map((p) => cell(f.refs.filter((r) => r.product === p))),
+	ours: OURS[f.id],
 }));
+const OSYM = { yes: ['✅', 'good', '운영 중'], part: ['◐', 'warn', '일부'], no: ['–', 'none', '없음'] } as const;
+const ourN = (k: 'yes' | 'part' | 'no') => rows.filter((r) => r.ours?.[0] === k).length;
 const totals = PRODUCTS.map((_, i) => rows.filter((r) => r.cells[i].kind === 'good' || r.cells[i].kind === 'warn').length);
 ---
 
+<div class="cards not-content">
+	<div class="sc ours"><b>우리 (KARN 창고)</b><span class="big">운영 중 {ourN('yes')} / 22</span><small>◐ 일부 {ourN('part')}개 · 없음 {ourN('no')}개 ({OURS_AS_OF} 운영 기준)</small><small>요금: 미정 · 현장: 웹 + 홈 화면 앱, 설치 없이 링크</small><small class="muted">처음 기획: 22개 모두 MVP 범위(2주 시연은 그중 입고~출하 핵심 흐름)</small></div>
+	{PRODUCTS.slice(0, 4).map((p, i) => <div class="sc"><b>{p}</b><span class="big">{totals[i]} / 22</span><small>공개 페이지에서 확인된 기능</small></div>)}
+</div>
 <div class="wrap not-content">
 	<table>
 		<thead>
-			<tr><th>ID</th><th>기능</th><th>관련 화면</th>{PRODUCTS.map((p) => <th class="c">{p}</th>)}</tr>
+			<tr><th>ID</th><th>기능</th><th>관련 화면</th><th class="c us">우리</th>{PRODUCTS.map((p) => <th class="c">{p}</th>)}</tr>
 		</thead>
 		<tbody>
 			{
@@ -33,6 +40,7 @@ const totals = PRODUCTS.map((_, i) => rows.filter((r) => r.cells[i].kind === 'go
 						<td class="mono">{r.id}</td>
 						<td>{r.ko}</td>
 						<td class="muted">{r.screen}</td>
+						<td class="c us"><span class:list={['s', OSYM[r.ours[0]][1]]} title={`${OSYM[r.ours[0]][2]} · ${r.ours[1]}`}>{OSYM[r.ours[0]][0]}</span></td>
 						{r.cells.map((c) => (
 							<td class="c">
 								{c.url ? (
@@ -47,11 +55,11 @@ const totals = PRODUCTS.map((_, i) => rows.filter((r) => r.cells[i].kind === 'go
 			}
 		</tbody>
 		<tfoot>
-			<tr><td></td><td><b>확인된 기능 수</b></td><td></td>{totals.map((t) => <td class="c"><b>{t}</b><span class="muted"> / 22</span></td>)}</tr>
+			<tr><td></td><td><b>확인된 기능 수</b></td><td></td><td class="c us"><b>{ourN('yes')}</b><span class="muted"> / 22 · ◐{ourN('part')}</span></td>{totals.map((t) => <td class="c"><b>{t}</b><span class="muted"> / 22</span></td>)}</tr>
 		</tfoot>
 	</table>
 </div>
-<p class="legend">✅ 있음 · ◐ 있음(일부 확인) · – 공개 페이지에서 확인 안 됨 · ? 페이지 로드 실패. 칸을 누르면 근거 페이지가 새 탭으로 열립니다.</p>
+<p class="legend">우리 열: ✅ 운영 중 · ◐ 일부 · – 없음({OURS_AS_OF} 시연 앱 기준, 칸에 마우스를 올리면 내용). 경쟁 열: ✅ 있음 · ◐ 있음(일부 확인) · – 공개 페이지에서 확인 안 됨 · ? 페이지 로드 실패. 칸을 누르면 근거 페이지가 새 탭으로 열립니다.</p>
 
 <style>
 	.wrap { overflow-x: auto; border: 1px solid var(--st-line); border-radius: 10px; margin: 1rem 0 0.4rem; background: var(--st-surface); }
@@ -67,6 +75,14 @@ const totals = PRODUCTS.map((_, i) => rows.filter((r) => r.cells[i].kind === 'go
 	.s.warn { background: var(--st-warn-soft); color: var(--st-warn); }
 	.s.code { background: var(--st-surface-2); color: var(--st-ink); }
 	.s.none { color: var(--st-muted); }
+	.us { background: var(--st-accent-soft, #e8f1fc); }
+	.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.6rem; margin: 1rem 0 0.4rem; }
+	.sc { display: flex; flex-direction: column; gap: 0.15rem; border: 1px solid var(--st-line); border-radius: 10px; padding: 0.6rem 0.75rem; background: var(--st-surface); }
+	.sc.ours { border-color: var(--st-accent, #0a6cd6); border-width: 2px; }
+	.sc b { font-size: 0.85rem; }
+	.sc .big { font-size: 1.15rem; font-weight: 800; font-family: var(--sl-font-mono); }
+	.sc small { font-size: 0.72rem; color: var(--st-ink); }
+	.sc small.muted { color: var(--st-muted); }
 	tfoot td { background: var(--st-surface-2); border-top: 2px solid var(--st-line); border-bottom: none; }
 	.legend { font-size: 0.8rem; color: var(--st-muted); }
 </style>
