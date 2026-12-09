@@ -52,6 +52,7 @@ export default defineConfig({
 						{ label: '화주별 요율 · 청구', slug: 'dev/wms-billing-plan', attrs: { 'data-n': 'W11' } },
 						{ label: 'API · 웹훅 · 상품 일괄 등록', slug: 'dev/wms-api-plan', attrs: { 'data-n': 'W12' } },
 						{ label: 'Shopify 연동 (스토어 연결 대기)', slug: 'dev/wms-shopify-plan', attrs: { 'data-n': 'W13' } },
+						{ label: '구역 색', slug: 'dev/wms-zone-colors', attrs: { 'data-n': 'W14' } },
 					],
 				},
 				{
