@@ -113,6 +113,7 @@ export default defineConfig({
 						{ label: '다음 묶음 2: 백업·예시 데이터', slug: 'dev/platform-next2', attrs: { 'data-n': 'P6' } },
 						{ label: '고객 회사 보안', slug: 'dev/platform-trust', attrs: { 'data-n': 'P7' } },
 						{ label: '자기 도메인·로고·일괄 초대', slug: 'dev/platform-brand', attrs: { 'data-n': 'P8' } },
+						{ label: '운영팀이 덜 바쁘게', slug: 'dev/platform-ops-light', attrs: { 'data-n': 'P9' } },
 					],
 				},
 				{
