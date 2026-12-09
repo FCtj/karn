@@ -47,6 +47,7 @@ export default defineConfig({
 						{ label: '로트 화면 와이어프레임', slug: 'dev/wms-lot-wireframes', attrs: { 'data-n': 'W6' } },
 						{ label: '종이 출력 기획', slug: 'dev/wms-print-plan', attrs: { 'data-n': 'W7' } },
 						{ label: '휴대폰 카메라 스캔 · 홈 화면 앱', slug: 'dev/wms-camera-scan', attrs: { 'data-n': 'W8' } },
+						{ label: '실사 · 반품 · 재고 조정 (진행 중)', slug: 'dev/wms-count-return-plan', attrs: { 'data-n': 'W9' } },
 					],
 				},
 				{
