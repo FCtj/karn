@@ -49,6 +49,7 @@ export default defineConfig({
 						{ label: '휴대폰 카메라 스캔 · 홈 화면 앱', slug: 'dev/wms-camera-scan', attrs: { 'data-n': 'W8' } },
 						{ label: '실사 · 반품 · 재고 조정', slug: 'dev/wms-count-return-plan', attrs: { 'data-n': 'W9' } },
 						{ label: '화주 포털', slug: 'dev/wms-portal-plan', attrs: { 'data-n': 'W10' } },
+						{ label: '화주별 요율 · 청구 (진행 중)', slug: 'dev/wms-billing-plan', attrs: { 'data-n': 'W11' } },
 					],
 				},
 				{
