@@ -78,6 +78,7 @@ export default defineConfig({
 					items: [
 						{ label: '배경과 경쟁 제품', slug: 'project/background', attrs: { 'data-n': '02' } },
 						{ label: '요구사항', slug: 'project/requirements', attrs: { 'data-n': '03' } },
+						{ label: '추가 요구 반영 현황', slug: 'project/feedback-status', attrs: { 'data-n': '03+' } },
 					],
 				},
 				{
