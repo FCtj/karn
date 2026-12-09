@@ -45,6 +45,7 @@ export default defineConfig({
 						{ label: '로트·유통기한 기획', slug: 'dev/wms-lot-plan', attrs: { 'data-n': 'W6' } },
 						{ label: '로트 업무 흐름 (UX)', slug: 'dev/wms-lot-ux', attrs: { 'data-n': 'W6' } },
 						{ label: '로트 화면 와이어프레임', slug: 'dev/wms-lot-wireframes', attrs: { 'data-n': 'W6' } },
+						{ label: '종이 출력 기획 (검토 중)', slug: 'dev/wms-print-plan', attrs: { 'data-n': 'W7' } },
 					],
 				},
 				{
