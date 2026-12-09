@@ -56,6 +56,7 @@ export default defineConfig({
 						{ label: '재고 이동', slug: 'dev/wms-transfers', attrs: { 'data-n': 'W15' } },
 						{ label: '시리얼 번호', slug: 'dev/wms-serials', attrs: { 'data-n': 'W16' } },
 						{ label: '날짜 지정 재고', slug: 'dev/wms-stock-as-of', attrs: { 'data-n': 'W17' } },
+						{ label: '영어 화면', slug: 'dev/wms-english', attrs: { 'data-n': 'W18' } },
 					],
 				},
 				{
