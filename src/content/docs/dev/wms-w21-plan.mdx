@@ -5,7 +5,7 @@ description: 보충(재보충) → ABC 순환 실사 자동 제안 → 작업자
 
 import { Aside } from '@astrojs/starlight/components';
 
-<Aside type="caution" title="검토 중 · 기본값으로 진행 (2026-12-10)">네 가지를 아래 순서로 만듭니다. 기본값과 다르게 하고 싶은 항목은 번호로 알려 주시면 고칩니다.</Aside>
+<Aside type="caution" title="검토 중 · 기본값으로 개발 완료 (2026-12-10)">네 가지를 기본값대로 만들었고, 원격 적용 뒤 시연 앱에 반영합니다. 기본값과 다르게 하고 싶은 항목은 번호로 알려 주시면 고칩니다.</Aside>
 
 **피킹 칸이 비기 전에 채우고(보충), 자주 나가는 상품의 칸을 더 자주 세고(ABC 실사), 누가 얼마나 일했는지 숫자로 보고(생산성), 라벨을 PDF 없이 바로 찍습니다(라벨 프린터).**
 
@@ -22,6 +22,10 @@ import { Aside } from '@astrojs/starlight/components';
 | R5 | 현장 | PDA [보충]: 꺼낼 칸 스캔 → 상품 스캔(수량) → 피킹 칸 스캔. 재고 이동 기록은 "보충"으로 남음 |
 | R6 | 할당 | 지금 할당 규칙 그대로(피킹 칸도 보관 칸이라 예약 가능). 보충은 피킹을 막지 않음 |
 
+![보충 지시](/dashboard/img/wms-w21/replen-admin.jpg)
+
+![현장 보충](/dashboard/img/wms-w21/replen-pda-390.jpg)
+
 ## ② 순환 실사 자동 제안(ABC)
 
 | # | 정할 것 | 기본값 |
@@ -31,6 +35,8 @@ import { Aside } from '@astrojs/starlight/components';
 | C3 | 주기 | A 7일, B 30일, C 90일마다 한 번(창고 설정에서 바꿈) |
 | C4 | 제안 | [실사] 화면 위 "이번 주 실사 제안: A n칸 · B n칸 · C n칸" + [제안대로 실사 만들기](블라인드). 마지막 실사 날짜가 주기를 넘긴 칸부터, 한 번에 최대 50칸 |
 | C5 | 자동 생성 | 하지 않음(사무실이 누름). 상품 화면에 ABC 등급 칩 |
+
+![이번 주 실사 제안](/dashboard/img/wms-w21/abc-count.jpg)
 
 ## ③ 작업자 생산성 리포트
 
@@ -42,6 +48,8 @@ import { Aside } from '@astrojs/starlight/components';
 | P4 | 화면 | [리포트 → 생산성]: 기간(기본 지난 7일), 사람별 합계 표 + 날짜별 펼침, CSV |
 | P5 | 보는 사람 | 관리자·매니저만. 순위·점수는 매기지 않음(숫자만) |
 
+![생산성](/dashboard/img/wms-w21/productivity.jpg)
+
 ## ④ 라벨 프린터 직접 출력
 
 | # | 정할 것 | 기본값 |
@@ -51,3 +59,6 @@ import { Aside } from '@astrojs/starlight/components';
 | Z3 | 없으면 | Browser Print가 없거나 꺼져 있으면 지금처럼 PDF 인쇄로 |
 | Z4 | 설정 | 이 PC에서 쓸 프린터를 한 번 고르면 기억(이 기기만) |
 | Z5 | 안내 | 도움말에 "고객 PC에 Zebra Browser Print 설치 필요(무료, Zebra 제공)"와 설치 순서 |
+| Z6 | 한글 | 프린터에 한글 글꼴이 있을 때만 찍힘 → 라벨에는 코드·바코드·영문 주소를 크게, 한글 이름은 작게 |
+
+실제 Zebra 프린터 시험은 아직입니다(가짜 Browser Print로 보내기·PDF 넘어가기만 확인). 현장 기기가 있을 때 확인합니다.
