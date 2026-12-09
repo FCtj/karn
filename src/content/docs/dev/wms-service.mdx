@@ -1,10 +1,12 @@
 ---
 title: 창고관리 서비스
-description: 창고관리(WMS) 1차 시연 앱 바로가기, 지금 되는 기능, 2주 개발 진행 상황, 기획 문서 모음
+description: 창고관리(WMS) 시연 앱 바로가기, 지금 되는 기능, 1차·2차 개발 진행 상황, 기획 문서 모음
 ---
 
-import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+import { Aside, Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
 import Chip from '../../../components/Chip.astro';
+
+<Aside type="tip" title="1차(2주 핵심 흐름) 완료 → 2차(실운영 준비) 진행 중 · 2026-12-09 기준">1차로 입고부터 출하까지 한 바퀴를 시연 앱에 올렸고, 지금은 실제 고객이 쓸 수 있게 채우는 2차(유통기한·실사·반품·화주 포털·청구·API·Shopify 등)를 진행하고 있습니다. 아래 2차 표에서 묶음별 상태를 볼 수 있습니다.</Aside>
 
 웹 브라우저만으로 돌아가는 창고관리 서비스입니다. 사무실은 PC에서 **관리자 화면**을, 현장 직원은 휴대폰이나 PDA에서 **현장 화면**을 같은 주소로 엽니다. 앱을 설치하지 않습니다.
 
@@ -13,17 +15,19 @@ import Chip from '../../../components/Chip.astro';
 ## 지금 해 볼 수 있는 것
 
 <CardGrid>
-	<Card title="입고: 예정 등록 → 검수">패킹리스트를 붙여 넣어 입고 예정을 등록하고, 현장에서 컨테이너 번호를 스캔해 도착 처리한 뒤 박스를 스캔해 검수합니다. 파손분은 격리 칸, 예정에 없던 상품은 화주 보류 칸으로 자동 안내합니다.</Card>
-	<Card title="입고 차이 → 화주 확인">검수 수량이 예정과 다르면 화주에게 보낼 확인 링크가 만들어집니다. 화주는 로그인 없이 품목별 처리(폐기·반송·재고로 받기 등)를 고르고, 시스템이 고른 대로 재고를 옮깁니다.</Card>
-	<Card title="적치: 시스템이 칸 지정">같은 상품이 있는 칸, 빈 칸 순으로 칸 크기·허용 무게를 계산해 놓을 칸을 정해 줍니다. 다른 칸에 두면 사유를 남깁니다.</Card>
-	<Card title="출고: 주문 등록 → 할당">직접 등록이나 CSV로 주문을 받고, 먼저 들어온 재고부터 예약합니다. 긴급 주문이 먼저 재고를 가져가고, 우편번호는 suburb로 자동 확인합니다.</Card>
-	<Card title="재고 조회">실물·예약·가용 수량과 칸별 재고, 누가 언제 옮겼는지 이동 이력. 현장에서는 칸이나 상품을 스캔하면 바로 보입니다.</Card>
-	<Card title="상품·칸·라벨">상품과 바코드 등록, 보관 칸 일괄 생성, 칸 바코드 라벨 A4 인쇄.</Card>
+	<Card title="입고 → 적치 → 출고 → 출하">패킹리스트를 붙여 넣어 입고 예정, 현장 스캔 검수(차이는 화주가 링크로 처리), 시스템이 정한 칸에 적치, 주문 할당 → 피킹 → 패킹(무게 검수) → 운송장·매니페스트까지 한 흐름.</Card>
+	<Card title="유통기한·로트">입고 때 기한 입력(GS1 바코드면 자동), 기한 빠른 것부터 출고, 기한 부족은 화주 확인, 임박·만료 알림과 리콜 조회.</Card>
+	<Card title="휴대폰 카메라 스캔">PDA가 없어도 휴대폰 카메라로 칸·상품·운송장을 스캔합니다. 화면 상자 가운데 바코드 하나만 읽고, 스캔 칸은 키보드가 올라오지 않습니다. 홈 화면 앱으로 설치하면 끊겨도 열립니다.</Card>
+	<Card title="역할별 종이 출력">오늘 입고 예정표·출고 목록·칸별 재고·실사 시트·적치/피킹 목록을 A4·라벨 프린터로. 인터넷이 끊겨도 종이로 일할 수 있게.</Card>
+	<Card title="실사·반품·재고 조정">블라인드 순환 실사(장부 수량 안 보임), 반품 검수(재판매·파손), 사유를 남기는 재고 조정.</Card>
+	<Card title="화주 포털">화주가 직접 로그인해 재고·주문·입고·반품·청구서를 보고 주문을 넣습니다(역할 카드 "지은 · 화주").</Card>
+	<Card title="화주별 요율·청구">화주마다 보관·작업 단가, 기간 계산, 청구서 발행(창고+배송 한 장, GST 10%), 화주 포털에서 청구서·CSV.</Card>
+	<Card title="API·웹훅·상품 일괄 등록">화주 쇼핑몰이 키 하나로 주문·입고·상품을 넣고 재고를 읽고, 상태는 웹훅으로. 상품은 CSV로 한 번에.</Card>
 </CardGrid>
 
-## 2주 개발 진행
+## 1차 · 2주 핵심 흐름 (완료)
 
-| 일 | 만드는 것 | 상태 |
+| 일 | 만든 것 | 상태 |
 |---|---|---|
 | 1 | 데이터 구조, 회사별 데이터 분리, 테스트 데이터 | <Chip kind="good">완료</Chip> |
 | 2 | 로그인, 관리자·현장 화면 틀, 상품·칸 등록, 라벨 인쇄 | <Chip kind="good">완료</Chip> |
@@ -31,12 +35,33 @@ import Chip from '../../../components/Chip.astro';
 | 4 | 입고 차이 화주 확인, 적치, 재고 조회 | <Chip kind="good">완료</Chip> |
 | 5 | 출고 주문 등록·CSV, 할당, 우편번호 자동 확인 | <Chip kind="good">완료</Chip> |
 | 6 | 피킹 배정, 피킹(함께 꺼내기 추천) | <Chip kind="good">완료</Chip> |
-| 7 | 패킹(무게 자동 검수), 패킹 슬립 | <Chip kind="good">완료</Chip> · 시연 앱 반영 전 |
-| 8 | 출하, 운송장, 매니페스트, 관리자 홈 숫자 | <Chip kind="good">완료</Chip> · 시연 앱 반영 전 |
-| 9 | 끊김 대비(미전송 대기열), 이력, 화주·설정 화면 | <Chip kind="good">완료</Chip> · 시연 앱 반영 전 |
-| 10 | 시연 앱 반영, 실제 기기 리허설 | <Chip kind="mvp">다음</Chip> |
+| 7 | 패킹(무게 자동 검수), 패킹 슬립 | <Chip kind="good">완료</Chip> |
+| 8 | 출하, 운송장, 매니페스트, 관리자 홈 숫자 | <Chip kind="good">완료</Chip> |
+| 9 | 끊김 대비(미전송 대기열), 이력, 화주·설정 화면 | <Chip kind="good">완료</Chip> |
+| 10 | 시연 앱 반영, 역할 선택 첫 화면 | <Chip kind="good">완료</Chip> |
 
-각 단계는 자동 테스트로 확인합니다. 지금까지 51개 시험 항목이 모두 통과했습니다(다른 회사 데이터 차단, 같은 스캔 두 번 반영 방지, 동시에 할당해도 재고 중복 예약 없음 등).
+1차는 모두 시연 앱에 반영돼 있습니다. 실제 휴대폰·PDA 현장 리허설은 2차 끝의 파일럿 리허설에서 합니다.
+
+## 2차 · 실운영 준비 (진행 중)
+
+| 묶음 | 내용 | 상태 | 기획 |
+|---|---|---|---|
+| 로트·유통기한 | 기한·로트 입고, 기한 빠른 순 출고, 기한 부족 화주 확인, 임박·만료·리콜 | <Chip kind="good">운영</Chip> | [W6](/dashboard/dev/wms-lot-plan/) |
+| 역할별 종이 출력 | 오늘 출력 묶음 7종, A4·4×6, 현장 저장된 목록 | <Chip kind="good">운영</Chip> | [W7](/dashboard/dev/wms-print-plan/) |
+| 휴대폰 카메라 스캔·홈 화면 앱 | 현장 10곳 카메라 스캔, 끊겨도 열리는 앱. 12-09 오인식(상자 밖 바코드)·키보드 가림 수정 | <Chip kind="good">운영</Chip> | [W8](/dashboard/dev/wms-camera-scan/) |
+| 실사·반품·재고 조정 | 블라인드 순환 실사, 반품 검수, 사유 있는 조정 | <Chip kind="good">운영</Chip> | [W9](/dashboard/dev/wms-count-return-plan/) |
+| 화주 포털 | 재고·주문·입고·반품·청구서, 주문 넣기, 초대로 계정 | <Chip kind="good">운영</Chip> | [W10](/dashboard/dev/wms-portal-plan/) |
+| 화주별 요율·청구 | 단가표·기간 계산·청구서 발행, 배송 청구와 한 장 | <Chip kind="good">운영</Chip> | [W11](/dashboard/dev/wms-billing-plan/) |
+| API·웹훅·상품 일괄 등록 | 키·권한, 주문·재고·상품·입고 API, 서명 웹훅, CSV 일괄 등록 | <Chip kind="good">운영</Chip> | [W12](/dashboard/dev/wms-api-plan/) |
+| Shopify 연동 | 결제 주문 → 출고 주문, 출하 → 운송장, 재고 맞추기. 코드·가짜 시험 완료, 실제 시험 스토어 연결 대기 | <Chip kind="mvp">진행</Chip> | [W13](/dashboard/dev/wms-shopify-plan/) |
+| 휴대폰 화면 정리 | 표 → 카드, 글자 14px·누르는 곳 44px, 56개 화면 점검 | <Chip kind="good">운영</Chip> | |
+| 보안·운영 기반 | 회사 정지 차단, 링크 토큰 해시, 오류 수집, 로그인·링크 횟수 제한, 회사 삭제·탈퇴 처리 | <Chip kind="good">운영</Chip> | |
+| 창고 영어 | 호주 현장 직원용: 현장 화면 먼저, 다음 관리자 주요 화면 | <Chip kind="code">대기</Chip> | |
+| 과거 날짜 재고·시리얼 | 그날 끝 기준 재고 화면, 시리얼 관리 | <Chip kind="code">대기</Chip> | [W4](/dashboard/dev/wms-evidence/) |
+| 운송사 라벨 API | AusPost·StarTrack 라벨 발급(계약 계정 필요) | <Chip kind="code">대기 · 계약 필요</Chip> | |
+| 파일럿 리허설 | 새 회사가 입고부터 청구까지 도는 자동 점검 + 실제 기기 리허설 | <Chip kind="code">대기</Chip> | |
+
+각 단계는 자동 테스트와 화면 점검으로 확인합니다. 지금 자동 테스트 119개가 모두 통과합니다(다른 회사 데이터 차단, 같은 스캔 두 번 반영 방지, 동시에 할당해도 중복 예약 없음, 발행한 청구서 잠금, API 키 권한 등). 화면 점검은 20종입니다.
 
 ## 기획 문서
 
@@ -44,6 +69,14 @@ import Chip from '../../../components/Chip.astro';
 	<LinkCard title="W1 업무 흐름 (UX)" description="한 컨테이너가 들어와 택배로 나갈 때까지의 하루" href="/dashboard/dev/wms-ux/" />
 	<LinkCard title="W2 요구사항 확정안" description="요구사항과 관리자 화면 구성" href="/dashboard/dev/wms-plan/" />
 	<LinkCard title="W3 업무 규칙과 권한" description="결정한 업무 규칙과 역할별 권한" href="/dashboard/dev/wms-rules/" />
-	<LinkCard title="W4 기능 근거·경쟁 비교" description="기능 22개 × 경쟁 서비스 공개 페이지" href="/dashboard/dev/wms-evidence/" />
+	<LinkCard title="W4 기능 근거·경쟁 비교" description="기능 22개 × 경쟁 서비스, 우리 운영 중 18 / 22" href="/dashboard/dev/wms-evidence/" />
 	<LinkCard title="W5 화면 와이어프레임" description="흐름 순서대로 그린 화면과 경쟁 서비스 근거" href="/dashboard/dev/wms-wireframes/" />
+	<LinkCard title="W6 로트·유통기한" description="기획 · 업무 흐름 · 와이어프레임" href="/dashboard/dev/wms-lot-plan/" />
+	<LinkCard title="W7 역할별 종이 출력" description="출력물 7종과 현장 저장된 목록" href="/dashboard/dev/wms-print-plan/" />
+	<LinkCard title="W8 휴대폰 카메라 스캔 · 홈 화면 앱" description="카메라 스캔과 끊겨도 열리는 앱" href="/dashboard/dev/wms-camera-scan/" />
+	<LinkCard title="W9 실사 · 반품 · 재고 조정" description="블라인드 실사, 반품 검수, 조정" href="/dashboard/dev/wms-count-return-plan/" />
+	<LinkCard title="W10 화주 포털" description="화주가 직접 보는 재고·주문·입고·청구서" href="/dashboard/dev/wms-portal-plan/" />
+	<LinkCard title="W11 화주별 요율 · 청구" description="단가표, 기간 계산, 청구서(창고+배송)" href="/dashboard/dev/wms-billing-plan/" />
+	<LinkCard title="W12 API · 웹훅 · 상품 일괄 등록" description="쇼핑몰·시스템 연결" href="/dashboard/dev/wms-api-plan/" />
+	<LinkCard title="W13 Shopify 연동" description="주문·운송장·재고 연동, 시험 스토어 연결 대기" href="/dashboard/dev/wms-shopify-plan/" />
 </CardGrid>
