@@ -1,0 +1,28 @@
+# 배송 앱 예약 작업(무료): 5분마다 알림 작업(/api/notify)을 부른다. 화면을 아무도 안 열어 둬도
+# 창고 자체 배송 출하 자동 가져오기, 수취인 메일·문자, 기사 푸시, 화주 웹훅 재시도가 돈다.
+# 공개 저장소라 GitHub Actions 사용료 없음. GitHub 예약은 몇 분씩 늦을 수 있다(정확한 1분 간격은 Vercel Pro 정기 실행으로).
+# 비밀값: 저장소 시크릿 TMS_CRON_SECRET = 배송 앱(Vercel karn-tms) 환경 변수 CRON_SECRET (원본 ~/.karn/tms-cron-secret)
+name: tms-jobs
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: 배송 알림 작업 깨우기
+        env:
+          SECRET: ${{ secrets.TMS_CRON_SECRET }}
+        run: |
+          set -u
+          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 90 -X POST -H "Authorization: Bearer $SECRET" https://tms.karn.needslab.co.kr/api/notify || echo 000)
+          # 공개 저장소라 기록은 누구나 볼 수 있다 → 응답 본문은 남기지 않고 상태 코드만
+          echo "HTTP $code" >> "$GITHUB_STEP_SUMMARY"
+          [ "$code" = "200" ] || { echo "::error::배송 알림 작업 응답 $code"; exit 1; }
