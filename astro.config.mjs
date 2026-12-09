@@ -98,6 +98,7 @@ export default defineConfig({
 						{ label: '추가 요구 반영 현황', slug: 'project/feedback-status', attrs: { 'data-n': '03+' } },
 						{ label: '실운영 로드맵', slug: 'project/roadmap', attrs: { 'data-n': '07' } },
 						{ label: '서비스 보고 자료 (슬라이드)', slug: 'project/briefing', attrs: { 'data-n': '08' } },
+						{ label: '운영 문서', slug: 'project/ops-docs', attrs: { 'data-n': '09' } },
 					],
 				},
 				{
