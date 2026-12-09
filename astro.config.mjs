@@ -46,6 +46,7 @@ export default defineConfig({
 						{ label: '로트 업무 흐름 (UX)', slug: 'dev/wms-lot-ux', attrs: { 'data-n': 'W6' } },
 						{ label: '로트 화면 와이어프레임', slug: 'dev/wms-lot-wireframes', attrs: { 'data-n': 'W6' } },
 						{ label: '종이 출력 기획', slug: 'dev/wms-print-plan', attrs: { 'data-n': 'W7' } },
+						{ label: '휴대폰 카메라 스캔 · 홈 화면 앱', slug: 'dev/wms-camera-scan', attrs: { 'data-n': 'W8' } },
 					],
 				},
 				{
