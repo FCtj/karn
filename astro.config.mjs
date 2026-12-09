@@ -86,6 +86,7 @@ export default defineConfig({
 						{ label: '설정 편집 화면 기획', slug: 'dev/exp-settings-plan', attrs: { 'data-n': 'X11' } },
 						{ label: 'API·웹훅 기획', slug: 'dev/exp-api-plan', attrs: { 'data-n': 'X12' } },
 						{ label: '편별·건별 손익 기획', slug: 'dev/exp-pl-plan', attrs: { 'data-n': 'X13' } },
+						{ label: '구역별 요율 기획', slug: 'dev/exp-zone-plan', attrs: { 'data-n': 'X14' } },
 					],
 				},
 				{
