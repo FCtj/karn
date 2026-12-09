@@ -1,0 +1,46 @@
+# 운영 주소 장애 감시(무료): 10분마다 확인하고, 한 곳이라도 두 번 연속 실패하면 이 작업이 실패로 끝난다.
+# GitHub는 예약 작업이 실패하면 이 파일(예약 시각)을 마지막으로 바꾼 사람에게 메일을 보낸다.
+# 공개 저장소라 장애 내용은 이슈로 남기지 않는다(작업 요약에만). 60일 동안 저장소 활동이 없으면 GitHub가 예약을 멈추니 그때 다시 켠다.
+name: uptime
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: 운영 주소 확인
+        run: |
+          set -u
+          fail=0
+          printf '| 주소 | 결과 | 시간 |\n|---|---|---|\n' >> "$GITHUB_STEP_SUMMARY"
+          check() {
+            name="$1"; url="$2"; want="${3:-}"
+            for try in 1 2; do
+              out=$(curl -sS -o /tmp/body -w '%{http_code} %{time_total}' --max-time 20 "$url" 2>/dev/null || echo "000 0")
+              code=${out%% *}; t=${out##* }
+              if [ "$code" = "200" ] && { [ -z "$want" ] || grep -q "$want" /tmp/body; }; then
+                printf '| %s | 정상 %s | %ss |\n' "$name" "$code" "$t" >> "$GITHUB_STEP_SUMMARY"; return 0
+              fi
+              sleep 15
+            done
+            printf '| %s | **실패 %s** | %ss |\n' "$name" "$code" "$t" >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::$name 응답 이상($code)"
+            fail=1
+          }
+          check '플랫폼 상태(DB 포함)' 'https://admin.karn.needslab.co.kr/api/health' '"ok":true'
+          check '운영 콘솔 로그인' 'https://admin.karn.needslab.co.kr/login'
+          check '공용 계정(비밀번호 재설정)' 'https://account.karn.needslab.co.kr/reset'
+          check '시연 회사 주소' 'https://demo.karn.needslab.co.kr/'
+          check '창고 로그인' 'https://wms.karn.needslab.co.kr/login'
+          check '배송 로그인' 'https://tms.karn.needslab.co.kr/login'
+          check '수입 로그인' 'https://express.karn.needslab.co.kr/login'
+          check '대시보드' 'https://karn.needslab.co.kr/dashboard/'
+          exit $fail
