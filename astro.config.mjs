@@ -92,6 +92,7 @@ export default defineConfig({
 						{ label: '편별·건별 손익 기획', slug: 'dev/exp-pl-plan', attrs: { 'data-n': 'X13' } },
 						{ label: '구역별 요율 기획', slug: 'dev/exp-zone-plan', attrs: { 'data-n': 'X14' } },
 						{ label: '현장 영어·HS code·박스 나누기 기획', slug: 'dev/exp-partial-plan', attrs: { 'data-n': 'X15' } },
+						{ label: '홈페이지 견적기·회원 가입·B2B 엑셀 예약 기획', slug: 'dev/exp-next-plan', attrs: { 'data-n': 'X16' } },
 					],
 				},
 				{
