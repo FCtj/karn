@@ -82,6 +82,7 @@ export default defineConfig({
 						{ label: '보관료 기획', slug: 'dev/exp-storage-plan', attrs: { 'data-n': 'X9' } },
 						{ label: '보류 서류 올리기 기획', slug: 'dev/exp-hold-docs-plan', attrs: { 'data-n': 'X10' } },
 						{ label: '설정 편집 화면 기획', slug: 'dev/exp-settings-plan', attrs: { 'data-n': 'X11' } },
+						{ label: 'API·웹훅 기획', slug: 'dev/exp-api-plan', attrs: { 'data-n': 'X12' } },
 					],
 				},
 				{
