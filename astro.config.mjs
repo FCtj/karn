@@ -64,6 +64,7 @@ export default defineConfig({
 						{ label: 'W23(쓰는 기능·세트 조립·반품 분석·SLA·음성)', slug: 'dev/wms-w23-plan', attrs: { 'data-n': 'W23' } },
 						{ label: 'W24(대용량·실기기 키트·포털 엑셀·재입고 검사)', slug: 'dev/wms-w24-plan', attrs: { 'data-n': 'W24' } },
 						{ label: 'W25(날짜 지정 재고·현장 처음 쓸 때)', slug: 'dev/wms-w25-plan', attrs: { 'data-n': 'W25' } },
+						{ label: 'W26(장갑 56px·연속 스캔·현장 영어)', slug: 'dev/wms-w26-plan', attrs: { 'data-n': 'W26' } },
 					],
 				},
 				{
