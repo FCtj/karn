@@ -54,6 +54,7 @@ import Chip from '../../../components/Chip.astro';
 | 12-09 | 로그인 화면 "비밀번호를 잊으셨나요?" (공통 계정 화면) | <Chip kind="good">완료</Chip> · 시연 앱 반영 |
 | 12-09 | [역방향(호주→한국)](/dashboard/dev/exp-reverse-plan/): 보내는 방향 선택, 한국 받는 분·개인통관고유부호(가려서 저장), 미화 면세 한도 경고, 한국 통관 분류(목록통관·일반수입신고·검토)와 통관목록 파일(내려받을 때마다 열람 기록), 인천 도착 뒤 한국 택배 인계(송장), 방향별 알림·조회 | <Chip kind="good">완료</Chip> · 시연 앱 반영 |
 | 12-09 | [재포장](/dashboard/dev/exp-repack-plan/): 입고 신청 때 또는 결제 전 요청, 실측이 끝나면 작업 지시 자동(합포장 뒤), 현장에서 같은 바코드로 다시 실측·사진, 작업비(박스당)가 견적에, 포털에 전후 무게·사진 비교, 무게가 늘면 작업함 확인 | <Chip kind="good">완료</Chip> · 시연 앱 반영 |
+| 12-09 | [보관료](/dashboard/dev/exp-storage-plan/): 무료 보관 30일, 지나면 하루 보관료가 견적에 한 줄(결제하면 고정), 끝나기 7일 전 메일, 60일 지난 박스는 작업함 카드·처리 안내, 박스마다 무료 보관 날짜 표시 | <Chip kind="good">완료</Chip> · 시연 앱 반영 |
 | 12-09 | 휴대폰 화면 점검: 전체 화면을 폭 360·390에서 점검. 표는 카드로, 누르는 곳 44px·글자 14px 이상, 숫자 칸은 숫자 키패드, 종이 미리보기는 종이 모양 그대로 화면에 맞춤 | <Chip kind="good">완료</Chip> · 시연 앱 반영 |
 
 회사 관리 연동과 종이 출력은 시연 앱에 올렸고, 시연 앱에서 회원 박스 한 건을 다시 끝까지 진행해 배송 주문이 자동으로 생기는 것을 확인했습니다. 실제 프린터 인쇄와 PDA 스캐너 판독은 현장 기기로 다시 확인합니다.
@@ -72,7 +73,7 @@ import Chip from '../../../components/Chip.astro';
 | 순서 | 만드는 것 |
 |---|---|
 | 1 | 실제 기기(PDA·휴대폰·프린터) 리허설 |
-| 2 | 보관료 계산, 보류 서류 업로드, 설정 편집 화면, 카드 결제 구조(결제 업체는 나중에 정함, 그 전까지 시험 결제로 흐름 확인) |
+| 2 | 보류 서류 업로드, 설정 편집 화면, 카드 결제 구조(결제 업체는 나중에 정함, 그 전까지 시험 결제로 흐름 확인) |
 | 3 | 홈페이지 견적기·조회 위젯, 예약번호+전화 끝 4자리 조회, 픽업 인도 |
 | 4 | B2B 엑셀 예약, 서류 PDF(CI·PL), 영어 화면 |
 
@@ -89,5 +90,5 @@ import Chip from '../../../components/Chip.astro';
 	<LinkCard title="X6 종이 출력 기획" description="편별 적하목록, 도착 대사 체크 시트, 역할별 오늘 출력 묶음, 현장 PDA 목록 보관" href="/dashboard/dev/exp-print-plan/" />
 	<LinkCard title="X7 역방향(호주→한국) 기획" description="한국 주소·개인통관고유부호 신청, 한국 통관 분류·통관목록 파일, 인천 도착 뒤 한국 택배 인계 (시연 앱 반영)" href="/dashboard/dev/exp-reverse-plan/" />
 	<LinkCard title="X8 재포장 기획" description="원박스 제거·완충재, 같은 바코드로 다시 실측·사진, 작업비 견적, 전후 비교 (시연 앱 반영)" href="/dashboard/dev/exp-repack-plan/" />
-	<LinkCard title="X9 보관료 기획" description="무료 보관 30일, 하루 보관료를 견적에, 끝나기 전 알림, 오래 머문 박스 운영 카드 (검토 중)" href="/dashboard/dev/exp-storage-plan/" />
+	<LinkCard title="X9 보관료 기획" description="무료 보관 30일, 하루 보관료를 견적에, 끝나기 전 알림, 오래 머문 박스 운영 카드 (시연 앱 반영)" href="/dashboard/dev/exp-storage-plan/" />
 </CardGrid>
