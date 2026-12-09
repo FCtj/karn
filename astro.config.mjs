@@ -54,6 +54,7 @@ export default defineConfig({
 						{ label: 'Shopify 연동 (스토어 연결 대기)', slug: 'dev/wms-shopify-plan', attrs: { 'data-n': 'W13' } },
 						{ label: '구역 색', slug: 'dev/wms-zone-colors', attrs: { 'data-n': 'W14' } },
 						{ label: '재고 이동', slug: 'dev/wms-transfers', attrs: { 'data-n': 'W15' } },
+						{ label: '시리얼 번호', slug: 'dev/wms-serials', attrs: { 'data-n': 'W16' } },
 					],
 				},
 				{
