@@ -51,6 +51,7 @@ export default defineConfig({
 						{ label: '화주 포털', slug: 'dev/wms-portal-plan', attrs: { 'data-n': 'W10' } },
 						{ label: '화주별 요율 · 청구', slug: 'dev/wms-billing-plan', attrs: { 'data-n': 'W11' } },
 						{ label: 'API · 웹훅 · 상품 일괄 등록 (검토 중)', slug: 'dev/wms-api-plan', attrs: { 'data-n': 'W12' } },
+						{ label: 'Shopify 연동 (검토 중)', slug: 'dev/wms-shopify-plan', attrs: { 'data-n': 'W13' } },
 					],
 				},
 				{
