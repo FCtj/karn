@@ -58,6 +58,7 @@ export default defineConfig({
 						{ label: '날짜 지정 재고', slug: 'dev/wms-stock-as-of', attrs: { 'data-n': 'W17' } },
 						{ label: '영어 화면', slug: 'dev/wms-english', attrs: { 'data-n': 'W18' } },
 						{ label: '보관 온도', slug: 'dev/wms-storage-temp', attrs: { 'data-n': 'W19' } },
+						{ label: '다음 묶음(웨이브·도크·크로스도킹)', slug: 'dev/wms-next-plan', attrs: { 'data-n': 'W20' } },
 					],
 				},
 				{
