@@ -109,6 +109,7 @@ export default defineConfig({
 						{ label: '자동화 의사결정 공개 (초안)', slug: 'dev/legal-adm', attrs: { 'data-n': 'P4' } },
 						{ label: '다음 묶음: 가입 점검·운영 알림', slug: 'dev/platform-ops-plan', attrs: { 'data-n': 'P5' } },
 						{ label: '다음 묶음 2: 백업·예시 데이터', slug: 'dev/platform-next2', attrs: { 'data-n': 'P6' } },
+						{ label: '고객 회사 보안', slug: 'dev/platform-trust', attrs: { 'data-n': 'P7' } },
 					],
 				},
 				{
