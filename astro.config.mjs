@@ -60,6 +60,7 @@ export default defineConfig({
 						{ label: '보관 온도', slug: 'dev/wms-storage-temp', attrs: { 'data-n': 'W19' } },
 						{ label: '다음 묶음(웨이브·도크·크로스도킹)', slug: 'dev/wms-next-plan', attrs: { 'data-n': 'W20' } },
 						{ label: 'W21(보충·ABC 실사·생산성·라벨 프린터)', slug: 'dev/wms-w21-plan', attrs: { 'data-n': 'W21' } },
+						{ label: 'W22(부가 작업·마감 경고·소진 예측·큰 글씨)', slug: 'dev/wms-w22-plan', attrs: { 'data-n': 'W22' } },
 					],
 				},
 				{
