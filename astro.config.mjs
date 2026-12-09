@@ -57,6 +57,7 @@ export default defineConfig({
 				{
 					label: '호주 배송 기획 · 검토 중',
 					items: [
+						{ label: '서비스 개요 · 시연 앱', slug: 'dev/tms-service', attrs: { 'data-n': 'T0' } },
 						{ label: '업무 흐름 (UX)', slug: 'dev/tms-ux', attrs: { 'data-n': 'T1' } },
 						{ label: '요구사항 확정안', slug: 'dev/tms-req', attrs: { 'data-n': 'T2' } },
 						{ label: '1차 상세 기획', slug: 'dev/tms-plan', attrs: { 'data-n': 'T3' } },
