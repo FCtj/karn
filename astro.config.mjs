@@ -53,6 +53,7 @@ export default defineConfig({
 						{ label: 'API · 웹훅 · 상품 일괄 등록', slug: 'dev/wms-api-plan', attrs: { 'data-n': 'W12' } },
 						{ label: 'Shopify 연동 (스토어 연결 대기)', slug: 'dev/wms-shopify-plan', attrs: { 'data-n': 'W13' } },
 						{ label: '구역 색', slug: 'dev/wms-zone-colors', attrs: { 'data-n': 'W14' } },
+						{ label: '재고 이동', slug: 'dev/wms-transfers', attrs: { 'data-n': 'W15' } },
 					],
 				},
 				{
