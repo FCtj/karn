@@ -5,7 +5,9 @@ description: 받는 분에게 배송 예정·완료·실패 문자를 보낼 호
 
 import { Aside } from '@astrojs/starlight/components';
 
-<Aside type="caution" title="검토 중 (2026-12-09)">문자 발송 코드는 공급사만 연결하면 되게 준비되어 있고, 연결 전에는 받는 분 알림이 이메일로 갑니다(경쟁 비교 T15 '일부'). 공급사는 호주 업체로 정했습니다. 계정·결제·발신 이름 등록은 회사가 직접 합니다.</Aside>
+<Aside type="tip" title="결정: Cellcast (2026-12-09)">문자 공급사는 Cellcast로 정했습니다. 연결 코드는 완성됐고, 계정과 키가 들어오면 바로 보냅니다. 처음에는 번호 발신에 본문 맨 앞 [회사 이름]을 붙이고, 회사별 영문 발신 이름은 등록이 끝나면 씁니다. 아래 '결정 뒤 준비'를 보세요.</Aside>
+
+<Aside type="note" title="결정 전 비교 (2026-12-09)">문자 발송 코드는 공급사만 연결하면 되게 준비되어 있고, 연결 전에는 받는 분 알림이 이메일로 갑니다(경쟁 비교 T15 '일부'). 공급사는 호주 업체로 정했습니다. 계정·결제·발신 이름 등록은 회사가 직접 합니다.</Aside>
 
 ## 추천
 
@@ -40,3 +42,80 @@ import { Aside } from '@astrojs/starlight/components';
 1. Cellcast 가입·소액 충전, API 키 전달(키는 서버 비밀값으로만 보관)
 2. 위 서면 확인 3가지
 3. 고객 택배 회사가 생기면 그 회사 이름의 발신 이름 등록(담당자 myID 승인)
+
+## 결정 뒤 준비 (2026-12-09)
+
+### 만들어 둔 것
+
+- **발송**: Cellcast Enterprise API로 보냅니다. 보내기 전에 수신 거부 번호, 호주 휴대폰이 아닌 번호, 시연·가상 번호, 24시간이 지난 알림은 건너뜁니다. 계정 키가 없으면 지금처럼 '연결 전'으로 건너뛰고 메일로 보냅니다.
+- **발신 방식**: 관제 [설정 → 문자 발신]에서 회사마다 정합니다. 영문 발신 이름이 '등록됨'이면 그 이름으로 보내고, 그 전에는 공유 번호로 보내면서 본문 맨 앞에 `[회사 이름]`을 붙입니다. 회사 이름은 영문을 권장합니다. 한글이 섞이면 한 통이 70자로 줄어듭니다.
+- **배달 결과·답장·수신 거부 웹훅**: 받는 분이 STOP·UNSUBSCRIBE로 답하면 그 문자를 보낸 회사의 문자만 막습니다. 다른 택배 회사 문자는 그대로 갑니다. Cellcast 웹훅은 서명이 없어서 Basic 인증으로 확인합니다.
+- **회사별 하위 계정**: 관제 설정에서 Cellcast 하위 계정을 만들고, 그 회사 전용 키를 암호화해 저장합니다. 크레딧은 본 계정과 함께 씁니다.
+- **사용량**: 보낸 문자의 분할 수를 플랫폼 요금 계량과 같은 기준으로 셉니다. 배달에 실패한 문자는 빠집니다.
+
+### 공식 페이지에서 확인한 것 (2026-12-09)
+
+| 항목 | 내용 |
+|---|---|
+| 가입 | 홈페이지 오른쪽 위 **Get Started** → 이름·메일·비밀번호 → 회사 이름·웹사이트·업종·규모 → **휴대폰 문자 인증** |
+| ABN | **가입에는 필요 없음.** 영문 발신 이름(Business Name) 신청에는 ABN과 호주·영국 주소가 필요 |
+| 해외 사업자 가입 | 가입 화면에 국가 칸이나 제한이 없음. 한국 번호로 문자 인증이 되는지는 확인되지 않음 |
+| 요금 | 선불이고 크레딧은 만료되지 않음. 가입·이용료 없음, 가입 때 무료 크레딧 있음(양 미표시). 가장 작은 묶음은 10통 A$0.47, 시험용으로는 250통 A$10.75가 적당. 1천 통 A$37, 5천 통 A$155(GST 별도) |
+| 발신 유형별 단가 | 공유 번호·전용 번호 통당 A$0.037, 회사 이름 발신 A$0.048 (1천 통 묶음 기준, 계산기 표시) |
+| API 키 | 로그인 → 오른쪽 위 프로필 → **API** → **New API key**(이름만 입력). 키는 이때 한 번만 보입니다 |
+| 웹훅 | 프로필 → API → **API KEYS** 탭 → Webhook에 Receive·Status·Optout 세 주소와 Basic 인증 아이디·비밀번호 |
+| 주의 | 등록되지 않은 발신 이름으로 보내면 요청 전체가 버려지고, 수신 거부한 번호로 보내도 요금이 나갑니다. 그래서 우리가 보내기 전에 거릅니다 |
+
+### 담당자 순서
+
+1. 가입하고 250통(A$10.75)을 충전합니다.
+2. API 키를 만들어 서버 비밀값으로 넘깁니다.
+3. 웹훅 세 주소를 넣습니다. 주소와 인증값은 개발 세션이 줍니다.
+4. 아래 메일을 보내 서면 확인 3가지를 받습니다.
+5. 시험 발송은 담당자 본인 번호로만 합니다(시연 회사는 허용 번호만 받음).
+6. 고객 택배 회사가 생기면 그 회사 이름의 발신 이름을 신청합니다(ABN, myID 승인).
+
+### Cellcast에 보낼 질문 메일 (초안, 영어)
+
+```text
+Subject: Pre-contract questions – multi-tenant delivery notifications (sub-accounts)
+
+Hi Cellcast team,
+
+We are building a delivery management platform in Australia. Parcel delivery
+companies (our customers) will send transactional SMS to their recipients:
+"out for delivery", "delivered" and "failed delivery" notices. We plan to give
+each delivery company its own Cellcast sub-account under our main account and
+send through your Enterprise API.
+
+Before we commit, could you please confirm the following in writing?
+
+1. Opt-out separation per sub-account
+   If a recipient replies STOP to a message sent from sub-account A, is the
+   number opted out only for sub-account A, or for our whole account
+   (including sub-accounts B, C ...)? Can we keep opt-outs separated per
+   sub-account? When the shared number is used, how are STOP replies routed
+   back to the right sub-account?
+
+2. Actual charge per message, by sender type
+   Please confirm the per-message price we would actually be billed (ex GST)
+   for: shared number, dedicated number, and business name (alpha) sender ID,
+   for a single 160-character SMS and for 2-part messages. Are messages to
+   opted-out numbers, invalid numbers, or undelivered/expired messages
+   charged?
+
+3. Data location and backups
+   Where are message content, recipient numbers and delivery reports stored,
+   including backups and disaster-recovery copies (country/region)? How long
+   are they retained, and can we request deletion?
+
+Also, a quick technical question: does a newly created account use the
+Enterprise API (api.cellcast.com, Bearer token) or the classic API
+(cellcast.com.au/api/v3, APPKEY)? And can each sub-account have its own API
+token so we can attribute usage per customer?
+
+Thank you,
+[Name]
+[Company] · [Phone]
+```
+
