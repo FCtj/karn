@@ -1,0 +1,50 @@
+---
+/** 데스크톱 관리자 콘솔 와이어프레임 틀: 브라우저 주소창 + 왼쪽 메뉴 + 상단 바 */
+interface Props {
+	url: string;
+	active: string;
+	badges?: Record<string, number>;
+}
+const { url, active, badges = {} } = Astro.props;
+const groups: [string, string[]][] = [
+	['', ['홈', '작업함']],
+	['입출고', ['입고 예정', '출고 주문', '출하']],
+	['재고', ['재고 조회']],
+	['기준 정보', ['상품', '로케이션']],
+	['관리', ['설정']],
+];
+---
+
+<div class="wf wf-scroll not-content">
+	<div class="wf-desk">
+		<div class="wf-url"><span>{url}</span></div>
+		<div class="wf-app">
+			<nav class="wf-nav">
+				<span class="logo">KARN WMS</span>
+				{
+					groups.map(([g, items]) => (
+						<>
+							{g && <span class="g">{g}</span>}
+							{items.map((i) => (
+								<span class:list={['i', { on: i === active }]}>
+									{i}
+									{badges[i] !== undefined && <b>{badges[i]}</b>}
+								</span>
+							))}
+						</>
+					))
+				}
+			</nav>
+			<div class="wf-body">
+				<div class="wf-top">
+					<span class="wf-in">🏭 시드니 창고 ▾</span>
+					<span class="wf-in">전체 화주 ▾</span>
+					<span class="sp"></span>
+					<span class="wf-muted">KO ▾</span>
+					<span class="wf-chip">김매니저 · 창고 매니저</span>
+				</div>
+				<div class="wf-main"><slot /></div>
+			</div>
+		</div>
+	</div>
+</div>

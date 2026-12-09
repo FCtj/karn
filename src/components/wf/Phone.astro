@@ -1,0 +1,26 @@
+---
+/** 현장 모바일 웹(PWA) 와이어프레임 틀. 여러 개를 <div class="wf wf-phones">로 묶어 나란히 둔다. */
+interface Props {
+	title: string;
+	back?: boolean;
+	right?: string;
+	caption?: string;
+	pending?: number;
+}
+const { title, back = true, right, caption, pending = 0 } = Astro.props;
+---
+
+<div>
+	<div class="wf-mob">
+		<div class="scr">
+			<div class="sb"><span>9:41 · 시드니 창고</span><span>{pending > 0 ? `미전송 ${pending}` : '● 온라인'}</span></div>
+			<div class="hd">
+				{back && <span>←</span>}
+				<span class="sp">{title}</span>
+				{right && <span class="wf-muted">{right}</span>}
+			</div>
+			<slot />
+		</div>
+	</div>
+	{caption && <p class="wf-cap">{caption}</p>}
+</div>
