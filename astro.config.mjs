@@ -61,6 +61,8 @@ export default defineConfig({
 						{ label: '1차 상세 기획', slug: 'dev/tms-plan', attrs: { 'data-n': 'T3' } },
 						{ label: '기능 근거·경쟁 비교', slug: 'dev/tms-evidence', attrs: { 'data-n': 'T4' } },
 						{ label: '화면 와이어프레임', slug: 'dev/tms-wireframes', attrs: { 'data-n': 'T5' } },
+						{ label: '경로 계산 엔진 결정 (검토 중)', slug: 'dev/tms-routing-decision', attrs: { 'data-n': 'T6' } },
+						{ label: '문자 공급사 결정 (검토 중)', slug: 'dev/tms-sms-decision', attrs: { 'data-n': 'T7' } },
 					],
 				},
 				{
