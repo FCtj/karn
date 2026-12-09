@@ -71,6 +71,7 @@ export default defineConfig({
 						{ label: '경로 계산 엔진 결정 (검토 중)', slug: 'dev/tms-routing-decision', attrs: { 'data-n': 'T6' } },
 						{ label: '문자 공급사 결정 (검토 중)', slug: 'dev/tms-sms-decision', attrs: { 'data-n': 'T7' } },
 						{ label: '다음 기능 기획 (검토 중)', slug: 'dev/tms-next-plan', attrs: { 'data-n': 'T8' } },
+						{ label: 'T9 기획 (검토 중)', slug: 'dev/tms-t9-plan', attrs: { 'data-n': 'T9' } },
 					],
 				},
 				{
