@@ -90,6 +90,7 @@ export default defineConfig({
 						{ label: 'API·웹훅 기획', slug: 'dev/exp-api-plan', attrs: { 'data-n': 'X12' } },
 						{ label: '편별·건별 손익 기획', slug: 'dev/exp-pl-plan', attrs: { 'data-n': 'X13' } },
 						{ label: '구역별 요율 기획', slug: 'dev/exp-zone-plan', attrs: { 'data-n': 'X14' } },
+						{ label: '현장 영어·HS code·박스 나누기 기획', slug: 'dev/exp-partial-plan', attrs: { 'data-n': 'X15' } },
 					],
 				},
 				{
