@@ -104,6 +104,9 @@ section table.cmp th, section table.cmp td { text-align: left; vertical-align: t
 section table.cmp th { color: var(--muted); font-size: 0.9em; }
 section .mini td { border-bottom: 1px solid var(--line); }
 .points.two { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+section .tag { display: inline-block; font-size: 0.8em; font-weight: 700; padding: 0 10px; border-radius: 6px; background: var(--accent-soft); color: var(--accent); margin-right: 4px; }
+section .ev { font-size: 19px; line-height: 1.4; color: var(--ink); }
+section .ev.muted { color: var(--muted); }
 .notes { display: none; background: #fff; border: 1px solid #D5DFEB; border-radius: 8px; padding: 12px 14px; font-size: 14px; line-height: 1.6; color: #4A5A70; }
 body.show-notes .notes { display: block; }
 section aside { display: none; }
@@ -111,7 +114,7 @@ section aside { display: none; }
 @media print { #bar { display: none; } #deck { max-width: none; padding: 0; gap: 0; } .wrap { break-after: page; border-radius: 0; box-shadow: none; } }
 </style></head>
 <body>
-<div id="bar"><a href="/dashboard/project/briefing/">← 대시보드</a><span class="grow">KARN 서비스 구조 · 17장 <span class="note">(2026년 12월 9일 오후 기준)</span></span>
+<div id="bar"><a href="/dashboard/project/briefing/">← 대시보드</a><span class="grow">KARN 서비스 구조 · 18장 <span class="note">(2026년 12월 9일 오후 기준)</span></span>
 <button id="prev" type="button">이전</button><button id="next" type="button">다음</button><button id="notes" type="button">발표 메모 보기</button></div>
 <main id="deck">
 <div class="wrap" id="s-cover"><section id="cover" class="dark" lang="ko" data-transition="fade" style="justify-content:center; gap:44px;"><div class="fit">
@@ -372,34 +375,42 @@ section aside { display: none; }
 <div class="wrap" id="s-cmp-count"><section id="cmp-count" lang="ko"><div class="fit">
 <div class="head">
 <p class="eyebrow">기능 비교 한눈에</p>
-<h2>65개 기능 중 45개 운영 중, 빈칸은 수입 연동 3개</h2>
+<h2>65개 기능 중 46개 운영 중, 빈칸은 수입 연동 3개</h2>
 </div>
 <div class="cols3" style="grid-template-columns:1fr 1fr 1fr 1fr; gap:24px;">
 <div class="card in" style="--i:0; padding:22px 28px;"><p class="big">65</p><p class="body">경쟁 제품 3개와 견준 기능(창고 22·배송 22·수입 21)</p></div>
-<div class="card in" style="--i:1; padding:22px 28px; background:#DDF3E8; border-color:#9AD6B8;"><p class="big" style="color:#0B7A52;">45</p><p class="body" style="color:#0F2137;">운영 중(실제 주소에서 동작)</p></div>
-<div class="card orange in" style="--i:2; padding:22px 28px;"><p class="big" style="color:#8A4A0B;">17</p><p class="body" style="color:#0F2137;">일부만</p></div>
+<div class="card in" style="--i:1; padding:22px 28px; background:#DDF3E8; border-color:#9AD6B8;"><p class="big" style="color:#0B7A52;">46</p><p class="body" style="color:#0F2137;">운영 중(실제 주소에서 동작)</p></div>
+<div class="card orange in" style="--i:2; padding:22px 28px;"><p class="big" style="color:#8A4A0B;">16</p><p class="body" style="color:#0F2137;">일부만</p></div>
 <div class="card in" style="--i:3; padding:22px 28px;"><p class="big" style="color:#4A5A70;">3</p><p class="body">아직 없음</p></div>
 </div>
 <div class="cols2" style="gap:32px;">
 <div class="card blue in" style="--i:4; padding:22px 28px;">
-<h3>경쟁사 공개 자료에 없는데 우리는 운영 중</h3>
-<ul class="points two" style="font-size:24px; gap:4px;"><li>SKU 하나에 바코드 여러 개</li><li>로케이션 계층·일괄 생성</li><li>로케이션 바코드 라벨 인쇄</li><li>칸 유형 (입고·격리·파손·출고 대기)</li><li>오프라인·끊김 대응</li><li>수취인 셀프 서비스</li><li>화주 포털</li><li>요금표·화주 청구</li><li>기사 정산</li></ul>
+<h3>비교한 경쟁사 모두의 공개 자료에 없는데 우리는 운영 중</h3>
+<ul class="points" style="font-size:24px; gap:4px;"><li><span class="tag">창고</span> 오프라인·끊김 대응</li></ul>
+<p class="body" style="font-size:22px;">업무별로 경쟁사 5곳씩 견준 기준입니다. 기능 목록 밖의 구조적 강점은 다음 장에 있습니다.</p>
 </div>
 <div class="card in" style="--i:5; padding:22px 28px;">
 <h3>먼저 메울 빈칸</h3>
-<ul class="points" style="font-size:24px; gap:4px;"><li>회계 연동(Xero 등)</li><li>API·웹훅</li><li>손익(항차·건별) 리포트</li><li>로트·유통기한·시리얼 추적</li><li>CSV·엑셀 일괄 등록</li><li>과거 날짜 재고</li></ul>
+<ul class="points" style="font-size:24px; gap:4px;"><li><span class="tag">수입</span> 회계 연동(Xero 등)</li><li><span class="tag">수입</span> API·웹훅</li><li><span class="tag">수입</span> 손익(항차·건별) 리포트</li><li><span class="tag">창고</span> Shopify·API로 주문 받기</li><li><span class="tag">창고</span> 운송사 라벨 발급(지금은 운송장 번호 입력)</li><li><span class="tag">배송</span> 문자 알림(공급사 Cellcast 연결 중)</li></ul>
 </div>
 </div>
-<p class="small">경쟁사가 공개 자료에 적은 기능 55개 기준. 업무별 표는 다음 세 장, 원본은 대시보드 W4·T4·X4(2026년 12월 9일 오후).</p>
+<p class="small">EZ 제품군이 공개 자료에 적은 기능 55개 기준. 업무별 표는 다음 세 장, 원본은 대시보드 W4·T4·X4(2026년 12월 9일 오후).</p>
 </div><div class="foot"><span>KARN · 서비스 구조</span><span class="pg"></span></div>
-<aside>세 업무를 합쳐 65개 기능을 경쟁 제품과 견줬습니다. 45개가 실제 주소에서 동작하고, 17개는 일부만, 3개는 아직 없습니다. 없는 것은 모두 해외 수입의 외부 연동(회계·API·손익 리포트)입니다. 경쟁사 공개 자료에서 확인되지 않는데 우리는 운영 중인 것도 9개 있습니다.</aside>
-</section></div><div class="notes">세 업무를 합쳐 65개 기능을 경쟁 제품과 견줬습니다. 45개가 실제 주소에서 동작하고, 17개는 일부만, 3개는 아직 없습니다. 없는 것은 모두 해외 수입의 외부 연동(회계·API·손익 리포트)입니다. 경쟁사 공개 자료에서 확인되지 않는데 우리는 운영 중인 것도 9개 있습니다.</div>
+<aside>세 업무를 합쳐 65개 기능을 경쟁 제품과 견줬습니다. 46개가 실제 주소에서 동작하고, 16개는 일부만, 3개는 아직 없습니다. 없는 것은 모두 해외 수입의 외부 연동(회계·API·손익 리포트)입니다. 업무별로 비교한 경쟁사 다섯 곳 모두의 공개 자료에 없는데 우리가 운영 중인 기능은 1개(창고의 끊김 대비 저장·재전송)입니다. 기능 목록으로는 드러나지 않는 구조적 강점은 다음 장에 근거와 함께 모았습니다.</aside>
+</section></div><div class="notes">세 업무를 합쳐 65개 기능을 경쟁 제품과 견줬습니다. 46개가 실제 주소에서 동작하고, 16개는 일부만, 3개는 아직 없습니다. 없는 것은 모두 해외 수입의 외부 연동(회계·API·손익 리포트)입니다. 업무별로 비교한 경쟁사 다섯 곳 모두의 공개 자료에 없는데 우리가 운영 중인 기능은 1개(창고의 끊김 대비 저장·재전송)입니다. 기능 목록으로는 드러나지 않는 구조적 강점은 다음 장에 근거와 함께 모았습니다.</div>
+<div class="wrap" id="s-strengths"><section id="strengths" lang="ko" style="gap:26px;"><div class="fit">
+<div class="head"><p class="eyebrow">기능 목록 밖의 차이</p><h2>KARN만의 구조적 강점</h2></div>
+<div class="cols2" style="gap:24px;"><div class="card in" style="--i:0; padding:22px 28px; gap:8px;"><h3>세 업무가 자동으로 이어짐</h3><p class="body" style="font-size:23px;">수입 도착 → 창고 입고 예정 → 출하 → 배송 주문이 사람 손 없이 생깁니다. 박스 번호·받는 사람이 그대로 넘어가고 같은 일이 두 번 생기지 않습니다.</p><p class="ev">운영 확인: express.karn에서 수입 박스 한 건이 배송 주문(DL-20261210-0063·0064)으로 자동 생성(2026-12-09)</p><p class="ev muted">경쟁: 세 제품을 따로 판매, 통합판(EZcore)은 개발 중으로 공개(2026-12-08 조사)</p></div><div class="card in" style="--i:1; padding:22px 28px; gap:8px;"><h3>창고·배송을 청구서 한 장, 같은 화주 계정</h3><p class="body" style="font-size:23px;">화주 하나가 한 계정으로 창고 재고·주문과 배송 증빙을 보고, 창고 보관·출하와 배송 요금을 청구서 한 장으로 받습니다.</p><p class="ev">운영 확인: 공통 청구서(창고 커밋 8a3dd4e, 배송 청구 동기화 20261222500004), 화주 포털 계정 공유</p><p class="ev muted">경쟁: 창고·배송이 별도 제품·별도 요금제(공개 요금표)</p></div><div class="card in" style="--i:2; padding:22px 28px; gap:8px;"><h3>설치 없는 웹 + 끊겨도 이어지는 현장</h3><p class="body" style="font-size:23px;">직원·기사는 주소만 열면 됩니다. 휴대폰 카메라가 스캐너이고, 신호가 끊겨도 스캔을 기기에 저장했다가 다시 보냅니다.</p><p class="ev">근거: 창고 기능 비교 F21 &quot;끊김 대응&quot;은 비교한 경쟁사 5곳 모두 공개 자료에서 확인 안 됨. 창고·배송·수입 현장 화면 모두 미전송 대기열</p><p class="ev muted">경쟁: 직원·기사용 앱 설치 필요(공개 정보). 배송 기사 앱의 오프라인 기능은 경쟁사에도 있음</p></div><div class="card in" style="--i:3; padding:22px 28px; gap:8px;"><h3>장애 대비 역할별 종이 출력</h3><p class="body" style="font-size:23px;">인터넷·서버가 멈춰도 일이 이어지게, 근무 시작 때 역할별 오늘 목록을 한 번에 인쇄합니다. 종이에도 바코드·체크 칸이 있어 나중에 그대로 입력합니다.</p><p class="ev">운영 확인: 창고 출력 7종(커밋 4024812), 배송 경로·상차 목록, 수입 적하목록·도착 대사(커밋 d8208b3)</p><p class="ev muted">경쟁: 공개 자료에서 확인 못 함(따로 조사하지 않음)</p></div></div>
+<p class="small">기능 비교표는 경쟁사가 공개한 기능을 기준으로 만들어 이런 구조의 차이가 드러나지 않습니다. 근거는 운영 주소·커밋·근거 표(2026년 12월 9일 오후).</p>
+</div><div class="foot"><span>KARN · 서비스 구조</span><span class="pg"></span></div>
+<aside>기능 목록으로 견주면 비슷해 보이지만, 구조에서 차이가 납니다. 첫째, 세 업무가 처음부터 한 시스템이라 수입 박스가 창고와 배송으로 사람 손 없이 이어집니다. 운영 주소에서 실제로 배송 주문이 자동으로 생기는 것을 확인했습니다. 경쟁 제품은 세 제품을 따로 팔고, 합친 통합판은 개발 중이라고 공개돼 있습니다. 둘째, 같은 화주가 한 계정으로 창고와 배송을 보고 청구서도 한 장으로 받습니다. 셋째, 앱 설치 없이 웹 주소만으로 쓰고, 끊겨도 현장 스캔이 이어집니다. 다만 배송 기사 앱의 오프라인 기능은 경쟁사에도 있습니다. 넷째, 장애에 대비한 역할별 종이 출력 묶음이 있습니다. 경쟁사 공개 자료에서는 확인하지 못했습니다.</aside>
+</section></div><div class="notes">기능 목록으로 견주면 비슷해 보이지만, 구조에서 차이가 납니다. 첫째, 세 업무가 처음부터 한 시스템이라 수입 박스가 창고와 배송으로 사람 손 없이 이어집니다. 운영 주소에서 실제로 배송 주문이 자동으로 생기는 것을 확인했습니다. 경쟁 제품은 세 제품을 따로 팔고, 합친 통합판은 개발 중이라고 공개돼 있습니다. 둘째, 같은 화주가 한 계정으로 창고와 배송을 보고 청구서도 한 장으로 받습니다. 셋째, 앱 설치 없이 웹 주소만으로 쓰고, 끊겨도 현장 스캔이 이어집니다. 다만 배송 기사 앱의 오프라인 기능은 경쟁사에도 있습니다. 넷째, 장애에 대비한 역할별 종이 출력 묶음이 있습니다. 경쟁사 공개 자료에서는 확인하지 못했습니다.</div>
 <div class="wrap" id="s-cmp-wms"><section id="cmp-wms" lang="ko" style="gap:22px;"><div class="fit">
 <div class="row" style="justify-content:space-between; align-items:flex-end;">
-<div class="head"><p class="eyebrow">기능 비교 ① 창고관리 vs EZwarehouse</p><h2>22개 모두 갖춤, 5개는 일부</h2></div>
-<div class="pills"><p class="pill on">운영 중 17</p><p class="pill wip">일부 5</p><p class="pill">없음 0</p></div>
+<div class="head"><p class="eyebrow">기능 비교 ① 창고관리 vs EZwarehouse</p><h2>22개 모두 갖춤, 4개는 일부</h2></div>
+<div class="pills"><p class="pill on">운영 중 18</p><p class="pill wip">일부 4</p><p class="pill">없음 0</p></div>
 </div>
-<div class="row in" style="--i:0; gap:40px; align-items:flex-start;"><div class="grow"><table class="mini"><tr><th style="width:58%">기능</th><th style="width:20%">경쟁사</th><th style="width:22%">KARN</th></tr><tr><td>창고 선택 (여러 창고)</td><td>있음</td><td class="ok">운영 중</td></tr><tr><td>대시보드 KPI·작업 큐</td><td>있음</td><td class="ok">운영 중</td></tr><tr><td>SKU 하나에 바코드 여러 개</td><td>확인 안 됨</td><td class="ok">운영 중</td></tr><tr><td>로트·유통기한·시리얼 추적</td><td>있음</td><td class="part">일부</td></tr><tr><td>CSV·엑셀 일괄 등록</td><td>있음</td><td class="part">일부</td></tr><tr><td>로케이션 계층·일괄 생성</td><td>확인 안 됨</td><td class="ok">운영 중</td></tr><tr><td>로케이션 바코드 라벨 인쇄</td><td>확인 안 됨</td><td class="ok">운영 중</td></tr><tr><td>칸 유형 (입고·격리·파손·출고 대기)</td><td>확인 안 됨</td><td class="ok">운영 중</td></tr><tr><td>입고 예정(ASN) 등록</td><td>있음</td><td class="ok">운영 중</td></tr><tr><td>스캔 검수와 과부족·파손 기록</td><td>있음</td><td class="ok">운영 중</td></tr><tr><td>스캔 적치와 추천 칸</td><td>있음</td><td class="ok">운영 중</td></tr></table></div><div class="grow"><table class="mini"><tr><th style="width:58%">기능</th><th style="width:20%">경쟁사</th><th style="width:22%">KARN</th></tr><tr><td>칸·로트별 재고, 이동 이력, CSV</td><td>있음</td><td class="ok">운영 중</td></tr><tr><td>과거 날짜 재고</td><td>있음</td><td class="part">일부</td></tr><tr><td>출고 주문 (수동·CSV·Shopify·API)</td><td>있음</td><td class="part">일부</td></tr><tr><td>FIFO/FEFO 할당과 재고 부족 대기</td><td>있음</td><td class="ok">운영 중</td></tr><tr><td>칸 순서 피킹과 스캔 검증</td><td>있음</td><td class="ok">운영 중</td></tr><tr><td>스캔 패킹, 박스 크기 프리셋, 무게</td><td>있음</td><td class="ok">운영 중</td></tr><tr><td>패킹 슬립·운송장 라벨 인쇄</td><td>있음</td><td class="part">일부</td></tr><tr><td>출하, 운송장 번호, 매니페스트</td><td>있음</td><td class="ok">운영 중</td></tr><tr><td>현장용 앱 / 모바일 웹</td><td>있음</td><td class="ok">운영 중</td></tr><tr><td>오프라인·끊김 대응</td><td>확인 안 됨</td><td class="ok">운영 중</td></tr><tr><td>PDA·블루투스 스캐너</td><td>있음</td><td class="ok">운영 중</td></tr></table></div></div>
+<div class="row in" style="--i:0; gap:40px; align-items:flex-start;"><div class="grow"><table class="mini"><tr><th style="width:58%">기능</th><th style="width:20%">경쟁사</th><th style="width:22%">KARN</th></tr><tr><td>창고 선택 (여러 창고)</td><td>있음</td><td class="ok">운영 중</td></tr><tr><td>대시보드 KPI·작업 큐</td><td>있음</td><td class="ok">운영 중</td></tr><tr><td>SKU 하나에 바코드 여러 개</td><td>확인 안 됨</td><td class="ok">운영 중</td></tr><tr><td>로트·유통기한·시리얼 추적</td><td>있음</td><td class="part">일부</td></tr><tr><td>CSV·엑셀 일괄 등록</td><td>있음</td><td class="ok">운영 중</td></tr><tr><td>로케이션 계층·일괄 생성</td><td>확인 안 됨</td><td class="ok">운영 중</td></tr><tr><td>로케이션 바코드 라벨 인쇄</td><td>확인 안 됨</td><td class="ok">운영 중</td></tr><tr><td>칸 유형 (입고·격리·파손·출고 대기)</td><td>확인 안 됨</td><td class="ok">운영 중</td></tr><tr><td>입고 예정(ASN) 등록</td><td>있음</td><td class="ok">운영 중</td></tr><tr><td>스캔 검수와 과부족·파손 기록</td><td>있음</td><td class="ok">운영 중</td></tr><tr><td>스캔 적치와 추천 칸</td><td>있음</td><td class="ok">운영 중</td></tr></table></div><div class="grow"><table class="mini"><tr><th style="width:58%">기능</th><th style="width:20%">경쟁사</th><th style="width:22%">KARN</th></tr><tr><td>칸·로트별 재고, 이동 이력, CSV</td><td>있음</td><td class="ok">운영 중</td></tr><tr><td>과거 날짜 재고</td><td>있음</td><td class="part">일부</td></tr><tr><td>출고 주문 (수동·CSV·Shopify·API)</td><td>있음</td><td class="part">일부</td></tr><tr><td>FIFO/FEFO 할당과 재고 부족 대기</td><td>있음</td><td class="ok">운영 중</td></tr><tr><td>칸 순서 피킹과 스캔 검증</td><td>있음</td><td class="ok">운영 중</td></tr><tr><td>스캔 패킹, 박스 크기 프리셋, 무게</td><td>있음</td><td class="ok">운영 중</td></tr><tr><td>패킹 슬립·운송장 라벨 인쇄</td><td>있음</td><td class="part">일부</td></tr><tr><td>출하, 운송장 번호, 매니페스트</td><td>있음</td><td class="ok">운영 중</td></tr><tr><td>현장용 앱 / 모바일 웹</td><td>있음</td><td class="ok">운영 중</td></tr><tr><td>오프라인·끊김 대응</td><td>확인 안 됨</td><td class="ok">운영 중</td></tr><tr><td>PDA·블루투스 스캐너</td><td>있음</td><td class="ok">운영 중</td></tr></table></div></div>
 <p class="small">경쟁사 칸은 공개 웹사이트에서 확인한 것만 "있음"(2026-12-08 조사). KARN 칸은 시연 앱 기준(2026년 12월 9일 오후).</p>
 </div><div class="foot"><span>KARN · 서비스 구조</span><span class="pg"></span></div>
 <aside>창고는 경쟁 제품이 공개한 기능을 모두 갖췄습니다. 일부인 것은 시리얼, 상품 일괄 등록, 과거 날짜 재고 화면, Shopify·API 주문, 운송사 라벨 발급입니다.</aside>
@@ -452,7 +463,7 @@ section aside { display: none; }
 <tr><td>회사 격리·정지 자동 시험(세 앱)</td><td>통과</td></tr>
 <tr><td>백업 복원 시험</td><td>1차 통과(임시 백업)</td></tr>
 <tr><td>가입·비밀번호 재설정·직원 초대</td><td>완성(가입은 파일럿 직전에 엶)</td></tr>
-<tr><td>경쟁 제품과 기능 빈칸 메우기</td><td>65개 중 운영 45·일부 17·없음 3</td></tr>
+<tr><td>경쟁 제품과 기능 빈칸 메우기</td><td>65개 중 운영 46·일부 16·없음 3</td></tr>
 <tr><td>보안 점검 · 장애 감시</td><td>통과(높음 1건 당일 수정), 10분 감시</td></tr>
 <tr><td>데이터 시드니 이전 · 운영 요금제</td><td>계획서 준비됨</td></tr>
 <tr><td>개인정보 처리방침·약관</td><td>초안 3종 완료, 법률 검토 대기</td></tr>
