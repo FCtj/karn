@@ -79,6 +79,7 @@ export default defineConfig({
 						{ label: '역방향(호주→한국) 기획', slug: 'dev/exp-reverse-plan', attrs: { 'data-n': 'X7' } },
 						{ label: '재포장 기획', slug: 'dev/exp-repack-plan', attrs: { 'data-n': 'X8' } },
 						{ label: '보관료 기획', slug: 'dev/exp-storage-plan', attrs: { 'data-n': 'X9' } },
+						{ label: '보류 서류 올리기 기획', slug: 'dev/exp-hold-docs-plan', attrs: { 'data-n': 'X10' } },
 					],
 				},
 				{
