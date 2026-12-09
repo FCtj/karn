@@ -55,6 +55,7 @@ export default defineConfig({
 						{ label: '구역 색', slug: 'dev/wms-zone-colors', attrs: { 'data-n': 'W14' } },
 						{ label: '재고 이동', slug: 'dev/wms-transfers', attrs: { 'data-n': 'W15' } },
 						{ label: '시리얼 번호', slug: 'dev/wms-serials', attrs: { 'data-n': 'W16' } },
+						{ label: '날짜 지정 재고', slug: 'dev/wms-stock-as-of', attrs: { 'data-n': 'W17' } },
 					],
 				},
 				{
