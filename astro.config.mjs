@@ -76,6 +76,7 @@ export default defineConfig({
 						{ label: '기능 근거·경쟁 비교', slug: 'dev/exp-evidence', attrs: { 'data-n': 'X4' } },
 						{ label: '화면 와이어프레임', slug: 'dev/exp-wireframes', attrs: { 'data-n': 'X5' } },
 						{ label: '종이 출력 기획', slug: 'dev/exp-print-plan', attrs: { 'data-n': 'X6' } },
+						{ label: '역방향(호주→한국) 기획', slug: 'dev/exp-reverse-plan', attrs: { 'data-n': 'X7' } },
 					],
 				},
 				{
