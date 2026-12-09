@@ -99,6 +99,7 @@ export default defineConfig({
 						{ label: '개인정보 처리방침 (초안)', slug: 'dev/legal-privacy', attrs: { 'data-n': 'P2' } },
 						{ label: '이용약관 (초안)', slug: 'dev/legal-terms', attrs: { 'data-n': 'P3' } },
 						{ label: '자동화 의사결정 공개 (초안)', slug: 'dev/legal-adm', attrs: { 'data-n': 'P4' } },
+						{ label: '다음 묶음: 가입 점검·운영 알림', slug: 'dev/platform-ops-plan', attrs: { 'data-n': 'P5' } },
 					],
 				},
 				{
