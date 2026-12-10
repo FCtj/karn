@@ -115,6 +115,7 @@ export default defineConfig({
 						{ label: '세부 기능 보강 2차 · 현장 기획', slug: 'dev/exp-field-plan', attrs: { 'data-n': 'X22' } },
 						{ label: '세부 기능 보강 2차 · 요금·청구 기획', slug: 'dev/exp-billing-plan', attrs: { 'data-n': 'X23' } },
 						{ label: '세부 기능 보강 2차 · 고객 엑셀 가져오기 기획', slug: 'dev/exp-customers-plan', attrs: { 'data-n': 'X24' } },
+						{ label: '세부 기능 보강 2차 · 문의·신청서 위젯 기획', slug: 'dev/exp-widgets-plan', attrs: { 'data-n': 'X25' } },
 					],
 				},
 				{
