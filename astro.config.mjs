@@ -89,6 +89,8 @@ export default defineConfig({
 						{ label: 'T11 기획', slug: 'dev/tms-t11-plan', attrs: { 'data-n': 'T11' } },
 						{ label: 'T12 기획 (검토 중)', slug: 'dev/tms-t12-plan', attrs: { 'data-n': 'T12' } },
 						{ label: 'T13 기획 (검토 중)', slug: 'dev/tms-t13-plan', attrs: { 'data-n': 'T13' } },
+						{ label: 'T14 기획 (검토 중)', slug: 'dev/tms-t14-plan', attrs: { 'data-n': 'T14' } },
+						{ label: 'T15 기획 (검토 중)', slug: 'dev/tms-t15-plan', attrs: { 'data-n': 'T15' } },
 					],
 				},
 				{
