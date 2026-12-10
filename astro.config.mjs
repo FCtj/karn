@@ -117,6 +117,7 @@ export default defineConfig({
 						{ label: '세부 기능 보강 2차 · 고객 엑셀 가져오기 기획', slug: 'dev/exp-customers-plan', attrs: { 'data-n': 'X24' } },
 						{ label: '세부 기능 보강 2차 · 문의·신청서 위젯 기획', slug: 'dev/exp-widgets-plan', attrs: { 'data-n': 'X25' } },
 						{ label: '세부 기능 보강 2차 · 접수 대행점 기획', slug: 'dev/exp-agents-plan', attrs: { 'data-n': 'X26' } },
+						{ label: '세부 기능 보강 2차 · 회원 번호 찾기·센터 영업시간 기획', slug: 'dev/exp-hours-plan', attrs: { 'data-n': 'X27' } },
 					],
 				},
 				{
