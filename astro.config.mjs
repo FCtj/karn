@@ -66,6 +66,7 @@ export default defineConfig({
 						{ label: 'W25(날짜 지정 재고·현장 처음 쓸 때)', slug: 'dev/wms-w25-plan', attrs: { 'data-n': 'W25' } },
 						{ label: 'W26(장갑 56px·연속 스캔·현장 영어)', slug: 'dev/wms-w26-plan', attrs: { 'data-n': 'W26' } },
 						{ label: 'W27(Tab 스캐너·공용 기기 미전송·화면 읽기 영어)', slug: 'dev/wms-w27-plan', attrs: { 'data-n': 'W27' } },
+						{ label: 'W28(끝 글자 없는 스캐너·끊긴 저장본·스캐너 시험)', slug: 'dev/wms-w28-plan', attrs: { 'data-n': 'W28' } },
 					],
 				},
 				{
