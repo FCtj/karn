@@ -65,6 +65,7 @@ export default defineConfig({
 						{ label: 'W24(대용량·실기기 키트·포털 엑셀·재입고 검사)', slug: 'dev/wms-w24-plan', attrs: { 'data-n': 'W24' } },
 						{ label: 'W25(날짜 지정 재고·현장 처음 쓸 때)', slug: 'dev/wms-w25-plan', attrs: { 'data-n': 'W25' } },
 						{ label: 'W26(장갑 56px·연속 스캔·현장 영어)', slug: 'dev/wms-w26-plan', attrs: { 'data-n': 'W26' } },
+						{ label: 'W27(Tab 스캐너·공용 기기 미전송·화면 읽기 영어)', slug: 'dev/wms-w27-plan', attrs: { 'data-n': 'W27' } },
 					],
 				},
 				{
