@@ -126,6 +126,7 @@ export default defineConfig({
 						{ label: '운영팀이 덜 바쁘게', slug: 'dev/platform-ops-light', attrs: { 'data-n': 'P9' } },
 						{ label: '매일 자동 점검·운영 문서', slug: 'dev/platform-daily', attrs: { 'data-n': 'P10' } },
 						{ label: '네 앱 공통 건강 점검', slug: 'dev/platform-health-audit', attrs: { 'data-n': 'P11' } },
+						{ label: '공용 계정 화면 다듬기', slug: 'dev/platform-polish', attrs: { 'data-n': 'P12' } },
 					],
 				},
 				{
