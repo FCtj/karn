@@ -104,6 +104,7 @@ export default defineConfig({
 						{ label: '현장 영어·HS code·박스 나누기 기획', slug: 'dev/exp-partial-plan', attrs: { 'data-n': 'X15' } },
 						{ label: '홈페이지 견적기·회원 가입·B2B 엑셀 예약 기획', slug: 'dev/exp-next-plan', attrs: { 'data-n': 'X16' } },
 						{ label: '센터 간 이송 기획', slug: 'dev/exp-transfer-plan', attrs: { 'data-n': 'X17' } },
+						{ label: '미수 관리 기획', slug: 'dev/exp-receivables-plan', attrs: { 'data-n': 'X18' } },
 					],
 				},
 				{
