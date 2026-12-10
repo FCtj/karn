@@ -38,6 +38,18 @@ import Chip from '../../../components/Chip.astro';
 | 화주 포털 (PC 1280)<br/>지금 보는 탭 표시, 0건이면 경고색 없음, 아직 경로 전이면 "경로 배정 전" | <img src="/dashboard/img/tms-polish-office/p-home-before-1280.jpg" alt="고치기 전: 화주 포털" width="420" /> | <img src="/dashboard/img/tms-polish-office/p-home-after-1280.jpg" alt="고친 뒤: 화주 포털" width="420" /> |
 | 주문 목록 (휴대폰 390) | <img src="/dashboard/img/tms-polish-office/c-orders-before-390.jpg" alt="고치기 전: 주문 목록 휴대폰" width="200" /> | <img src="/dashboard/img/tms-polish-office/c-orders-after-390.jpg" alt="고친 뒤: 주문 목록 휴대폰" width="200" /> |
 
+## 관제·포털·받는 분 웹 다듬기 2차 (2026-12-10)
+
+주문이 지금 어디까지 왔는지 한 줄로 보이게 했고(진행 단계 막대 — 관제·화주 포털·받는 분 조회 화면이 같은 모양), 휴대폰에서 꺾이던 글자를 정리했습니다. PC 1440과 휴대폰 390·360에서 넘침·꺾임 0, 자동 접근성 점검 위반 0.
+
+| 화면 | 고치기 전 | 고친 뒤 |
+|---|---|---|
+| 관제 주문 상세 (PC 1440)<br/>위쪽에 진행 단계 막대(지난 단계 채운 점·지금 단계 강조·못 함은 빨강, 단계별 시각), 박스·바코드 글자 키움 | <img src="/dashboard/img/tms-polish-2/c-order-before-1440.jpg" alt="고치기 전: 관제 주문 상세 (PC 1440)" width="420" /> | <img src="/dashboard/img/tms-polish-2/c-order-after-1440.jpg" alt="고친 뒤: 관제 주문 상세 (PC 1440)" width="420" /> |
+| 작업함 (PC 1440)<br/>종류별 바로 가기 칩(무엇이 몇 건 쌓였는지 → 누르면 그 묶음으로) | <img src="/dashboard/img/tms-polish-2/c-inbox-before-1440.jpg" alt="고치기 전: 작업함 (PC 1440)" width="420" /> | <img src="/dashboard/img/tms-polish-2/c-inbox-after-1440.jpg" alt="고친 뒤: 작업함 (PC 1440)" width="420" /> |
+| 화주 포털 주문 (휴대폰 390)<br/>상태를 단추 줄에서 제목 아래 칩으로, 진행 단계 막대(휴대폰은 다섯 칸 한 화면) | <img src="/dashboard/img/tms-polish-2/p-order-before-390.jpg" alt="고치기 전: 화주 포털 주문 (휴대폰 390)" width="200" /> | <img src="/dashboard/img/tms-polish-2/p-order-after-390.jpg" alt="고친 뒤: 화주 포털 주문 (휴대폰 390)" width="200" /> |
+| 받는 분 조회 (휴대폰 360)<br/>"배송 완료"와 시각을 두 줄로(시각이 꺾이지 않게), 단계는 점 막대 | <img src="/dashboard/img/tms-polish-2/t-track-before-360.jpg" alt="고치기 전: 받는 분 조회 (휴대폰 360)" width="200" /> | <img src="/dashboard/img/tms-polish-2/t-track-after-360.jpg" alt="고친 뒤: 받는 분 조회 (휴대폰 360)" width="200" /> |
+| 화주 증빙 링크 (휴대폰 390)<br/>회사 이름 아래 "배송 증빙", 상태 칩, 방문마다 결과 칩 + 시각 한 줄, 화주 번호가 중간에서 꺾이지 않게 | <img src="/dashboard/img/tms-polish-2/p-pod-before-390.jpg" alt="고치기 전: 화주 증빙 링크 (휴대폰 390)" width="200" /> | <img src="/dashboard/img/tms-polish-2/p-pod-after-390.jpg" alt="고친 뒤: 화주 증빙 링크 (휴대폰 390)" width="200" /> |
+
 ## 기사 한 건 처리 단축 (2026-12, 2026-12-10 시연 앱 반영)
 
 직접 건네는 배송 한 건(박스 1개, 서명 없음)을 끝내기까지 누르는 횟수(카메라 셔터·사진 사용 2번 포함):
