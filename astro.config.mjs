@@ -70,6 +70,7 @@ export default defineConfig({
 						{ label: 'W30(화면 언어 5개)', slug: 'dev/wms-w30-plan', attrs: { 'data-n': 'W30' } },
 						{ label: 'W31(AI 입출고 보조)', slug: 'dev/wms-w31-plan', attrs: { 'data-n': 'W31' } },
 						{ label: 'W32(AI 도구 연결 MCP)', slug: 'dev/wms-w32-plan', attrs: { 'data-n': 'W32' } },
+						{ label: 'W33(메일 실제 발송)', slug: 'dev/wms-w33-plan', attrs: { 'data-n': 'W33' } },
 					],
 				},
 				{
