@@ -107,6 +107,7 @@ export default defineConfig({
 						{ label: '센터 간 이송 기획', slug: 'dev/exp-transfer-plan', attrs: { 'data-n': 'X17' } },
 						{ label: '미수 관리 기획', slug: 'dev/exp-receivables-plan', attrs: { 'data-n': 'X18' } },
 						{ label: '해상 컨테이너 기획', slug: 'dev/exp-sea-plan', attrs: { 'data-n': 'X19' } },
+						{ label: '해상 부피 요율 기획', slug: 'dev/exp-sea-rate-plan', attrs: { 'data-n': 'X20' } },
 					],
 				},
 				{
