@@ -113,6 +113,7 @@ export default defineConfig({
 						{ label: '해상 부피 요율 기획', slug: 'dev/exp-sea-rate-plan', attrs: { 'data-n': 'X20' } },
 						{ label: '세부 기능 보강 1차 기획', slug: 'dev/exp-detail-plan', attrs: { 'data-n': 'X21' } },
 						{ label: '세부 기능 보강 2차 · 현장 기획', slug: 'dev/exp-field-plan', attrs: { 'data-n': 'X22' } },
+						{ label: '세부 기능 보강 2차 · 요금·청구 기획', slug: 'dev/exp-billing-plan', attrs: { 'data-n': 'X23' } },
 					],
 				},
 				{
