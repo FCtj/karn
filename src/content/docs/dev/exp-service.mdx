@@ -127,6 +127,21 @@ import Chip from '../../../components/Chip.astro';
 | 고객 예약 상세 (휴대폰 390) | 실측 전 박스마다 같은 문장이 반복<br/><img src="/dashboard/img/exp-polish-g11/p-booking-before-390.jpg" alt="고치기 전: 고객 예약 상세 (휴대폰 390)" width="200" /> | 실측 전 박스는 한 카드로 묶고 번호만 두 줄로<br/><img src="/dashboard/img/exp-polish-g11/p-booking-after-390.jpg" alt="고친 뒤: 고객 예약 상세 (휴대폰 390)" width="200" /> |
 | 현장 적재 (휴대폰 390) | 숫자만 크게, 박스가 없으면 빈 화면<br/><img src="/dashboard/img/exp-polish-g11/f-load-before-390.jpg" alt="고치기 전: 현장 적재 (휴대폰 390)" width="200" /> | 진행 막대, 남은 박스 수, 빈 편 안내 문구<br/><img src="/dashboard/img/exp-polish-g11/f-load-after-390.jpg" alt="고친 뒤: 현장 적재 (휴대폰 390)" width="200" /> |
 
+## 디자인 다듬기 3차 (12-10)
+
+2차에서 손대지 않은 화면(포털 입고 신청·엑셀, 콘솔 목록·견적·결제·미수금·손익·설정, 현장 나머지)을 같은 방식으로 찍어 고쳤습니다. 줄마다 늘어선 입력칸은 누를 때만 열고, 되풀이되는 경고는 한 줄로 모았습니다. 작업함·DB가 만드는 문구의 "송장"도 "운송장"으로 맞췄습니다.
+
+| 화면 | 고치기 전 | 고친 뒤 |
+|---|---|---|
+| 출고 편 목록 (PC 1440) | 새 편 폼 두 줄 + 상태 고르기·[보기] 두 단계, 노선·시각이 두 줄로 꺾임<br/><img src="/dashboard/img/exp-polish-g11/r3-c-legs-before-1440.jpg" alt="고치기 전: 출고 편 목록 (PC 1440)" width="300" /> | 새 편·새 해상 편을 한 줄에, 상태는 탭, 노선·시각 한 줄<br/><img src="/dashboard/img/exp-polish-g11/r3-c-legs-after-1440.jpg" alt="고친 뒤: 출고 편 목록 (PC 1440)" width="300" /> |
+| 견적·결제 (PC 1440) | 줄마다 금액·입금자·날짜 입력칸 3개<br/><img src="/dashboard/img/exp-polish-g11/r3-c-billing-before-1440.jpg" alt="고치기 전: 견적·결제 (PC 1440)" width="300" /> | [입금 확인…]을 누를 때만 입력칸, 고객이 "입금했어요"를 누른 건은 파란 버튼<br/><img src="/dashboard/img/exp-polish-g11/r3-c-billing-after-1440.jpg" alt="고친 뒤: 견적·결제 (PC 1440)" width="300" /> |
+| 미수금 (PC 1440) | 줄마다 입금 기록 입력칸<br/><img src="/dashboard/img/exp-polish-g11/r3-c-receivables-before-1440.jpg" alt="고치기 전: 미수금 (PC 1440)" width="300" /> | [입금 기록…]을 누를 때만, 기한 지난 청구서는 파란 버튼<br/><img src="/dashboard/img/exp-polish-g11/r3-c-receivables-after-1440.jpg" alt="고친 뒤: 미수금 (PC 1440)" width="300" /> |
+| 손익 (PC 1440) | 비용을 안 적은 편마다 "비용 안 적음"과 이익률 100%<br/><img src="/dashboard/img/exp-polish-g11/r3-c-reports-before-1440.jpg" alt="고치기 전: 손익 (PC 1440)" width="300" /> | 안내 한 줄로 모으고, 비용·이익률은 "–"(실제보다 좋아 보이지 않게)<br/><img src="/dashboard/img/exp-polish-g11/r3-c-reports-after-1440.jpg" alt="고친 뒤: 손익 (PC 1440)" width="300" /> |
+| 설정 · 요율표 (PC 1440) | 노선마다 고치기 폼이 펼쳐져 탭이 매우 김<br/><img src="/dashboard/img/exp-polish-g11/r3-c-settings-rates-before-1440.jpg" alt="고치기 전: 설정 · 요율표 (PC 1440)" width="300" /> | 노선별 고치기는 접어 두고 누를 때 펼침(새 노선의 첫 요율표는 펼친 채)<br/><img src="/dashboard/img/exp-polish-g11/r3-c-settings-rates-after-1440.jpg" alt="고친 뒤: 설정 · 요율표 (PC 1440)" width="300" /> |
+| 엑셀 입고 신청 (PC 1440) | 브라우저 기본 파일 칸만<br/><img src="/dashboard/img/exp-polish-g11/r3-p-excel-before-1440.jpg" alt="고치기 전: 엑셀 입고 신청 (PC 1440)" width="300" /> | 큰 파일 영역 + 필수 열 표시<br/><img src="/dashboard/img/exp-polish-g11/r3-p-excel-after-1440.jpg" alt="고친 뒤: 엑셀 입고 신청 (PC 1440)" width="300" /> |
+| 입고 신청 (휴대폰 390) | 주소 추가 칸이 맨 위에서 자리를 차지<br/><img src="/dashboard/img/exp-polish-g11/r3-p-new-before-390.jpg" alt="고치기 전: 입고 신청 (휴대폰 390)" width="200" /> | 저장된 주소 수와 [+ 받는 주소 추가] 한 줄<br/><img src="/dashboard/img/exp-polish-g11/r3-p-new-after-390.jpg" alt="고친 뒤: 입고 신청 (휴대폰 390)" width="200" /> |
+| 현장 도착 목록 (휴대폰 390) | 숫자만<br/><img src="/dashboard/img/exp-polish-g11/r3-f-arrive-list-before-390.jpg" alt="고치기 전: 현장 도착 목록 (휴대폰 390)" width="200" /> | 편마다 진행 막대(다 받으면 초록)<br/><img src="/dashboard/img/exp-polish-g11/r3-f-arrive-list-after-390.jpg" alt="고친 뒤: 현장 도착 목록 (휴대폰 390)" width="200" /> |
+
 ## 다음 순서
 
 | 순서 | 만드는 것 |
