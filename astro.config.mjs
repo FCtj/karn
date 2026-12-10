@@ -69,6 +69,7 @@ export default defineConfig({
 						{ label: 'W28(끝 글자 없는 스캐너·끊긴 저장본·스캐너 시험)', slug: 'dev/wms-w28-plan', attrs: { 'data-n': 'W28' } },
 						{ label: 'W30(화면 언어 5개)', slug: 'dev/wms-w30-plan', attrs: { 'data-n': 'W30' } },
 						{ label: 'W31(AI 입출고 보조)', slug: 'dev/wms-w31-plan', attrs: { 'data-n': 'W31' } },
+						{ label: 'W32(AI 도구 연결 MCP)', slug: 'dev/wms-w32-plan', attrs: { 'data-n': 'W32' } },
 					],
 				},
 				{
