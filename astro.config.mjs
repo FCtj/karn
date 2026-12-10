@@ -68,6 +68,7 @@ export default defineConfig({
 						{ label: 'W27(Tab 스캐너·공용 기기 미전송·화면 읽기 영어)', slug: 'dev/wms-w27-plan', attrs: { 'data-n': 'W27' } },
 						{ label: 'W28(끝 글자 없는 스캐너·끊긴 저장본·스캐너 시험)', slug: 'dev/wms-w28-plan', attrs: { 'data-n': 'W28' } },
 						{ label: 'W30(화면 언어 5개)', slug: 'dev/wms-w30-plan', attrs: { 'data-n': 'W30' } },
+						{ label: 'W31(AI 입출고 보조)', slug: 'dev/wms-w31-plan', attrs: { 'data-n': 'W31' } },
 					],
 				},
 				{
