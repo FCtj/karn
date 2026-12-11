@@ -1,0 +1,28 @@
+# 수입 앱 예약 작업(무료): 5분마다 정기 처리(/api/cron/express)를 부른다. 화면을 아무도 안 열어 둬도
+# 출발 시각 지난 편 자동 출발, 기한 작업함, 인계 재시도, 보관료 알림, 연체·대행점 미집하 카드, 보관 기간 파기, 알림 메일·웹훅 대기열이 돈다.
+# 공개 저장소라 GitHub Actions 사용료 없음. GitHub 예약은 몇 분씩 늦을 수 있다.
+# 비밀값: 저장소 시크릿 EXPRESS_CRON_SECRET = 수입 앱(Vercel karn-express) 환경 변수 CRON_SECRET
+name: express-jobs
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: 수입 정기 처리 깨우기
+        env:
+          SECRET: ${{ secrets.EXPRESS_CRON_SECRET }}
+        run: |
+          set -u
+          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 90 -H "Authorization: Bearer $SECRET" https://express.karn.needslab.co.kr/api/cron/express || echo 000)
+          # 공개 저장소라 기록은 누구나 볼 수 있다 → 응답 본문은 남기지 않고 상태 코드만
+          echo "HTTP $code" >> "$GITHUB_STEP_SUMMARY"
+          [ "$code" = "200" ] || { echo "::error::수입 정기 처리 응답 $code"; exit 1; }
