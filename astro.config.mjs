@@ -132,6 +132,7 @@ export default defineConfig({
 				{
 					label: '플랫폼 · 검토 중',
 					items: [
+						{ label: '서비스 개요 · 시연 앱', slug: 'dev/platform-service', attrs: { 'data-n': 'P0' } },
 						{ label: '1차 상세 기획', slug: 'dev/platform-plan', attrs: { 'data-n': 'P1' } },
 						{ label: '개인정보 처리방침 (초안)', slug: 'dev/legal-privacy', attrs: { 'data-n': 'P2' } },
 						{ label: '이용약관 (초안)', slug: 'dev/legal-terms', attrs: { 'data-n': 'P3' } },
