@@ -1,0 +1,28 @@
+# 플랫폼(admin) 장애 감시(무료): 10분마다 /api/cron/uptime을 부른다 — 네 앱 상태 확인 기록, 두 번 연속 실패면 운영자 알림.
+# Vercel 팀이 Hobby라 Vercel 예약 작업은 하루 한 번만 된다(2026-12-22 TJ (b)안). admin vercel.json의 uptime은 하루 한 번으로 남겨 둠.
+# 공개 저장소라 GitHub Actions 사용료 없음. GitHub 예약은 몇 분씩 늦을 수 있다.
+# 비밀값: 저장소 시크릿 ADMIN_CRON_SECRET = 플랫폼 앱(Vercel karn-admin) 환경 변수 CRON_SECRET (원본 ~/.karn/admin-cron-secret)
+name: admin-jobs
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  uptime:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: 장애 감시 깨우기
+        env:
+          SECRET: ${{ secrets.ADMIN_CRON_SECRET }}
+        run: |
+          set -u
+          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 90 -H "Authorization: Bearer $SECRET" https://admin.karn.needslab.co.kr/api/cron/uptime || echo 000)
+          # 공개 저장소라 기록은 누구나 볼 수 있다 → 응답 본문은 남기지 않고 상태 코드만
+          echo "HTTP $code" >> "$GITHUB_STEP_SUMMARY"
+          [ "$code" = "200" ] || { echo "::error::장애 감시 응답 $code"; exit 1; }
